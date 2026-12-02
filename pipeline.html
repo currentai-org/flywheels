@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Partner pipeline · Current AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="brand">Current AI · <a href="index.html">Flywheels</a></p>
+    <h1>Partner pipeline</h1>
+    <p class="lede" id="lede">Every partner in the Potluck Partner Tracker, by stage.</p>
+  </header>
+
+  <main class="pipe" id="pipe">
+    <section class="stages" id="stages" aria-label="Partners by stage"></section>
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="field field--grow"><span>Search</span>
+        <input type="search" id="q" placeholder="Partner, offer, ask or notes" autocomplete="off">
+      </label>
+      <label class="field"><span>Owner</span><select id="owner"></select></label>
+      <label class="field"><span>Contributor type</span><select id="type"></select></label>
+      <label class="field"><span>Milestone</span><select id="milestone"></select></label>
+      <label class="check"><input type="checkbox" id="attention"> Needs attention only</label>
+    </div>
+    <p class="attention-note" id="attention-note" hidden></p>
+    <section class="board" id="board" aria-label="Pipeline board"></section>
+    <section class="empty" id="empty" hidden></section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>Pulled from Notion into <code>data/partners.local.js</code>, which stays on your machine and out of git. Refresh with <code>node scripts/pull-partners.mjs</code>.</p>
+  </footer>
+
+  <noscript><p class="noscript">The pipeline needs JavaScript.</p></noscript>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="assets/pipeline.js"></script>
+</body>
+</html>
