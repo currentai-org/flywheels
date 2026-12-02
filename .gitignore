@@ -1,0 +1,7 @@
+# Private partner data pulled from Notion. This repo is public.
+data/
+*.local.js
+*.local.json
+.env
+
+.DS_Store
