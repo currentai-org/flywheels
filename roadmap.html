@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Potluck Roadmap · Current AI</title>
+  <meta name="description" content="One year, one stack. A year-long sprint to build a full-stack, open source alternative to proprietary AI.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <link rel="stylesheet" href="assets/roadmap.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="brand">Current AI · <a href="index.html">Flywheels</a> · <a href="pipeline.html">Partner pipeline</a></p>
+    <h1>AI Potluck Roadmap</h1>
+    <p class="subtitle">One year, one stack</p>
+    <p class="lede">Starting on July 9, Current AI is running a year-long sprint to build a full-stack, open source alternative to Claude and ChatGPT. Our thesis: open source AI doesn't need a new model lab or new tech. It needs a coordinated suite of products assembled from the best open source projects already out there, hardened to consumer- and enterprise-grade, and put in the hands of users.</p>
+    <p class="local-note" id="local-note" hidden></p>
+  </header>
+
+  <main class="pipe" id="main">
+    <section class="headline" id="headline" aria-label="Where the roadmap stands"></section>
+
+    <section class="capacity" id="capacity" aria-label="Estimated person-hours against committed capacity"></section>
+
+    <div class="tabs view-tabs" id="views" role="tablist" aria-label="Choose a view"></div>
+    <p class="view-hint" id="view-hint"></p>
+
+    <div class="toolbar" id="toolbar">
+      <label class="field field--grow"><span>Search</span>
+        <input type="search" id="q" placeholder="Item, product, maintainer or comparison" autocomplete="off">
+      </label>
+      <label class="field"><span>Epic</span><select id="epic"></select></label>
+      <label class="check" id="hidden-toggle" hidden><input type="checkbox" id="show-hidden"> Include items not on the public roadmap</label>
+    </div>
+    <p class="attention-note" id="attention-note" hidden></p>
+
+    <section class="board board--three" id="board" aria-label="Roadmap board"></section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p id="footer-source"></p>
+  </footer>
+
+  <noscript><p class="noscript">The roadmap needs JavaScript.</p></noscript>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="assets/roadmap.js"></script>
+</body>
+</html>

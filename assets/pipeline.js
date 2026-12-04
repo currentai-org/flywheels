@@ -1,5 +1,7 @@
 // Partner pipeline: draws window.PARTNER_DATA (from data/partners.local.js,
 // written by scripts/pull-partners.mjs) as a board with one column per stage.
+// Partners join the roadmap (roadmap/roadmap.js, plus data/roadmap.local.js when present)
+// on the tracker's "Roadmap items" field.
 
 (function () {
   const STAGES = [
@@ -15,6 +17,8 @@
   // owned rows untouched for 14 days, Live rows untouched for 30.
   const STALE_DAYS = { Radar: 14, Developing: 14, Confirmed: 14, Live: 30 };
   const NEEDS_OWNER = new Set(["Radar", "Developing", "Confirmed", "Live"]);
+  // Partners this far along should be tied to something on the roadmap.
+  const NEEDS_ITEM = new Set(["Confirmed", "Live"]);
   const NO_OWNER = "__none__";
   const DAY = 86400000;
 
@@ -26,6 +30,13 @@
     return;
   }
 
+  const roadmapNames = new Set([
+    ...((window.ROADMAP_DATA && window.ROADMAP_DATA.items) || []).map((i) => i.name),
+    ...((window.ROADMAP_LOCAL && window.ROADMAP_LOCAL.hidden) || []).map((i) => i.name),
+  ]);
+  const haveRoadmap = roadmapNames.size > 0;
+  const haveItemField = data.partners.some((p) => Array.isArray(p.roadmapItems));
+
   const now = Date.now();
   const partners = data.partners.map((p) => {
     const stage = STAGES.some((s) => s.name === p.status) ? p.status : "No status";
@@ -36,12 +47,16 @@
     if (owners.length && STALE_DAYS[stage] && age !== null && age >= STALE_DAYS[stage]) {
       flags.push(`Untouched ${age} days`);
     }
-    const text = [p.name, p.offer, p.ask, p.notes, ...(p.types || [])].join(" ").toLowerCase();
-    return { ...p, stage, owners, age, flags, text };
+    const items = p.roadmapItems || [];
+    if (haveItemField && NEEDS_ITEM.has(stage) && items.length === 0) flags.push("No roadmap item");
+    const unknown = haveRoadmap ? items.filter((s) => !roadmapNames.has(s)) : [];
+    if (unknown.length) flags.push(`Not on the roadmap: ${unknown.join(", ")}`);
+    const text = [p.name, p.offer, p.ask, p.notes, ...(p.types || []), ...items].join(" ").toLowerCase();
+    return { ...p, stage, owners, age, flags, items, text };
   });
 
   // Inbound is most of the tracker (form submissions), so it starts collapsed.
-  const state = { q: "", owner: "", type: "", milestone: "", attention: false, hidden: new Set(["Inbound"]) };
+  const state = { q: "", owner: "", type: "", milestone: "", item: "", attention: false, hidden: new Set(["Inbound"]) };
 
   $("lede").textContent =
     `${partners.length} partners in the ${data.source || "tracker"}, pulled ${formatWhen(data.pulledAt)}.`;
@@ -49,15 +64,31 @@
   fillSelect("owner", "All owners", uniq(partners.flatMap((p) => p.owners)), [[NO_OWNER, "No owner"]]);
   fillSelect("type", "All types", uniq(partners.flatMap((p) => p.types || [])));
   fillSelect("milestone", "All milestones", uniq(partners.flatMap((p) => p.milestones || [])));
+  fillSelect("item", "All roadmap items", uniq(partners.flatMap((p) => p.items)), [[NO_OWNER, "No roadmap item"]]);
 
   $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
-  for (const key of ["owner", "type", "milestone"]) {
+  for (const key of ["owner", "type", "milestone", "item"]) {
     $(key).addEventListener("change", (e) => { state[key] = e.target.value; render(); });
   }
   $("attention").addEventListener("change", (e) => { state.attention = e.target.checked; render(); });
   $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
 
   render();
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+  $("detail").addEventListener("close", () => {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  });
+
+  // #partner=<id> opens one partner, so the roadmap page can link straight to it.
+  function openFromHash() {
+    const id = new URLSearchParams(location.hash.slice(1)).get("partner");
+    const p = id && partners.find((x) => x.id === id);
+    if (!p) return;
+    state.hidden.delete(p.stage);
+    render();
+    openDetail(id);
+  }
 
   function matches(p) {
     if (state.q && !p.text.includes(state.q)) return false;
@@ -65,6 +96,8 @@
     if (state.owner && state.owner !== NO_OWNER && !p.owners.includes(state.owner)) return false;
     if (state.type && !(p.types || []).includes(state.type)) return false;
     if (state.milestone && !(p.milestones || []).includes(state.milestone)) return false;
+    if (state.item === NO_OWNER && p.items.length) return false;
+    if (state.item && state.item !== NO_OWNER && !p.items.includes(state.item)) return false;
     if (state.attention && !p.flags.length) return false;
     return true;
   }
@@ -109,11 +142,19 @@
   function renderAttention() {
     const unowned = partners.filter((p) => p.flags.includes("No owner")).length;
     const stale = partners.filter((p) => p.flags.some((f) => f.startsWith("Untouched"))).length;
+    const noItem = partners.filter((p) => p.flags.includes("No roadmap item")).length;
+    const offMap = partners.filter((p) => p.flags.some((f) => f.startsWith("Not on the roadmap"))).length;
+    const flagged = partners.filter((p) => p.flags.length).length;
+    const parts = [
+      `${unowned} past Inbound with no owner`,
+      `${stale} owned but untouched (14 days, or 30 once Live)`,
+    ];
+    if (haveItemField) parts.push(`${noItem} Confirmed or Live with no roadmap item`);
+    if (offMap) parts.push(`${offMap} naming a roadmap item that doesn't exist`);
     const note = $("attention-note");
-    note.hidden = !(unowned || stale);
+    note.hidden = !flagged;
     note.innerHTML = `<span class="flag-icon" aria-hidden="true">!</span>
-      <strong>${unowned + stale} need attention:</strong>
-      ${unowned} past Inbound with no owner, ${stale} owned but untouched (14 days, or 30 once Live).`;
+      <strong>${flagged} need attention:</strong> ${parts.join(", ")}.`;
   }
 
   function renderBoard(stages, byStage) {
@@ -141,6 +182,7 @@
       <span class="card-meta">${esc(p.owners.join(", ") || "No owner")}${p.age !== null ? ` · edited ${ago(p.age)}` : ""}</span>
       ${blurb ? `<span class="card-blurb">${esc(clip(blurb, 140))}</span>` : ""}
       ${tags.length ? `<span class="pills">${tags.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</span>` : ""}
+      ${p.items.length ? `<span class="pills">${p.items.map((t) => `<span class="pill pill--item">${esc(t)}</span>`).join("")}</span>` : ""}
       ${p.flags.map((f) => `<span class="flag"><span class="flag-icon" aria-hidden="true">!</span>${esc(f)}</span>`).join("")}
     </button></li>`;
   }
@@ -157,6 +199,7 @@
       ["Showcase", (p.showcases || []).join(", ")],
       ["Contributor type", (p.types || []).join(", ")],
       ["Milestone", (p.milestones || []).join(", ")],
+      ["Roadmap items", p.items.length ? "__items__" : ""],
       ["Source", (p.sources || []).join(", ")],
       ["MOU", p.mou],
       ["NDA signed", p.nda ? "Yes" : ""],
@@ -172,7 +215,7 @@
         <button type="button" class="detail-close" aria-label="Close">×</button>
       </div>
       ${p.flags.map((f) => `<p class="flag"><span class="flag-icon" aria-hidden="true">!</span>${esc(f)}</p>`).join("")}
-      <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v === "__items__" ? itemLinks(p.items) : esc(v)}</dd>`).join("")}</dl>
       ${prose.map(([k, v]) => `<h3>${esc(k)}</h3><p class="prose">${esc(v)}</p>`).join("")}
       <p class="detail-links">
         ${safeUrl(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open in Notion</a>` : ""}
@@ -180,6 +223,12 @@
       </p>`;
     $("detail-body").querySelector(".detail-close").addEventListener("click", () => $("detail").close());
     $("detail").showModal();
+  }
+
+  function itemLinks(slugs) {
+    return slugs.map((s) => roadmapNames.has(s)
+      ? `<a href="roadmap.html#item=${encodeURIComponent(s)}">${esc(s)}</a>`
+      : `${esc(s)} <span class="muted-inline">(not on the roadmap)</span>`).join(", ");
   }
 
   function showEmpty() {

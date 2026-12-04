@@ -52,7 +52,8 @@ window.FLYWHEELS = {
         about: [
           "Builders are funded and organized around the gaps, through programs such as Potluck grants, maintainer support and culture preservation grants.",
           "Organizing matters as much as funding: a shared roadmap, shared standards, and a shared place to land the work."
-        ]
+        ],
+        links: [{ text: "Open asks on the roadmap", href: "roadmap.html#view=asks" }]
       },
       {
         id: "build", title: "Build", sub: ["We build only what", "no one else will"], angle: 126, h: 72,
@@ -66,7 +67,8 @@ window.FLYWHEELS = {
         about: [
           "Alpha is a staged apartment. It is not built to house a family. It is built so visitors can swap the sofa and picture furnishing their own home.",
           "Landing work in Alpha makes it visible, usable and easy to build on."
-        ]
+        ],
+        links: [{ text: "What is live in the stack", href: "roadmap.html#status=live" }]
       }
     ]
   },
@@ -177,7 +179,8 @@ window.FLYWHEELS = {
           about: [
             "With proof in hand, compute donors renew and grow what they give.",
             "That capacity reaches builders through Invite, and the big builds directly."
-          ]
+          ],
+          links: [{ text: "Compute items on the roadmap", href: "roadmap.html#epic=F7" }]
         }
       ],
       extras: [
