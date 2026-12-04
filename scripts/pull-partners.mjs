@@ -98,6 +98,10 @@ const FIELDS = {
   engCounterpart: "Eng counterpart",
   nextStep: "Next step",
   nextStepDate: "Next step date",
+  // Written by scripts/push-enrichment.mjs from the dashboard's flywheel enrichment
+  flywheelSteps: "Flywheel step",
+  contributionSummary: "Contributions",
+  flywheelData: "Flywheel data",
 };
 
 async function toPartner(page) {
@@ -105,6 +109,11 @@ async function toPartner(page) {
   for (const [key, prop] of Object.entries(FIELDS)) {
     const value = await readProp(page.properties[prop]);
     if (value !== undefined) row[key] = value;
+  }
+  // The full enrichment record, as JSON, so a teammate's edits come back on pull.
+  if (typeof row.flywheelData === "string") {
+    try { row.flywheelData = row.flywheelData ? JSON.parse(row.flywheelData) : undefined; }
+    catch { console.warn(`Ignoring unreadable Flywheel data on ${row.name || row.id}`); row.flywheelData = undefined; }
   }
   return row;
 }

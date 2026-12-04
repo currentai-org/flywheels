@@ -8,12 +8,17 @@
   var DATA = window.FLYWHEELS;
   var G = window.FlywheelGeometry;
   var NS = "http://www.w3.org/2000/svg";
+  // The partner layer exists only where the private partner data was pulled
+  // (see README). On the public site, M.available is false and nothing changes.
+  var M = window.PartnerModel;
+  var STAFF = !!(M && M.available);
+  var STAFF_KEY = "flywheels.partnerLayer";
 
   var nodes = {};      // id -> node with position, size and owning loop
   var edges = [];      // drawn connections
   var loops = {};      // id -> loop definition (commons included)
   var views = ["commons"].concat(DATA.loops.map(function (l) { return l.id; }), ["all"]);
-  var state = { view: "commons", selected: null };
+  var state = { view: "commons", selected: null, staff: false, lens: null };
 
   /* ---------- layout ---------- */
 
@@ -112,7 +117,18 @@
       text(g, "node-title", n.cx, top, n.title);
       n.sub.forEach(function (s, i) { text(g, "node-sub", n.cx, top + 19 + 18 * i, s); });
     }
+    if (STAFF) drawBadge(n, g);
     return g;
+  }
+
+  // Partner count in the box corner; shown only while the partner layer is on.
+  function drawBadge(n, g) {
+    var count = M.placedAt(n.id).length;
+    if (!count) return;
+    var bx = n.cx + n.w / 2 - 4, by = n.cy - n.h / 2 + 4;
+    var b = el("g", { "class": "badge", "aria-hidden": "true" }, g);
+    el("circle", { "class": "badge-dot", cx: bx.toFixed(1), cy: by.toFixed(1), r: 11 }, b);
+    text(b, "badge-text", bx, by, String(count));
   }
 
   function drawEdge(e, parent) {
@@ -178,7 +194,7 @@
 
   function linkTo(hash, label, tone) {
     var a = h("a", "jump" + (tone ? " jump--" + tone : ""), label);
-    a.href = "#" + hash;
+    a.href = "#" + hash + (state.lens ? "?lens=" + encodeURIComponent(state.lens) : "");
     return a;
   }
 
@@ -305,9 +321,274 @@
   function renderPanel() {
     var panel = document.getElementById("panel-body");
     panel.textContent = "";
-    if (state.selected) renderNodePanel(panel, state.selected);
-    else renderViewPanel(panel);
+    if (state.selected) {
+      renderNodePanel(panel, state.selected);
+      if (state.staff) staffNodePanel(panel, state.selected);
+    } else if (state.lens) {
+      lensPanel(panel, M.byId[state.lens]);
+    } else {
+      renderViewPanel(panel);
+      if (state.staff) staffViewPanel(panel);
+    }
     panel.scrollTop = 0;
+  }
+
+  /* ---------- partner layer (staff only) ---------- */
+
+  function pipelineLink(p, label) {
+    var a = h("a", "external", (label || p.name) + " ↗");
+    a.href = "pipeline.html#partner=" + encodeURIComponent(p.id);
+    return a;
+  }
+
+  function lensLink(p) {
+    var a = h("a", "jump jump--teal", p.name || "Untitled");
+    a.href = "#" + lensView(p) + "?lens=" + encodeURIComponent(p.id);
+    return a;
+  }
+
+  function statusLabel(list, id) {
+    var hit = list.filter(function (s) { return s.id === id; })[0];
+    return hit ? hit.label : id;
+  }
+
+  function staffBlock(panel, title) {
+    var box = h("section", "staff-block");
+    var head = h("h3", null, title);
+    head.appendChild(h("span", "staff-tag", "Partner layer"));
+    box.appendChild(head);
+    panel.appendChild(box);
+    return box;
+  }
+
+  function processList(proc, parent) {
+    var dl = h("dl", "process");
+    [["They", proc.partner], ["We", proc.us], ["Done when", proc.done]].forEach(function (r) {
+      dl.appendChild(h("dt", null, r[0]));
+      dl.appendChild(h("dd", null, r[1]));
+    });
+    parent.appendChild(dl);
+  }
+
+  function partnerRows(list, parent) {
+    var ul = h("ul", "links");
+    list.forEach(function (x) {
+      var li = h("li");
+      li.appendChild(lensLink(x.partner));
+      var meta = [statusLabel(M.placementStatus, x.placement.status), x.partner.status,
+        (x.partner.owners || []).join(", ") || "No owner"].filter(Boolean).join(" · ");
+      li.appendChild(h("span", "links-sub", meta));
+      if (x.placement.note) li.appendChild(h("span", "links-note", x.placement.note));
+      ul.appendChild(li);
+    });
+    parent.appendChild(ul);
+  }
+
+  function ledgerRows(byStep, parent) {
+    var ul = h("ul", "ledger-mini");
+    DATA.commons.nodes.forEach(function (n) {
+      var s = byStep[n.id], li = h("li");
+      li.appendChild(linkTo("commons/" + n.id, n.title, "coral"));
+      li.appendChild(h("span", "ledger-mini-n",
+        s.commons + " in the commons · " + s.delivered + " delivered · " + s.pledged + " pledged"));
+      ul.appendChild(li);
+    });
+    parent.appendChild(ul);
+  }
+
+  function staffNodePanel(panel, id) {
+    var step = M.stepById[id];
+    if (!step) return;
+    if (step.process) {
+      var pb = staffBlock(panel, "The process");
+      processList(step.process, pb);
+      var kinds = (step.process.kinds || []).map(function (k) { return M.kinds[k].label; });
+      if (kinds.length) pb.appendChild(h("p", "staff-note", "Usually brings: " + kinds.join(", ") + "."));
+    }
+    var here = M.placedAt(id);
+    var box = staffBlock(panel, "Partners at this step (" + here.length + ")");
+    if (here.length) partnerRows(here, box);
+    else box.appendChild(h("p", "staff-note", "No one is placed here yet. Place partners from the pipeline's Flywheels view."));
+    if (step.loop === "commons") {
+      var s = M.ledger().byStep[id];
+      var lb = staffBlock(panel, "Contributions landing here");
+      lb.appendChild(h("p", "staff-note",
+        s.commons + " in the commons, " + s.delivered + " delivered, " + s.pledged + " pledged."));
+      if (s.items.length) {
+        var ul = h("ul", "plain");
+        s.items.slice(0, 12).forEach(function (it) {
+          ul.appendChild(h("li", null, it.partner.name + ": " + (it.contribution.summary || M.kinds[it.contribution.kind].label) +
+            " (" + statusLabel(M.contributionStatus, it.contribution.status) + ")"));
+        });
+        lb.appendChild(ul);
+      }
+    }
+  }
+
+  function staffViewPanel(panel) {
+    var v = state.view;
+    var loopIds = v === "all" ? M.loops.map(function (l) { return l.id; }) : [v];
+    var box = staffBlock(panel, v === "all" ? "Partners by flywheel" : "Partners in this flywheel");
+    var any = false;
+    loopIds.forEach(function (loopId) {
+      M.steps.filter(function (s) { return s.loop === loopId; }).forEach(function (s) {
+        var here = M.placedAt(s.id);
+        if (!here.length) return;
+        any = true;
+        box.appendChild(h("h4", null, M.loopById[loopId].tab + " · " + s.title));
+        partnerRows(here, box);
+      });
+    });
+    if (!any) box.appendChild(h("p", "staff-note", "No partners placed here yet."));
+    if (v === "commons" || v === "all") {
+      var lb = staffBlock(panel, "Contributions to the commons");
+      var c = M.ledger().counts;
+      lb.appendChild(h("p", "staff-note", c.commons + " in the commons, " + c.delivered + " delivered, " + c.pledged + " pledged. By where they land:"));
+      ledgerRows(M.ledger().byStep, lb);
+    }
+    var a = h("a", "external", "Open the pipeline ↗");
+    a.href = "pipeline.html#view=flywheels";
+    box.appendChild(a);
+  }
+
+  // What one partner sees: their confirmed steps and shareable contributions.
+  function lensPanel(panel, p) {
+    var view = M.partnerView(p);
+    panel.appendChild(h("p", "eyebrow", "Partner lens"));
+    panel.appendChild(h("h2", null, p.name || "Untitled"));
+    var safe = h("section", "partner-safe");
+    safe.appendChild(h("p", "partner-safe-tag", "What " + (p.name || "this partner") + " would see"));
+    if (!view.placements.length) {
+      safe.appendChild(h("p", null, "No confirmed place in the flywheels yet."));
+    }
+    view.placements.forEach(function (x) {
+      var row = h("div", "lens-step");
+      row.appendChild(linkTo(x.step.loop === "commons" ? "commons/" + x.step.id : x.step.loop + "/" + x.step.id,
+        x.step.label, x.step.loop === "commons" ? "coral" : "teal"));
+      row.appendChild(h("span", "links-sub", statusLabel(M.placementStatus, x.status) + " · " + x.step.sub));
+      if (x.step.process) {
+        var dl = h("dl", "process");
+        [["You", x.step.process.partner], ["We", x.step.process.us], ["Done when", x.step.process.done]].forEach(function (r) {
+          dl.appendChild(h("dt", null, r[0]));
+          dl.appendChild(h("dd", null, r[1]));
+        });
+        row.appendChild(dl);
+      }
+      safe.appendChild(row);
+    });
+    if (view.roadmap.length) {
+      safe.appendChild(h("h3", null, "Your pieces of the roadmap"));
+      var rl = h("ul", "links");
+      view.roadmap.forEach(function (i) {
+        var li = h("li");
+        var a = h("a", "jump jump--teal", i.name);
+        a.href = "roadmap.html#item=" + encodeURIComponent(i.name);
+        li.appendChild(a);
+        li.appendChild(h("span", "links-sub", roadmapStatus(i) + (M.roadmap.epics[i.epic] ? " · " + M.roadmap.epics[i.epic] : "")));
+        rl.appendChild(li);
+      });
+      safe.appendChild(rl);
+    }
+    if (view.contributions.length) {
+      safe.appendChild(h("h3", null, "Your contributions to the commons"));
+      var ul = h("ul", "plain");
+      view.contributions.forEach(function (c) {
+        ul.appendChild(h("li", null, (c.summary || M.kinds[c.kind].label) + ": " +
+          statusLabel(M.contributionStatus, c.status) + ", lands at " + M.stepById[M.commonsEntry(c)].title + "."));
+      });
+      safe.appendChild(ul);
+    }
+    panel.appendChild(safe);
+
+    var internal = M.placements(p).filter(function (x) { return x.status === "proposed"; });
+    var box = staffBlock(panel, "Staff only");
+    var facts = [p.status, (p.owners || []).join(", ") || "No owner"].filter(Boolean).join(" · ");
+    box.appendChild(h("p", "staff-note", facts));
+    if (internal.length) {
+      box.appendChild(h("p", "staff-note", "Proposed, not shown to the partner: " +
+        internal.map(function (x) { return M.stepById[x.step].label; }).join(", ") + "."));
+    }
+    var offRoadmap = M.itemsOf(p).filter(function (n) { var i = M.roadmap.byName[n]; return !i || !i.public; });
+    if (offRoadmap.length) box.appendChild(h("p", "staff-note", "Roadmap items not on the public roadmap: " + offRoadmap.join(", ") + "."));
+    var hidden = p.enrichment.contributions.length - view.contributions.length;
+    if (hidden) box.appendChild(h("p", "staff-note", hidden + " contribution" + (hidden === 1 ? " is" : "s are") + " not marked as shareable."));
+    if (p.enrichment.nextStep) box.appendChild(h("p", "staff-note", "Next: " + p.enrichment.nextStep + (p.enrichment.nextStepDate ? " by " + p.enrichment.nextStepDate : "")));
+    box.appendChild(pipelineLink(p, "Edit in the pipeline"));
+    var clear = h("a", "back", "Clear the lens");
+    clear.href = "#" + state.view;
+    box.appendChild(h("br"));
+    box.appendChild(clear);
+  }
+
+  function roadmapStatus(i) {
+    return { live: "Live", building: "In progress", missing: "Not started" }[i.status] || i.status || "";
+  }
+
+  // The view that shows every step a partner is placed at.
+  function lensView(p) {
+    var loopsIn = M.loopsOf(p).filter(function (l) { return l !== "commons"; });
+    return loopsIn.length === 1 ? loopsIn[0] : loopsIn.length ? "all" : "commons";
+  }
+
+  function buildStaffControls() {
+    var box = document.getElementById("staff");
+    if (!STAFF) return;
+    box.hidden = false;
+    var sw = h("button", "switch");
+    sw.type = "button";
+    sw.id = "staff-switch";
+    sw.setAttribute("role", "switch");
+    sw.appendChild(h("span", "switch-track"));
+    sw.appendChild(document.createTextNode("Partner layer"));
+    sw.addEventListener("click", function () { setStaff(!state.staff); });
+    box.appendChild(sw);
+
+    var sel = h("select", "lens");
+    sel.id = "lens";
+    sel.setAttribute("aria-label", "Partner lens");
+    sel.appendChild(new Option("Partner lens…", ""));
+    var placed = M.partners.filter(function (p) { return M.placements(p).length; });
+    var others = M.partners.filter(function (p) { return !M.placements(p).length && p.status && p.status !== "Inbound"; });
+    [["Placed in a flywheel", placed], ["Not placed yet", others]].forEach(function (g) {
+      if (!g[1].length) return;
+      var og = document.createElement("optgroup");
+      og.label = g[0];
+      g[1].slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); })
+        .forEach(function (p) { og.appendChild(new Option(p.name || "Untitled", p.id)); });
+      sel.appendChild(og);
+    });
+    sel.addEventListener("change", function () {
+      var p = M.byId[sel.value];
+      location.hash = p ? "#" + lensView(p) + "?lens=" + encodeURIComponent(p.id) : "#" + state.view;
+    });
+    box.appendChild(sel);
+  }
+
+  function setStaff(on) {
+    try { sessionStorage.setItem(STAFF_KEY, on ? "1" : "0"); } catch (e) { /* private mode */ }
+    if (!on && state.lens) {
+      state.lens = null;
+      location.hash = "#" + state.view + (state.selected ? "/" + state.selected : "");
+    }
+    state.staff = on;
+    applyStaff();
+    renderPanel();
+  }
+
+  function applyStaff() {
+    if (!STAFF) return;
+    document.body.classList.toggle("staff-on", state.staff);
+    document.getElementById("staff-switch").setAttribute("aria-checked", state.staff ? "true" : "false");
+    var sel = document.getElementById("lens");
+    sel.hidden = !state.staff;
+    sel.value = state.lens || "";
+    var svg = document.getElementById("diagram");
+    svg.classList.toggle("has-lens", !!state.lens);
+    var at = {};
+    if (state.lens) M.placements(M.byId[state.lens]).forEach(function (x) { at[x.step] = true; });
+    document.querySelectorAll(".node").forEach(function (n) {
+      n.classList.toggle("is-lens", !!at[n.getAttribute("data-node")]);
+    });
   }
 
   /* ---------- state ---------- */
@@ -392,16 +673,22 @@
     });
   }
 
+  // #view, #view/step, and on the partner layer #view/step?lens=<partner id>
   function readHash() {
-    var parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    var raw = location.hash.replace(/^#\/?/, "");
+    var qi = raw.indexOf("?");
+    var lens = qi >= 0 ? new URLSearchParams(raw.slice(qi + 1)).get("lens") : null;
+    if (qi >= 0) raw = raw.slice(0, qi);
+    var parts = decodeURIComponent(raw).split("/");
     var view = views.indexOf(parts[0]) >= 0 ? parts[0] : "commons";
     var sel = parts[1] && nodes[parts[1]] ? parts[1] : null;
     if (sel && !visibleIn(nodes[sel].loop, view)) view = nodes[sel].loop;
-    return { view: view, selected: sel };
+    if (!STAFF || !M.byId[lens]) lens = null;
+    return { view: view, selected: sel, lens: lens };
   }
 
   function go(view, sel) {
-    var hash = "#" + view + (sel ? "/" + sel : "");
+    var hash = "#" + view + (sel ? "/" + sel : "") + (state.lens ? "?lens=" + encodeURIComponent(state.lens) : "");
     if (location.hash !== hash) location.hash = hash;
     else sync(true);
   }
@@ -411,8 +698,11 @@
     var viewChanged = next.view !== state.view;
     state.view = next.view;
     state.selected = next.selected;
+    state.lens = next.lens;
+    if (state.lens) state.staff = true;
     if (viewChanged || !animate) applyView(animate && viewChanged);
     applySelection();
+    applyStaff();
     renderPanel();
   }
 
@@ -440,7 +730,9 @@
     });
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && state.selected) go(state.view, null);
+      if (ev.key !== "Escape") return;
+      if (state.selected) go(state.view, null);
+      else if (state.lens) location.hash = "#" + state.view;
     });
 
     var tabs = Array.prototype.slice.call(document.querySelectorAll("[role=tab]"));
@@ -474,11 +766,15 @@
   layout();
   draw();
   buildTabs();
+  buildStaffControls();
   bind();
   var first = readHash();
   state.view = first.view;
   state.selected = first.selected;
+  state.lens = first.lens;
+  try { state.staff = STAFF && (!!first.lens || sessionStorage.getItem(STAFF_KEY) === "1"); } catch (e) { state.staff = !!first.lens; }
   applyView(false);
   applySelection();
+  applyStaff();
   renderPanel();
 })();
