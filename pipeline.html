@@ -10,7 +10,7 @@
 </head>
 <body>
   <header class="masthead">
-    <p class="brand">Current AI · <a href="index.html">Flywheels</a></p>
+    <p class="brand">Current AI · <a href="index.html">Flywheels</a> · <a href="roadmap.html">Roadmap</a></p>
     <h1>Partner pipeline</h1>
     <p class="lede" id="lede">Every partner in the Potluck Partner Tracker, by stage.</p>
   </header>
@@ -24,6 +24,7 @@
       <label class="field"><span>Owner</span><select id="owner"></select></label>
       <label class="field"><span>Contributor type</span><select id="type"></select></label>
       <label class="field"><span>Milestone</span><select id="milestone"></select></label>
+      <label class="field"><span>Roadmap item</span><select id="item"></select></label>
       <label class="check"><input type="checkbox" id="attention"> Needs attention only</label>
     </div>
     <p class="attention-note" id="attention-note" hidden></p>
@@ -41,6 +42,8 @@
 
   <noscript><p class="noscript">The pipeline needs JavaScript.</p></noscript>
   <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
   <script src="assets/pipeline.js"></script>
 </body>
 </html>

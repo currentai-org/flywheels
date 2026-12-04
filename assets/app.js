@@ -286,8 +286,11 @@
     }
     paragraphs(panel, n.about);
     n.links.forEach(function (l) {
-      var a = h("a", "external", l.text + " ↗");
-      a.href = l.href; a.target = "_blank"; a.rel = "noopener";
+      // Links to other pages of this site open in place; outside links open a new tab.
+      var outside = /^https?:\/\//.test(l.href);
+      var a = h("a", "external", l.text + (outside ? " ↗" : " →"));
+      a.href = l.href;
+      if (outside) { a.target = "_blank"; a.rel = "noopener"; }
       panel.appendChild(a);
     });
     var ins = [], outs = [];

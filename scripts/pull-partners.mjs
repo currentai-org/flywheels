@@ -88,6 +88,8 @@ const FIELDS = {
   offer: "Offer",
   ask: "Ask",
   notes: "Status Notes",
+  // Slugs from the AI Potluck roadmap; joins this tracker to roadmap/roadmap.json.
+  roadmapItems: "Roadmap items",
   // Proposed in "Technical Partnerships: Strategy and Workflow"
   lanes: "Lane",
   flywheel: "Flywheel",

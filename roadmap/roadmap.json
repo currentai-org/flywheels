@@ -1,0 +1,3374 @@
+{
+  "schema": "flywheels.roadmap/v1",
+  "pulledAt": "2026-12-04T13:24:43.613Z",
+  "source": {
+    "sheet": "https://docs.google.com/spreadsheets/d/1Mb4c37DQDnvcCbFM9QMi39bmU050PMcQhhX9PvfZV1I",
+    "tab": "Potluck Roadmap"
+  },
+  "stages": [
+    {
+      "key": "alpha",
+      "date": "2026-07-10",
+      "event": "AI for Good"
+    },
+    {
+      "key": "alpha+",
+      "date": "2026-07-30",
+      "event": null
+    },
+    {
+      "key": "pre-beta",
+      "date": "2026-08-30",
+      "event": null
+    },
+    {
+      "key": "beta",
+      "date": "2026-10-30",
+      "event": "MozFest"
+    },
+    {
+      "key": "beta+",
+      "date": "2026-11-30",
+      "event": null
+    },
+    {
+      "key": "expanded beta",
+      "date": "2027-01-30",
+      "event": "FOSDEM"
+    },
+    {
+      "key": "pre-release",
+      "date": "2027-04-15",
+      "event": null
+    },
+    {
+      "key": "release",
+      "date": "2027-07-01",
+      "event": "Swiss AI Summit"
+    }
+  ],
+  "team": {
+    "hours_per_fte_year": 2000,
+    "orgs": [
+      {
+        "name": "Current AI",
+        "url": "https://currentai.org",
+        "fte_engineering": 5,
+        "hours_committed": 10000
+      },
+      {
+        "name": "ROOST",
+        "url": "https://roost.tech",
+        "fte_engineering": 0.5,
+        "hours_committed": 1000
+      },
+      {
+        "name": "Hugging Face",
+        "url": "https://huggingface.co",
+        "fte_engineering": 0.2,
+        "hours_committed": 400
+      },
+      {
+        "name": "Swiss National AI Initiative",
+        "url": "https://swiss-ai.org",
+        "fte_engineering": 1,
+        "hours_committed": 2000
+      },
+      {
+        "name": "Public AI",
+        "url": "https://public.ai",
+        "fte_engineering": 1,
+        "hours_committed": 2000
+      },
+      {
+        "name": "OpenMined",
+        "url": "https://www.openmined.org",
+        "fte_engineering": 1,
+        "hours_committed": 2000
+      },
+      {
+        "name": "Mozilla Foundation",
+        "url": "https://foundation.mozilla.org",
+        "fte_engineering": 0.1,
+        "hours_committed": 200
+      },
+      {
+        "name": "Mozilla.ai",
+        "url": "https://www.mozilla.ai",
+        "fte_engineering": 0.1,
+        "hours_committed": 200
+      },
+      {
+        "name": "Mozilla Data Collective",
+        "url": "https://foundation.mozilla.org",
+        "fte_engineering": 0.1,
+        "hours_committed": 200
+      }
+    ]
+  },
+  "epics": {
+    "A1": "I can try Alpha, and sign in when I want it to remember me",
+    "A2": "Alpha speaks my language",
+    "A3": "My data stays mine, and I can take it with me",
+    "A4": "I can change how Alpha behaves, and see every setting that applies to me",
+    "A5": "Alpha is honest about itself, and I can report what is wrong",
+    "A6": "I can send a document, a photo, or speak to it",
+    "A7": "Alpha does the everyday jobs I need, and can run them for me",
+    "A8": "Org workspace: users and roles",
+    "A9": "Org workspace settings",
+    "A10": "I can ask Alpha to change how it works, and see what happened",
+    "F1": "The Current AI team can change how Alpha runs from one place",
+    "F2": "Alpha answers reliably, and users can always see which model answered",
+    "F3": "What people see and use when they open Alpha",
+    "F4": "Fixes and new features reach people quickly, without breaking what works",
+    "F5": "Alpha looks and behaves the same everywhere",
+    "F6": "Users can see where Alpha runs and who runs it",
+    "F7": "Any organisation with spare compute can help run Alpha",
+    "F8": "Alpha works from end to end before the Current AI team builds more on top",
+    "G1": "As a builder, I can find a real gap and know what it needs",
+    "W1": "I can see the project is active, and what has changed recently",
+    "W2": "I know how to contribute and I get a response",
+    "W3": "The Current AI team can update the website without a developer",
+    "W4": "Partners and subscribers hear from the Current AI team every month",
+    "R1": "As a partner, I can see where I fit and commit to a piece",
+    "R2": "Everything Alpha is built from has one name, used everywhere",
+    "F9": "Anyone building Alpha can see the whole journey and what each screen is for",
+    "G2": "As a funder I can find a real gap and see what it needs",
+    "SH1": "Fork and self-host Alpha",
+    "LI1": "Local Inference",
+    "HW1": "AI-Driven Hardware Design",
+    "L1": "Developers can build on the Gap Map API against a published SLA",
+    "L2": "Builders find open source projects from inside their agent",
+    "L3": "Website and showcases on an agent-first web stack",
+    "L6": "Partners see what they give and what they get",
+    "L7": "Nonprofit open-source tools: researched with nonprofits, used by us first",
+    "L8": "We launch on Jan 29 on evidence, not a date",
+    "L9": "Alpha runs itself"
+  },
+  "field_guide": [
+    {
+      "field": "id",
+      "description": "Unique identifier for the roadmap item."
+    },
+    {
+      "field": "name",
+      "description": "The name of the product or feature."
+    },
+    {
+      "field": "description",
+      "description": "A brief overview of what the product or feature is."
+    },
+    {
+      "field": "emoji",
+      "description": "An emoji representing the product or feature."
+    },
+    {
+      "field": "ready_by_stage",
+      "description": "Target release for when the product will be ready. Stages: alpha (Jul 10 2026, AI for Good), alpha+ (Jul 30), pre-beta (Aug 30), beta (Oct 30, MozFest), beta+ (Nov 30), expanded beta (Jan 30 2027, FOSDEM), pre-release (Apr 15 2027), release (Jul 1 2027, Swiss AI Summit)."
+    },
+    {
+      "field": "ready_by",
+      "description": "Target date for when the product will be ready."
+    },
+    {
+      "field": "status",
+      "description": "The current status of the roadmap item. active: partner found, integrated, and deployed. building: OS product or partner identified and integration in progress. missing: no partner or OS product identified."
+    },
+    {
+      "field": "dependencies",
+      "description": "Other products or features required for this one to function."
+    },
+    {
+      "field": "gaps",
+      "description": "Gaps should be sourced from the Gap Map product."
+    },
+    {
+      "field": "os_product",
+      "description": "The open-source product or equivalent being used or referenced within the roadmap product."
+    },
+    {
+      "field": "os_product_url",
+      "description": "The URL of the open-source product."
+    },
+    {
+      "field": "os_product_description",
+      "description": "A brief description of the open-source product."
+    },
+    {
+      "field": "os_product_links",
+      "description": "Relevant links for the open-source product."
+    },
+    {
+      "field": "maintainers",
+      "description": "The individuals or teams responsible for maintaining the product."
+    },
+    {
+      "field": "maintainers_url",
+      "description": "The URL of the maintainers."
+    },
+    {
+      "field": "compare",
+      "description": "Closed source options, especially those operated by Anthropic or OpenAI."
+    },
+    {
+      "field": "does_anthropic_do_this",
+      "description": "Whether Anthropic, OpenAI, or any closed frontier model lab has a product or feature corresponding to this."
+    },
+    {
+      "field": "does_anthropic_do_this_confidence",
+      "description": "How confident we are in our response."
+    },
+    {
+      "field": "os_options",
+      "description": "Open source options for this product."
+    },
+    {
+      "field": "display_in_provenance",
+      "description": "Indicates if this item should be shown in provenance tracking."
+    },
+    {
+      "field": "hours_to_personal",
+      "description": "How many person-hours it will take to get to a basic, low-feature version for personal testing. This is mostly about importing and configuring an existing open source product in this category. Estimate assumes an average developer using only open-source repos, commodity cloud compute, and a frontier coding model."
+    },
+    {
+      "field": "hours_to_mvp",
+      "description": "How many person-hours it will take to get to an MVP that one could reasonably put in front of end-users or customers (including auth, docs, abuse controls, minimal stability, billing if relevant, etc.), even if it occasionally breaks. This means importing, configuring, and often substantially tweaking an existing open source product. Estimate assumes an average developer using only open-source repos, commodity cloud compute, and a frontier coding model."
+    },
+    {
+      "field": "hours_to_civic",
+      "description": "How many person-hours it will take to get to a Honda Civic-level performance. I.e. deliberately minimal, fewer features, “just gets the job done”, but still very polished and reliable unlike an MVP. This includes importing, configuring, and very substantially upgrading, productizing, or even substantially forking one or more open source products. Estimate assumes an average developer using only open-source repos, commodity cloud compute, and a frontier coding model."
+    },
+    {
+      "field": "hours_to_claude",
+      "description": "How many person-hours it will take to get to Claude-level features and performance, assuming that we’re mercilessly copying Claude. Estimate assumes an average developer using only open-source repos, commodity cloud compute, and a frontier coding model. Note, 2000 hours is roughly a full person-year."
+    }
+  ],
+  "items": [
+    {
+      "id": 2,
+      "name": "stack-map",
+      "description": "Ecosystem intelligence for the open source AI ecosystem. Meta-product essential for orchestration and coordination across builders.",
+      "emoji": "📍",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "G1",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": "Gap Map",
+      "os_product_url": "https://aipotluck.org/map",
+      "os_product_description": "An ecosystem map visualizing the open-source AI stack.",
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI",
+        "Hugging Face",
+        "Open Source Observer"
+      ],
+      "maintainers_url": [
+        "https://currentai.org",
+        "https://huggingface.co",
+        "https://oso.xyz"
+      ],
+      "compare": [
+        "LF AI & Data Landscape",
+        "Hugging Face leaderboards"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "50%"
+      },
+      "os_options": [
+        "Open Source Observer",
+        "deps.dev",
+        "CHAOSS"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 40,
+        "mvp": 200,
+        "civic": 600,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 1,
+      "name": "chat",
+      "description": "Browser-based conversational client.",
+      "emoji": "💬",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F3",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": "chat-ui",
+      "os_product_url": "https://github.com/huggingface/chat-ui",
+      "os_product_description": "Open-source chat interface for large language models.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huggingface/chat-ui"
+        }
+      ],
+      "maintainers": [
+        "Hugging Face"
+      ],
+      "maintainers_url": [
+        "https://huggingface.co"
+      ],
+      "compare": [
+        "claude.ai",
+        "chatgpt.com"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Open WebUI",
+        "LibreChat",
+        "Lobe Chat"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 8,
+        "mvp": 80,
+        "civic": 400,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 3,
+      "name": "inference-platform",
+      "description": "Developer-facing API gateway and portal.",
+      "emoji": "🌐",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F7",
+      "dependencies": [
+        "compute-router",
+        "inference-engine",
+        "api-management"
+      ],
+      "looking_for_partner": false,
+      "os_product": "Public AI Inference Utility",
+      "os_product_url": "https://publicai.co",
+      "os_product_description": "Developer-facing API gateway and portal for AI inference.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/forpublicai/platform.publicai.co"
+        }
+      ],
+      "maintainers": [
+        "Public AI"
+      ],
+      "maintainers_url": [
+        "https://publicai.co"
+      ],
+      "compare": [
+        "Anthropic Console",
+        "OpenAI Platform"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LiteLLM",
+        "Otari",
+        "Portkey"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 8,
+        "mvp": 120,
+        "civic": 500,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 4,
+      "name": "compute-router",
+      "description": "An inference module that routes inference requests across a distributed compute pool.",
+      "emoji": "🔀",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "LiteLLM",
+      "os_product_url": "https://www.litellm.ai/",
+      "os_product_description": "Call all LLM APIs using the OpenAI format.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/BerriAI/litellm"
+        }
+      ],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenRouter",
+        "Hugging Face Inference",
+        "Together.ai",
+        "Featherless.ai"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LiteLLM",
+        "vLLM multi-node",
+        "Ray Serve",
+        "llm-d (Red Hat)"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 8,
+        "mvp": 80,
+        "civic": 400,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 5,
+      "name": "inference-engine",
+      "description": "The core engine that connects to the hardware level, boots up the model, and serves inference efficiently into an API.",
+      "emoji": "⚡",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "vLLM",
+      "os_product_url": "https://vllm.ai/",
+      "os_product_description": "High-throughput and memory-efficient LLM inference and serving engine.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vllm-project/vllm"
+        }
+      ],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Closed serving stacks are internal. Commercial: Fireworks AI",
+        "Baseten",
+        "Together",
+        "NVIDIA TensorRT-LLM"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "vLLM",
+        "llama.cpp",
+        "SGLang",
+        "TGI (HF)"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 4,
+        "mvp": 40,
+        "civic": 500,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 6,
+      "name": "foundation-model",
+      "description": "The flagship open source foundation model and model family.",
+      "emoji": "🧠",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Apertus",
+      "os_product_url": "https://huggingface.co/swiss-ai",
+      "os_product_description": "Fully open source, trained by public institutions. Respects data-owner opt-out, even retroactively.",
+      "os_product_links": [
+        {
+          "label": "HuggingFace",
+          "url": "https://huggingface.co/swiss-ai/Apertus-70B-Instruct-2509"
+        },
+        {
+          "label": "Technical report",
+          "url": "https://arxiv.org/abs/2509.14233"
+        },
+        {
+          "label": "Data recipe",
+          "url": "https://github.com/swiss-ai/pretrain-data"
+        }
+      ],
+      "maintainers": [
+        "Swiss National AI Initiative"
+      ],
+      "maintainers_url": [
+        "https://swiss-ai.org"
+      ],
+      "compare": [
+        "Claude Sonnet",
+        "GPT-4o"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Apertus",
+        "OLMo",
+        "Mistral",
+        "LLaMa",
+        "Command A"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 1,
+        "mvp": 8,
+        "civic": 400,
+        "claude": 100000
+      }
+    },
+    {
+      "id": 7,
+      "name": "trust-and-safety",
+      "description": "Content moderation, incident response, T&C, and data governance.",
+      "emoji": "🛡️",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "A5",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Coop",
+      "os_product_url": "https://roost.tools/coop/",
+      "os_product_description": "Trust and safety tools for AI content moderation.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/roostorg/coop"
+        }
+      ],
+      "maintainers": [
+        "ROOST"
+      ],
+      "maintainers_url": [
+        "https://roost.tech"
+      ],
+      "compare": [
+        "Perspective API",
+        "AWS Bedrock Guardrails"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "ROOST",
+        "gpt-oss-safeguard",
+        "Zentropi CoPE",
+        "Llama Guard"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 40,
+        "mvp": 200,
+        "civic": 400,
+        "claude": 8000
+      }
+    },
+    {
+      "id": 23,
+      "name": "rag",
+      "description": "Retrieval-augmented generation module for incorporating external knowledge.",
+      "emoji": "📚",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "custom deployment, for now",
+      "os_product_url": null,
+      "os_product_description": "Looking for partner. For now, we have a custom lightweight RAG built on HF Inference embeddings (MiniLM), in-memory cosine similarity search (no vector DB), BAAI reranking, custom chunking/parsing.",
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenAI Assistants File Search",
+        "Claude Projects retrieval; commercial: Vectara",
+        "Glean"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LlamaIndex",
+        "LangChain",
+        "Haystack (deepset)",
+        "RAGFlow",
+        "txtai"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 4,
+        "mvp": 20,
+        "civic": 200,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 24,
+      "name": "web-search",
+      "description": "Search module or search agent to allow models to query live information from the web.",
+      "emoji": "🔍",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Firecrawl",
+      "os_product_url": "https://firecrawl.dev/",
+      "os_product_description": "Turn any website into LLM-ready markdown or structured data.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/firecrawl/firecrawl"
+        }
+      ],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude web search",
+        "Exa"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Marginalia",
+        "Firecrawl",
+        "SearXNG",
+        "Perplexica",
+        "OpenDeepSearch",
+        "Morphic"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 2,
+        "mvp": 8,
+        "civic": 80,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 25,
+      "name": "stack-provenance",
+      "description": "Tracking and verification of the origin and lineage of stack components, per query.",
+      "emoji": "🔗",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "A5",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Stack X-Ray",
+      "os_product_url": "https://aipotluck.org/chat",
+      "os_product_description": "Tooling for tracking and displaying the origin of AI stack components.",
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "No closed analogue (closed labs don't expose per-query model/compute provenance)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "No purpose-built OSS option; adjacent: Sigstore",
+        "in-toto / SLSA provenance",
+        "Hugging Face model cards"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 4,
+        "mvp": 120,
+        "civic": 500,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 26,
+      "name": "voice-output",
+      "description": "Text-to-speech module for generating spoken responses.",
+      "emoji": "🔊",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "A6",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Hugging Face Spaces",
+      "os_product_url": "https://huggingface.co/spaces",
+      "os_product_description": "Platform for building and sharing machine learning applications.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huggingface"
+        }
+      ],
+      "maintainers": [
+        "Hugging Face",
+        "community"
+      ],
+      "maintainers_url": [
+        "https://huggingface.co"
+      ],
+      "compare": [
+        "OpenAI TTS / Advanced Voice",
+        "ElevenLabs"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Coqui TTS",
+        "Piper (OHF)",
+        "Kokoro",
+        "XTTS",
+        "Orpheus"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 2,
+        "mvp": 8,
+        "civic": 400,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 30,
+      "name": "federated-rag",
+      "description": "Distributed retrieval-augmented generation across multiple knowledge bases.",
+      "emoji": "🔒",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "SyftHub",
+      "os_product_url": "https://github.com/OpenMined/PySyft",
+      "os_product_description": "Platform for privacy-preserving federated learning and retrieval.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OpenMined/PySyft"
+        }
+      ],
+      "maintainers": [
+        "OpenMined"
+      ],
+      "maintainers_url": [
+        "https://openmined.org"
+      ],
+      "compare": [
+        "No closed analogue (privacy-preserving federated retrieval)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "OpenMined PySyft / SyftHub",
+        "Flower",
+        "FedML; standard RAG layer: LlamaIndex",
+        "Haystack"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 16,
+        "mvp": 100,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 67,
+      "name": "api-management",
+      "description": "API usage management, rate-limiting, and billing.",
+      "emoji": "💳",
+      "stage": "alpha",
+      "ready_by": "2026-07-10",
+      "status": "live",
+      "epic": "F7",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": "Otari",
+      "os_product_url": "https://otari.ai",
+      "os_product_description": "API usage management, rate-limiting, and billing for AI models.",
+      "os_product_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mozilla-ai/otari"
+        }
+      ],
+      "maintainers": [
+        "Mozilla.ai"
+      ],
+      "maintainers_url": [
+        "https://mozilla.ai"
+      ],
+      "compare": [
+        "Zuplo",
+        "Kong",
+        "AWS"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Otari"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 8,
+        "mvp": 20,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 27,
+      "name": "stack-testing-suite",
+      "description": "Rigorous testing for the entire stack.",
+      "emoji": "🧪",
+      "stage": "alpha+",
+      "ready_by": "2026-07-30",
+      "status": "live",
+      "epic": "F4",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "Internal eval/CI harnesses at closed labs; commercial: LangSmith",
+        "Braintrust"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "promptfoo",
+        "DeepEval",
+        "Giskard",
+        "LM Eval Harness (EleutherAI)",
+        "pytest"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 40,
+        "civic": 600,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 28,
+      "name": "stack-documentation",
+      "description": "Approachable documentation for the entire stack.",
+      "emoji": "📖",
+      "stage": "alpha+",
+      "ready_by": "2026-07-30",
+      "status": "live",
+      "epic": "F3",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "docs.anthropic.com",
+        "platform.openai.com/docs; Mintlify"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "MkDocs Material",
+        "Docusaurus",
+        "Sphinx",
+        "Starlight (Astro)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 20,
+        "civic": 400,
+        "claude": 1200
+      }
+    },
+    {
+      "id": 29,
+      "name": "stack-issue-tracking",
+      "description": "Issue tracking and project management for the entire stack.",
+      "emoji": "📋",
+      "stage": "alpha+",
+      "ready_by": "2026-07-30",
+      "status": "live",
+      "epic": "F4",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "GitHub Issues/Projects",
+        "Linear",
+        "Jira (no Anthropic/OpenAI product)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Plane",
+        "OpenProject",
+        "Forgejo / Gitea issues",
+        "Redmine"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 2,
+        "mvp": 8,
+        "civic": 120,
+        "claude": 400
+      }
+    },
+    {
+      "id": 9,
+      "name": "agent-service",
+      "description": "A hosted service for deploying and configuring agents.",
+      "emoji": "🤖",
+      "stage": "pre-beta",
+      "ready_by": "2026-08-30",
+      "status": "live",
+      "epic": "A7",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": "Pi, Hermes Agent",
+      "os_product_url": "https://pi.dev, https://github.com/nousresearch/hermes-agent",
+      "os_product_description": "Personal AI and open-source agentic models.",
+      "os_product_links": [
+        {
+          "label": "GitHub (Hermes)",
+          "url": "https://github.com/nousresearch/hermes-agent"
+        }
+      ],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Cursor Agent Cloud",
+        "Claude Code Web",
+        "Microsoft Foundry Agent Service",
+        "Amazon Bedrock AgentCore",
+        "Anthropic Managed Agents"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Hermes Agent (Nous)",
+        "OpenHands",
+        "LangGraph",
+        "AutoGen"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 1,
+        "mvp": 80,
+        "civic": 600,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 8,
+      "name": "model-router",
+      "description": "An inference module that routes inference requests to different models based on parameters like use-case, intent, subscription class, and geography.",
+      "emoji": "🎯",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "F2",
+      "dependencies": [
+        "query-router"
+      ],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "ChatGPT model auto-routing",
+        "OpenRouter Auto",
+        "Martian",
+        "Not Diamond"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Omni (now Plano)",
+        "RouteLLM",
+        "LiteLLM router",
+        "Martian"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 4,
+        "mvp": 20,
+        "civic": 500,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 14,
+      "name": "folkways",
+      "description": "Workflows to live-edit an actively-deployed chatbot, agent, or AI system.",
+      "emoji": "🌍",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "A9",
+      "dependencies": [
+        "stack-control-plane"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "Constitutional AI",
+        "Claude Enterprise",
+        "LangSmith",
+        "Humanloop"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "60%"
+      },
+      "os_options": [
+        "OpenMined/PySyft",
+        "LangSmith (OSS)",
+        "Guardrails AI",
+        "NeMo Guardrails"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 40,
+        "civic": 800,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 42,
+      "name": "stack-control-plane",
+      "description": "Centralized administrator interface and API for managing and configuring the entire AI stack.",
+      "emoji": "🎛️",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "F1",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "No product analogue (labs' internal config/deploy planes); adjacent: LangSmith"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "No purpose-built OSS option; adjacent: Dify",
+        "BentoML / OpenLLM",
+        "Backstage",
+        "Helm / ArgoCD"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 40,
+        "civic": 800,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 38,
+      "name": "model-fusion",
+      "description": "Techniques for combining capabilities from multiple models into a single output.",
+      "emoji": "🧬",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenRouter Model Fusion"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "50%"
+      },
+      "os_options": [
+        "mergekit (Arcee)",
+        "LLM-Blender",
+        "FrugalGPT-style cascades"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 200,
+        "civic": 600,
+        "claude": 2500
+      }
+    },
+    {
+      "id": 31,
+      "name": "query-router",
+      "description": "Intelligent routing of user queries to the most appropriate model, service, or logic.",
+      "emoji": "🚦",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "F2",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed consumer product; adjacent: Semantic Router (Aurelio)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Semantic Router (Aurelio)",
+        "RouteLLM",
+        "NeMo Guardrails (routing)",
+        "LangChain routing"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 200,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 35,
+      "name": "memory",
+      "description": "Long-term and short-term memory systems for persistent context across sessions.",
+      "emoji": "💾",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "A4",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "ChatGPT Memory",
+        "Claude memory; Mem0",
+        "Letta"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Mem0",
+        "Letta (MemGPT)",
+        "Zep",
+        "Cognee"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 40,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 36,
+      "name": "slack-integration",
+      "description": "Native integration and bot for Slack workspaces.",
+      "emoji": "🏢",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "missing",
+      "epic": "A10",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude in Slack",
+        "ChatGPT Slack app"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Slack Bolt SDK",
+        "Errbot",
+        "Slack Machine"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 20,
+        "civic": 200,
+        "claude": 600
+      }
+    },
+    {
+      "id": 37,
+      "name": "multiplayer-agent",
+      "description": "Framework for agents in a multi-person organization or platform such as a Slack.",
+      "emoji": "🤝",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "missing",
+      "epic": "A10",
+      "dependencies": [
+        "slack-integration"
+      ],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No direct analogue; adjacent: Microsoft Copilot in Teams"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "AutoGen",
+        "CrewAI",
+        "LangGraph"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 100,
+        "civic": 600,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 39,
+      "name": "session-state-sync",
+      "description": "Synchronization of user sessions and context across multiple devices and services.",
+      "emoji": "🔄",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "A1",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Cross-device sync in Claude/ChatGPT apps (internal)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Yjs (CRDT)",
+        "ElectricSQL",
+        "Automerge",
+        "PowerSync"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 40,
+        "civic": 400,
+        "claude": 1200
+      }
+    },
+    {
+      "id": 40,
+      "name": "user-database",
+      "description": "Secure, easy, and privacy-preserving storage for user profiles and preferences.",
+      "emoji": "🗃️",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "A1",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal at all labs: AWS Cognito",
+        "Auth0"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Supabase",
+        "Keycloak",
+        "Ory Kratos",
+        "Authentik",
+        "Zitadel"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 80,
+        "civic": 400,
+        "claude": 1200
+      }
+    },
+    {
+      "id": 41,
+      "name": "cooking",
+      "description": "Specialized handling of for cooking-related queries.",
+      "emoji": "🍳",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [
+        "skills-framework"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Ask Claude for a recipe"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "No OSS option (skill-level specialization); built on skills-framework"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 1,
+        "mvp": 40,
+        "civic": 60,
+        "claude": 200
+      }
+    },
+    {
+      "id": 43,
+      "name": "stack-security-privacy",
+      "description": "Comprehensive security and privacy controls and response pipeline for all stack components.",
+      "emoji": "🔐",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "F6",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal security/privacy programs (not products); commercial: Snyk",
+        "Vanta"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "garak (NVIDIA, LLM vuln scanner)",
+        "Trivy",
+        "OpenSSF Scorecard",
+        "Falco; privacy: OpenMined/PySyft"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 40,
+        "civic": 1000,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 46,
+      "name": "agent-sdk",
+      "description": "Software development kit for building and deploying custom agents.",
+      "emoji": "🧰",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Agent SDK",
+        "OpenAI Agents SDK"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LangGraph",
+        "LlamaIndex",
+        "Pydantic AI",
+        "smolagents (HF)",
+        "Google ADK"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 40,
+        "civic": 600,
+        "claude": 2500
+      }
+    },
+    {
+      "id": 47,
+      "name": "public-compute-router",
+      "description": "Routing logic specialized for public and donated compute.",
+      "emoji": "🛣️",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "building",
+      "epic": "F7",
+      "dependencies": [
+        "compute-router"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (routing for public/donated compute)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LiteLLM",
+        "SkyPilot",
+        "llm-d (Red Hat)",
+        "Ray Serve"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 80,
+        "civic": 500,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 48,
+      "name": "voice-input",
+      "description": "Speech-to-text module for processing spoken user queries.",
+      "emoji": "🎤",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "A6",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenAI Whisper / Advanced Voice; Deepgram"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Whisper / whisper.cpp / faster-whisper",
+        "Moonshine",
+        "NVIDIA NeMo (Parakeet)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 2,
+        "mvp": 8,
+        "civic": 300,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 32,
+      "name": "local-benchmarks",
+      "description": "Evaluation suites designed for local community use-cases.",
+      "emoji": "📊",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "A2",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Mozilla Data Collective"
+      ],
+      "maintainers_url": [
+        "https://mozilladatacollective.com"
+      ],
+      "compare": [
+        "No closed analogue (community/local evals); adjacent: HELM",
+        "Inspect"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LM Eval Harness (EleutherAI)",
+        "Inspect (UK AISI)",
+        "promptfoo",
+        "DeepEval"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 20,
+        "civic": 200,
+        "claude": 600
+      }
+    },
+    {
+      "id": 44,
+      "name": "stack-telemetry",
+      "description": "System-wide logging, monitoring, and observability infrastructure.",
+      "emoji": "📡",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "F6",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal observability at labs; Datadog",
+        "Grafana",
+        "OpenTelemetry",
+        "Langfuse"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "OpenTelemetry",
+        "Grafana / Prometheus",
+        "Langfuse",
+        "OpenLLMetry (Traceloop)",
+        "Phoenix (Arize)"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 8,
+        "mvp": 40,
+        "civic": 600,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 66,
+      "name": "projects",
+      "description": "Organize chats and context in frontends; automated RAG and context curation.",
+      "emoji": "📁",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "missing",
+      "epic": "A4",
+      "dependencies": [
+        "rag"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Projects",
+        "ChatGPT Projects",
+        "Custom GPTs"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Open WebUI (workspaces)",
+        "LibreChat",
+        "AnythingLLM",
+        "Khoj"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 4,
+        "mvp": 80,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 58,
+      "name": "seamless-compute-local",
+      "description": "Seamlessly switch between a local model and a cloud model.",
+      "emoji": "💻",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "LI1",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "No direct analogue; closest is Apple Intelligence (on-device to Private Cloud Compute)"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "80%"
+      },
+      "os_options": [
+        "Minions (Stanford Hazy)",
+        "exo",
+        "Ollama",
+        "LocalAI"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 33,
+      "name": "billing",
+      "description": "Infrastructure for usage tracking, invoicing, and payment processing.",
+      "emoji": "🧾",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "building",
+      "epic": "F7",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal usage billing at Anthropic/OpenAI; commercial: Stripe Billing",
+        "Metronome",
+        "Orb"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Lago",
+        "Kill Bill",
+        "OpenMeter"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 40,
+        "civic": 400,
+        "claude": 1200
+      }
+    },
+    {
+      "id": 34,
+      "name": "local-advertising",
+      "description": "System for local, community-based advertising, akin to Craigslist.",
+      "emoji": "📢",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (Craigslist-style local ads)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "No OSS analogue; adjacent classifieds: OSClass",
+        "ActivityPub-based listings"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 120,
+        "civic": 600,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 45,
+      "name": "technical-blog-agent",
+      "description": "Helps us automatically write and publish a technical blog.",
+      "emoji": "✍️",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "building",
+      "epic": "W3",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (internal content tooling); adjacent: Jasper"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "GPT Researcher",
+        "CrewAI",
+        "LangChain agents"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 2,
+        "mvp": 20,
+        "civic": 150,
+        "claude": 500
+      }
+    },
+    {
+      "id": 10,
+      "name": "fine-tuning",
+      "description": "Specific workflows and recipes for supervised fine-tuning, especially continuous fine-tuning or fine-tuning on domain-specific data as opposed to SFT within standard post-training.",
+      "emoji": "🔧",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Thinking Machines Tinker",
+        "Together.ai Fine-tuning",
+        "Adaption Labs AutoScientist"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Axolotl",
+        "LLaMA-Factory",
+        "Unsloth",
+        "torchtune"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 120,
+        "civic": 600,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 12,
+      "name": "skills-framework",
+      "description": "An open marketplace and authoring surface for reusable, composable model capabilities.",
+      "emoji": "🧩",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "missing",
+      "epic": "A9",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Anthropic Skills",
+        "OpenAI GPTs"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "LangChain tools",
+        "MCP servers",
+        "Semantic Kernel plugins"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 1,
+        "mvp": 40,
+        "civic": 120,
+        "claude": 800
+      }
+    },
+    {
+      "id": 11,
+      "name": "mobile-app",
+      "description": "Native iOS and Android client.",
+      "emoji": "📱",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude mobile",
+        "ChatGPT mobile"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "HuggingChat mobile",
+        "Ollama (via API)",
+        "Pocketpal-AI"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": 16,
+        "mvp": 240,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 13,
+      "name": "interviewer",
+      "description": "An agentic AI interviewer for structured listening at scale.",
+      "emoji": "🎙️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": "A10",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Change.org"
+      ],
+      "maintainers_url": [
+        "https://change.org"
+      ],
+      "compare": [
+        "Remesh",
+        "Anthropic Interviewer"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Polis",
+        "Talk to the City",
+        "Decidim"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 2,
+        "mvp": 20,
+        "civic": 120,
+        "claude": 600
+      }
+    },
+    {
+      "id": 17,
+      "name": "benchmark-evaluation-datasets",
+      "description": "Independent, reproducible benchmarks and evaluation suites for foundation models, agentic systems, and safety.",
+      "emoji": "📏",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": "F2",
+      "dependencies": [
+        "foundation-model-2"
+      ],
+      "looking_for_partner": true,
+      "os_product": "ImpactBench",
+      "os_product_url": "https://impactbench.media.mit.edu/",
+      "os_product_description": "A platform for independent and reproducible benchmarks of AI models.",
+      "os_product_links": [],
+      "maintainers": [
+        "MIT Media Lab AHA"
+      ],
+      "maintainers_url": [
+        "https://aha.media.mit.edu"
+      ],
+      "compare": [
+        "HELM",
+        "UK AISI Inspect",
+        "MMLU leaderboards"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "HELM",
+        "LM Eval Harness (EleutherAI)",
+        "Inspect (UK AISI)",
+        "AgentBench"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 2,
+        "mvp": 16,
+        "civic": 20,
+        "claude": 100
+      }
+    },
+    {
+      "id": 15,
+      "name": "pretraining-datasets",
+      "description": "Large repositories of data for pre-training.",
+      "emoji": "🗄️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [
+        "foundation-model-2"
+      ],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Closed labs' proprietary pretraining corpora (not products)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Common Crawl",
+        "The Pile (EleutherAI)",
+        "Dolma (AI2)",
+        "FineWeb (HF)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 20,
+        "mvp": 500,
+        "civic": 2000,
+        "claude": 40000
+      }
+    },
+    {
+      "id": 16,
+      "name": "desktop-app",
+      "description": "Native macOS, Windows, and Linux client for power-users.",
+      "emoji": "🖥️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Desktop",
+        "ChatGPT Desktop"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "AnythingLLM",
+        "Jan",
+        "LM Studio (partial OSS)",
+        "Ollamac"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 500,
+        "civic": 800,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 18,
+      "name": "edge",
+      "description": "A software and hardware stack optimized for on-device AI.",
+      "emoji": "🔌",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "no consumer-facing analogue. closed labs structurally can't ship flagship models to devices they don't control"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "50%"
+      },
+      "os_options": [
+        "llama.cpp",
+        "MLC LLM",
+        "ExecuTorch (Meta)",
+        "ONNX Runtime"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 19,
+      "name": "coding-agent",
+      "description": "A coding agent harness, not including the model itself, built on the open stack.",
+      "emoji": "👨‍💻",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Code",
+        "Codex",
+        "Cursor Agent"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "OpenHands (All-Hands AI)",
+        "Aider",
+        "Continue.dev",
+        "SWE-agent"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 600,
+        "civic": 1000,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 20,
+      "name": "browser-extension",
+      "description": "A browser extension of any sort.",
+      "emoji": "🧩",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude for Chrome (Anthropic)",
+        "ChatGPT browser extension",
+        "Perplexity extension"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Page Assist (OSS, local models)",
+        "Ollama browser extension",
+        "WebExtension polyfill"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 80,
+        "civic": 300,
+        "claude": 1000
+      }
+    },
+    {
+      "id": 21,
+      "name": "computer-use-agent",
+      "description": "An agent that perceives and controls the desktop or browser UI on behalf of the user.",
+      "emoji": "🖱️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Computer Use (Anthropic)",
+        "OpenAI Operator",
+        "Microsoft UFO"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "OpenHands (with browsing)",
+        "Playwright (automation primitive)",
+        "Skyvern",
+        "Agent-E",
+        "UI-TARS (ByteDance OSS)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 400,
+        "civic": 1200,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 22,
+      "name": "compute-supply-chain",
+      "description": "Management and acquisition of inference compute.",
+      "emoji": "☁️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": "F7",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [
+        "Current AI"
+      ],
+      "maintainers_url": [
+        "https://currentai.org"
+      ],
+      "compare": [
+        "no clean analogue. closed labs own captive datacenters"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "CSCS",
+        "LUMI (CSC/Finland)",
+        "Jülich",
+        "BSC",
+        "DKAI/Gefion"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 0,
+        "mvp": 400,
+        "civic": 400,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 68,
+      "name": "sovereign-compute",
+      "description": "Sovereign compute for inference, owned by the public.",
+      "emoji": "🚅",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": "F7",
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": "Swiss National Supercomputing Centre",
+      "os_product_url": "https://cscs.ch",
+      "os_product_description": "Sovereign compute, cooled by the waters of Lake Lugano and fed entirely by hydropower, hosted by CSCS in Lugano, Switzerland.",
+      "os_product_links": [],
+      "maintainers": [
+        "Swiss National Supercomputing Centre"
+      ],
+      "maintainers_url": [
+        "https://cscs.ch"
+      ],
+      "compare": [],
+      "claude": {
+        "does_this": false,
+        "confidence": "75%"
+      },
+      "os_options": [],
+      "location": "Lugano, Switzerland",
+      "provenance": true,
+      "hours": {
+        "personal": 1,
+        "mvp": 1,
+        "civic": 200,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 49,
+      "name": "foundation-model-2",
+      "description": "A next generation foundation model.",
+      "emoji": "🚀",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Fable",
+        "GPT-5.6"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Apertus",
+        "GLM",
+        "Qwen",
+        "Mistral"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 20,
+        "mvp": 40,
+        "civic": 2000,
+        "claude": 400000
+      }
+    },
+    {
+      "id": 50,
+      "name": "rl-gyms",
+      "description": "Reinforcement learning environments for training and evaluating models.",
+      "emoji": "🏋️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [
+        "foundation-model-2"
+      ],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal RL environments at closed labs; Gymnasium",
+        "METR",
+        "Prime Intellect environments"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "verifiers + prime-rl (Prime Intellect)",
+        "OpenEnv (HF / PyTorch)",
+        "SkyRL (UCB)",
+        "Gymnasium (Farama)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 200,
+        "civic": 600,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 51,
+      "name": "trace-data-tool",
+      "description": "A tool that helps us obtain trace data, especially coding data.",
+      "emoji": "🕵️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [
+        "foundation-model-2"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (internal data tooling)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Langfuse",
+        "Phoenix (Arize)",
+        "Helicone",
+        "OpenTelemetry"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 150,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 52,
+      "name": "trace-datasets",
+      "description": "Datasets of queries and traces, especially coding traces.",
+      "emoji": "📈",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [
+        "foundation-model-2"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Closed labs' proprietary trace/coding datasets (not products)"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "SWE-bench",
+        "The Stack (BigCode)",
+        "CommitPack",
+        "OpenHands trajectories"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 400,
+        "civic": 1200,
+        "claude": 6000
+      }
+    },
+    {
+      "id": 53,
+      "name": "cowork-agent",
+      "description": "An AI agent designed to collaborate with users on complex, multi-step tasks.",
+      "emoji": "🧑‍🤝‍🧑",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Cowork",
+        "ChatGPT agent"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "OpenHands",
+        "Suna (Kortix)",
+        "OpenManus",
+        "OpenClaw"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 400,
+        "civic": 1000,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 54,
+      "name": "cli",
+      "description": "Command-line interface for power users and developers.",
+      "emoji": "⌨️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Code CLI",
+        "OpenAI Codex CLI"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Aider",
+        "OpenCode",
+        "Goose (Block)",
+        "Plandex",
+        "shell-gpt"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 80,
+        "civic": 300,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 55,
+      "name": "customer-support",
+      "description": "Automated customer support module with escalation capabilities.",
+      "emoji": "🎧",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Intercom Fin",
+        "Decagon",
+        "Sierra"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Chatwoot",
+        "Rasa",
+        "Botpress",
+        "Typebot"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 150,
+        "civic": 400,
+        "claude": 1500
+      }
+    },
+    {
+      "id": 56,
+      "name": "git-plus",
+      "description": "New version control system for code and data, with integrated query traces.",
+      "emoji": "🌿",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (novel VCS for code + data + traces)"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "75%"
+      },
+      "os_options": [
+        "DVC (Iterative)",
+        "lakeFS",
+        "Dolt",
+        "Oxen.ai",
+        "Pachyderm"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 600,
+        "civic": 2000,
+        "claude": 8000
+      }
+    },
+    {
+      "id": 57,
+      "name": "conversation-mode",
+      "description": "Optimized interface and latency for real-time, back-and-forth dialogue.",
+      "emoji": "🗣️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenAI Advanced Voice Mode",
+        "Claude voice"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Pipecat (Daily)",
+        "LiveKit Agents",
+        "Ultravox (Fixie)",
+        "Vocode"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 120,
+        "civic": 400,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 59,
+      "name": "copy-ninja",
+      "description": "Agent that, given access to a (closed source) software product, creates a copy of it.",
+      "emoji": "🥷",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": true,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (auto-cloning a closed product)"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "90%"
+      },
+      "os_options": [
+        "No OSS analogue (speculative); adjacent: OpenHands",
+        "web-cloning scrapers"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 16,
+        "mvp": 600,
+        "civic": 1500,
+        "claude": 6000
+      }
+    },
+    {
+      "id": 60,
+      "name": "stack-supply-chain-management",
+      "description": "Tools for securing and managing the software supply chain of the AI stack.",
+      "emoji": "⛓️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Internal supply-chain security at labs; Sigstore",
+        "Chainguard",
+        "Snyk"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Sigstore",
+        "Syft / Grype (Anchore)",
+        "in-toto",
+        "OWASP Dependency-Track",
+        "SLSA"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 200,
+        "civic": 600,
+        "claude": 2000
+      }
+    },
+    {
+      "id": 61,
+      "name": "integrations-suite",
+      "description": "Integrations and connectors to common platforms like Google Gsuite, Microsoft Office, Slack, GitHub, and others.",
+      "emoji": "⚙️",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude/ChatGPT connectors (MCP)",
+        "OpenAI GPT Actions; Zapier",
+        "Composio"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "n8n",
+        "Activepieces",
+        "MCP servers",
+        "Composio"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 1000,
+        "claude": 4000
+      }
+    },
+    {
+      "id": 62,
+      "name": "design-product",
+      "description": "Specialized Interface for design workflows, including tools for building and implementing a design system.",
+      "emoji": "🎨",
+      "stage": "release",
+      "ready_by": "2027-07-01",
+      "status": "missing",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Design",
+        "Figma"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Penpot",
+        "tldraw",
+        "Excalidraw"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 63,
+      "name": "persona-adapter",
+      "description": "Module for dynamically adjusting the tone, style, and persona of the AI.",
+      "emoji": "🎭",
+      "stage": "release",
+      "ready_by": "2027-07-01",
+      "status": "building",
+      "epic": null,
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "ChatGPT custom personalities",
+        "Claude styles; Character.AI"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "SillyTavern (persona/character mgmt)",
+        "NeMo Guardrails (tone)"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 4,
+        "mvp": 80,
+        "civic": 200,
+        "claude": 800
+      }
+    },
+    {
+      "id": 64,
+      "name": "agent-identity",
+      "description": "Identity and reputation system for autonomous agents.",
+      "emoji": "🆔",
+      "stage": "release",
+      "ready_by": "2027-07-01",
+      "status": "missing",
+      "epic": "F4",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "No closed analogue (agent identity/reputation); emerging agent-ID standards"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "50%"
+      },
+      "os_options": [
+        "No purpose-built OSS option; adjacent: SPIFFE / SPIRE",
+        "W3C DIDs / Verifiable Credentials"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 65,
+      "name": "agent-payments",
+      "description": "Infrastructure allowing agents to autonomously send and receive payments.",
+      "emoji": "💸",
+      "stage": "release",
+      "ready_by": "2027-07-01",
+      "status": "missing",
+      "epic": "A10",
+      "dependencies": [],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Duet with Link by Stripe and Shop Pay",
+        "Stripe agentic payments",
+        "Google AP2",
+        "Coinbase x402"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "80%"
+      },
+      "os_options": [
+        "x402 (Coinbase)",
+        "AP2 / a2a-x402 (Google)",
+        "ACP (OpenAI/Stripe spec)",
+        "Nevermined"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": 8,
+        "mvp": 300,
+        "civic": 800,
+        "claude": 3000
+      }
+    },
+    {
+      "id": 72,
+      "name": "self-host",
+      "description": "Fork Alpha and run the whole stack on your own hardware with one command.",
+      "emoji": "🏠",
+      "stage": "expanded beta",
+      "ready_by": "2027-01-30",
+      "status": "building",
+      "epic": "SH1",
+      "dependencies": [
+        "chat",
+        "inference-engine"
+      ],
+      "looking_for_partner": false,
+      "os_product": "currentai-org/alpha",
+      "os_product_url": "https://github.com/currentai-org/alpha",
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "None; closed labs do not offer self-hosting"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "90%"
+      },
+      "os_options": [
+        "Open WebUI",
+        "LibreChat",
+        "AnythingLLM"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    },
+    {
+      "id": 73,
+      "name": "org-workspaces",
+      "description": "Group and organisation workspaces with invites, roles and shared settings.",
+      "emoji": "👥",
+      "stage": "beta+",
+      "ready_by": "2026-11-30",
+      "status": "live",
+      "epic": "A8",
+      "dependencies": [
+        "user-database",
+        "folkways"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Team and Enterprise",
+        "ChatGPT Business"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Open WebUI groups",
+        "LibreChat"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    },
+    {
+      "id": 74,
+      "name": "data-portability",
+      "description": "See, export, move and delete everything Alpha stores about you.",
+      "emoji": "📦",
+      "stage": "beta",
+      "ready_by": "2026-10-30",
+      "status": "live",
+      "epic": "A3",
+      "dependencies": [
+        "user-database"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude and ChatGPT data export"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    },
+    {
+      "id": 77,
+      "name": "multi-agent-delegation",
+      "description": "An agent splits a job, hands parts to sub-agents or other agents, and combines the results with a record of who did what.",
+      "emoji": "🪢",
+      "stage": "pre-release",
+      "ready_by": "2027-04-15",
+      "status": "missing",
+      "epic": "A7",
+      "dependencies": [
+        "agent-service",
+        "agent-sdk",
+        "agent-identity"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "Claude Code subagents and agent teams",
+        "Claude Managed Agents multiagent orchestration"
+      ],
+      "claude": {
+        "does_this": true,
+        "confidence": "100%"
+      },
+      "os_options": [
+        "Hermes Agent",
+        "OpenHands",
+        "LangGraph",
+        "CrewAI",
+        "AutoGen"
+      ],
+      "location": null,
+      "provenance": false,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    },
+    {
+      "id": 78,
+      "name": "auto-router",
+      "description": "An Auto option that picks the model for each turn by task, cost, speed and availability, and names the model it chose.",
+      "emoji": "🧭",
+      "stage": "pre-release",
+      "ready_by": "2027-04-15",
+      "status": "building",
+      "epic": "F2",
+      "dependencies": [
+        "model-router",
+        "query-router",
+        "benchmark-evaluation-datasets"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "OpenRouter Auto",
+        "ChatGPT automatic model switching"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "70%"
+      },
+      "os_options": [
+        "RouteLLM",
+        "LiteLLM router",
+        "Katanemo Arch-Router"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    },
+    {
+      "id": 79,
+      "name": "auto-router-language",
+      "description": "Detects the language of each turn and sends it to the model that serves that language best, using per-language scores.",
+      "emoji": "🗣️",
+      "stage": "pre-release",
+      "ready_by": "2027-04-15",
+      "status": "building",
+      "epic": "A2",
+      "dependencies": [
+        "auto-router",
+        "local-benchmarks"
+      ],
+      "looking_for_partner": false,
+      "os_product": null,
+      "os_product_url": null,
+      "os_product_description": null,
+      "os_product_links": [],
+      "maintainers": [],
+      "maintainers_url": [],
+      "compare": [
+        "None that routes by language across model families"
+      ],
+      "claude": {
+        "does_this": false,
+        "confidence": "80%"
+      },
+      "os_options": [
+        "GlotLID",
+        "fastText language ID"
+      ],
+      "location": null,
+      "provenance": true,
+      "hours": {
+        "personal": null,
+        "mvp": null,
+        "civic": null,
+        "claude": null
+      }
+    }
+  ]
+}
