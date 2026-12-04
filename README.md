@@ -47,23 +47,68 @@ If you lengthen a subtitle, widen its box (`w`) or split it over two lines and s
 - `assets/styles.css`: styles, including dark mode and reduced motion.
 - `roadmap.html`, `assets/roadmap.js`, `assets/roadmap.css`: the roadmap page, which reads `roadmap/roadmap.js`.
 - `scripts/pull-roadmap.mjs`: sheet to `roadmap/`; `scripts/pull-partners.mjs`: Notion to `data/`.
+- `assets/processes.js`: the repeatable process behind each step (what the partner does, what we do, when it is done) and the kinds of contribution. Draft wording; edit freely.
+- `assets/partners-model.js`: joins the Notion pull with the flywheel enrichment, for both pages.
 
 Plain HTML, CSS and JavaScript, no dependencies.
 
 ## Partner pipeline
 
-`pipeline.html` is a dashboard of the Potluck Partner Tracker in Notion: one column per stage (Inbound, Radar, Developing, Confirmed, Live, Deferred), filters by owner, contributor type and milestone, and a flag on rows that need attention (past Inbound with no owner, or owned and untouched for 14 days, 30 once Live). Click a card for its offer, ask and status notes, and a link back to Notion.
+`pipeline.html` is a dashboard of the Potluck Partner Tracker in Notion, with three views:
+
+- **Stages**: one column per stage (Inbound, Radar, Developing, Confirmed, Live, Deferred).
+- **Flywheels**: where each partner sits in the flywheels, step by step, and a "Needs a placement" queue with a suggested step for each partner. Above it, a ledger of contributions by where they land in the commons flywheel: pledged, delivered, or in the commons (open and usable by anyone).
+- **Notion (raw)**: the rows exactly as pulled, with nothing added. Click a column to sort.
+
+Filters cover owner, contributor type, milestone, flywheel and roadmap item. A row needs attention when it is past Inbound with no owner or no flywheel placement, owned and untouched for 14 days (30 once Live), Confirmed or Live with no roadmap item, or naming a roadmap item that doesn't exist.
+
+Click any partner for its Notion fields and, beside them, its place in the flywheels:
+
+- **Placements**: a step in any flywheel (Alpha · Pilot, Funders · Match, Commons · Invite…), with a status (proposed, active, done, declined) and a note. Each shows that step's process: what they do, what we do, and when it is done.
+- **Contributions**: kind, what, amount, the roadmap item it builds, status, date, and whether the partner can see it. Each says where it lands in the commons.
+- **Next step** and a date.
+
+### Set up
 
 Partner data is private and this repo is public, so the data never goes into git. Each person pulls it to their own machine:
 
-1. Create an internal integration at [notion.so/profile/integrations](https://www.notion.so/profile/integrations) with read access, and copy its token.
+1. Create an internal integration at [notion.so/profile/integrations](https://www.notion.so/profile/integrations) and copy its token. Read access is enough to look; to share your flywheel edits with the team it also needs **Update content**.
 2. On the tracker in Notion, open **⋯ → Connections** and add the integration.
 3. Put `NOTION_TOKEN=…` in a `.env` file at the repo root.
-4. Run `node scripts/pull-partners.mjs` (Node 22 or later), then open `pipeline.html`.
+4. Run `node scripts/pull-partners.mjs` (Node 22 or later).
+5. Run `node scripts/serve.mjs` and open [localhost:8000/pipeline.html](http://localhost:8000/pipeline.html).
 
-The script writes `data/partners.local.js`. Both `data/` and `.env` are gitignored. It copies only pipeline fields: names, stages, owners, types, milestones, offer, ask and status notes. Contact details (POC names and emails, press contacts, social handles) stay in Notion. When the tracker gains the fields proposed in the technical-partnerships plan (Lane, Flywheel, Level, Showcase, Eng counterpart, Next step), the script picks them up and the card details show them.
+The pull writes `data/partners.local.js`. Flywheel edits save to `data/enrichment.local.js`. Both `data/` and `.env` are gitignored. The pull copies only pipeline fields: names, stages, owners, types, milestones, offer, ask and status notes. Contact details (POC names and emails, press contacts, social handles) stay in Notion.
 
-Without the data file, the page shows these setup steps instead, so publishing the site exposes nothing.
+You can also open `pipeline.html` without the server. Edits then stay in that browser until you start the server, and the page says so.
+
+### Share edits through Notion
+
+Flywheel edits start on your machine. To put them in the tracker, where teammates pick them up on their next pull:
+
+```sh
+node scripts/push-enrichment.mjs            # shows what would change; writes nothing
+node scripts/push-enrichment.mjs --write    # writes it to Notion
+```
+
+Each partner row gets `Flywheel`, `Flywheel step`, `Next step`, `Next step date`, `Contributions` (one line each, for reading in Notion) and `Flywheel data` (the full record as JSON, which the pull reads back). If the tracker lacks those columns, the script says so; add them in Notion, or run once with `--write --create-properties`. It only pushes partners edited since the last push, and skips any whose Notion copy is newer, so pull first. Whichever copy was edited last wins.
+
+### How the pipeline, flywheels and roadmap connect
+
+- A partner's **Roadmap items** (from Notion) suggest a placement: a compute item (epic F7) suggests Compute · Pledge, any other item suggests Commons · Showcase, where work lands in Alpha.
+- A **contribution** can name the roadmap item it builds. If that item is live on the roadmap and the contribution isn't yet marked as in the commons, the editor asks whether it should be.
+- On `roadmap.html`, each item's partner list shows where those partners sit in the flywheels, when your enrichment file is present.
+- The **Partner lens** shows a partner's items on the public roadmap; items that are hidden or misspelled stay in the staff-only box.
+
+### The partner layer in the explorer
+
+On a machine with the pulled data, the explorer shows a **Partner layer** switch beside the tabs. It is off whenever you open a new tab, so demos stay clean, and turning it off hides everything below at once. With it on:
+
+- each step shows how many partners are placed there;
+- each step's panel adds its process, the partners at that step, and (on commons steps) the contributions landing there;
+- the **Partner lens** picks one partner, lights up their steps and shows what that partner could see: confirmed steps and the contributions marked as shareable. Proposed steps, notes and owners stay in a separate staff-only box. This is the groundwork for showing partners their own place in the flywheel.
+
+On the public site the data files are missing, so neither the switch nor any partner detail appears.
 
 ## Roadmap
 

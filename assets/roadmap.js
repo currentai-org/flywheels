@@ -385,6 +385,14 @@
     const product = i.os_product ? `${safeUrl(i.os_product_url)
       ? `<a href="${esc(i.os_product_url)}" target="_blank" rel="noopener">${esc(i.os_product)}</a>` : esc(i.os_product)}` : "";
     const pipelineLink = (p) => `pipeline.html#partner=${encodeURIComponent(p.id)}`;
+    // Where each partner sits in the flywheels, from the pipeline's enrichment (when loaded).
+    const PM = window.PartnerModel;
+    const placedAs = (p) => {
+      const mp = PM && PM.available && PM.byId[p.id];
+      if (!mp) return "";
+      const steps = PM.placements(mp).map((x) => PM.stepById[x.step].label);
+      return steps.length ? `<span class="partner-steps">${esc(steps.join(", "))}</span>` : "";
+    };
 
     $("detail-body").innerHTML = `
       <div class="detail-head">
@@ -413,7 +421,7 @@
       ${hoursDetail(i.hours)}
       ${partnerData ? `<h3>Partners in the tracker</h3>${i.partners.length
         ? `<ul class="partner-list">${i.partners.map((p) => `<li><a href="${pipelineLink(p)}">${esc(p.name)}</a>
-            <span class="partner-chip partner-chip--${esc((p.status || "").toLowerCase())}">${esc(p.status || "No status")}</span></li>`).join("")}</ul>`
+            <span class="partner-chip partner-chip--${esc((p.status || "").toLowerCase())}">${esc(p.status || "No status")}</span>${placedAs(p)}</li>`).join("")}</ul>`
         : `<p class="prose muted">None yet. Add this item's name to a partner's <em>Roadmap items</em> in the tracker.</p>`}` : ""}
       ${i.internal ? `<div class="internal">
         <h3>Internal</h3>
