@@ -324,6 +324,126 @@ a { color: inherit; }
 .stage { min-width: 0; }
 .canvas-hint { display: none; margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
 
+/* ---------- partner layer (staff only; never on the public site) ---------- */
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.staff[hidden] { display: none; }
+.staff { display: inline-flex; align-items: center; gap: 10px; }
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.switch:hover { color: var(--ink); }
+.switch:focus-visible { outline: 2px solid var(--teal-line); outline-offset: 2px; border-radius: 6px; }
+.switch-track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--rule);
+  transition: background 0.15s ease;
+}
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s ease;
+}
+.switch[aria-checked="true"] { color: var(--ink); }
+.switch[aria-checked="true"] .switch-track { background: var(--teal-line); }
+.switch[aria-checked="true"] .switch-track::after { transform: translateX(12px); }
+.lens {
+  font: inherit;
+  font-size: 13px;
+  max-width: 220px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+.lens[hidden] { display: none; }
+
+.badge { display: none; pointer-events: none; }
+.staff-on .badge { display: inline; }
+.badge-dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.badge-text {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--surface);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* lens: light up the partner's steps, dim the rest */
+.has-lens .node:not(.is-lens) { opacity: 0.3; }
+.has-lens .node.is-lens .node-box { stroke-width: 2.5; }
+.has-lens .edge .edge-line, .has-lens .edge .edge-head { opacity: 0.35; }
+
+.staff-block {
+  margin-top: 22px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--rule);
+}
+.staff-block h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.staff-block h4 { margin: 14px 0 2px; font-size: 14px; font-weight: 600; }
+.staff-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: var(--teal-title);
+}
+.staff-note { font-size: 14px; color: var(--ink-2); }
+.panel .process {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 4px 0 10px;
+  font-size: 14px;
+}
+.panel .process dt { font-weight: 600; color: var(--teal-stroke); }
+.panel .process dd { margin: 0; color: var(--ink-2); }
+.ledger-mini { list-style: none; margin: 0 0 12px; padding: 0; }
+.ledger-mini li { padding: 6px 0; border-top: 1px solid var(--rule); }
+.ledger-mini li:first-child { border-top: 0; }
+.ledger-mini-n { display: block; font-size: 13px; color: var(--ink-2); }
+
+.partner-safe {
+  margin: 12px 0 0;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--teal-line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.partner-safe h3 { margin-top: 14px; }
+.partner-safe-tag {
+  font-size: 12px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-stroke);
+}
+.lens-step { padding: 8px 0; border-top: 1px solid var(--rule); }
+.lens-step:first-of-type { border-top: 0; padding-top: 0; }
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 960px) {

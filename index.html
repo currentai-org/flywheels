@@ -16,7 +16,10 @@
 
   <main class="layout">
     <section class="stage" aria-label="Flywheel diagram">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Choose a flywheel"></div>
+      <div class="controls">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Choose a flywheel"></div>
+        <div class="staff" id="staff" hidden></div>
+      </div>
       <div class="canvas">
         <svg id="diagram" role="group" aria-label="Flywheel diagram. Steps are buttons; select one for details."></svg>
       </div>
@@ -36,6 +39,13 @@
   <noscript><p class="noscript">This explorer needs JavaScript to draw the diagrams.</p></noscript>
   <script src="assets/data.js"></script>
   <script src="assets/geometry.js"></script>
+  <!-- Partner layer: only on machines with the private data files (see README). -->
+  <script src="assets/processes.js"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="assets/partners-model.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
