@@ -54,7 +54,19 @@ async function personName(user) {
 
 const plain = (rich) => (rich || []).map((t) => t.plain_text).join("").trim();
 
-// Only these properties leave Notion. Contact details (POC names and emails, press
+// "Roadmap items" holds two kinds of tag. Gray tags are roadmap slugs that someone
+// has judged a fit; the pages join on those. Orange tags are the contribution form's
+// builder options ("Benchmarking / eval", "Compute"…): what a contributor says they
+// offer. They are not roadmap items, so they are split out into `offers`. Either
+// signal is enough: the colour, or a name the form uses.
+const OFFERED_COLOR = "orange";
+const FORM_OPTIONS = new Set([
+  "Foundation model", "Fine-tuning capabilities", "Benchmarking / eval", "Safety tooling",
+  "Compute", "Datasets / multilingual data", "Application layer", "Maintainer work", "Other",
+]);
+const isOffered = (o) => o.color === OFFERED_COLOR || FORM_OPTIONS.has(o.name);
+
+// Only these properties leave Notion. Reach is an audience size, not a contact. Contact details (POC names and emails, press
 // contacts, social handles, the Contacts relation) are left behind on purpose.
 // The last block is the fields the technical-partnerships plan proposes adding;
 // they show up on the page as soon as the tracker has them.
@@ -85,6 +97,7 @@ const FIELDS = {
   owners: "Relationship Owner",
   inbound: "Inbound Date",
   website: "Website",
+  reach: "Reach",
   offer: "Offer",
   ask: "Ask",
   notes: "Status Notes",
@@ -109,6 +122,11 @@ async function toPartner(page) {
   for (const [key, prop] of Object.entries(FIELDS)) {
     const value = await readProp(page.properties[prop]);
     if (value !== undefined) row[key] = value;
+  }
+  const tags = page.properties[FIELDS.roadmapItems];
+  if (tags?.type === "multi_select") {
+    row.roadmapItems = tags.multi_select.filter((o) => !isOffered(o)).map((o) => o.name);
+    row.offers = tags.multi_select.filter(isOffered).map((o) => o.name);
   }
   // The full enrichment record, as JSON, so a teammate's edits come back on pull.
   if (typeof row.flywheelData === "string") {
