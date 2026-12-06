@@ -54,11 +54,12 @@ async function personName(user) {
 
 const plain = (rich) => (rich || []).map((t) => t.plain_text).join("").trim();
 
-// "Roadmap items" holds two kinds of tag. Gray tags are roadmap slugs that someone
-// has judged a fit; the pages join on those. Orange tags are the contribution form's
-// builder options ("Benchmarking / eval", "Compute"…): what a contributor says they
-// offer. They are not roadmap items, so they are split out into `offers`. Either
-// signal is enough: the colour, or a name the form uses.
+// Two different things, kept apart:
+//   "Offers"         what a contributor says they bring: the contribution form's
+//                    builder options ("Benchmarking / eval", "Compute"…).
+//   "Roadmap items"  roadmap slugs where we judge they belong. The pages join on these.
+// Until every offer has moved to the Offers field, orange tags (or form option
+// names) found in "Roadmap items" are treated as offers too, never as roadmap items.
 const OFFERED_COLOR = "orange";
 const FORM_OPTIONS = new Set([
   "Foundation model", "Fine-tuning capabilities", "Benchmarking / eval", "Safety tooling",
@@ -98,6 +99,7 @@ const FIELDS = {
   inbound: "Inbound Date",
   website: "Website",
   reach: "Reach",
+  offers: "Offers",
   offer: "Offer",
   ask: "Ask",
   notes: "Status Notes",
@@ -126,7 +128,8 @@ async function toPartner(page) {
   const tags = page.properties[FIELDS.roadmapItems];
   if (tags?.type === "multi_select") {
     row.roadmapItems = tags.multi_select.filter((o) => !isOffered(o)).map((o) => o.name);
-    row.offers = tags.multi_select.filter(isOffered).map((o) => o.name);
+    const stray = tags.multi_select.filter(isOffered).map((o) => o.name);
+    row.offers = [...new Set([...(row.offers || []), ...stray])];
   }
   // The full enrichment record, as JSON, so a teammate's edits come back on pull.
   if (typeof row.flywheelData === "string") {

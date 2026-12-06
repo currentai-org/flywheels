@@ -147,7 +147,7 @@ The Potluck Partner Tracker has a *Roadmap items* field. It holds the names of t
 - the pipeline flags Confirmed and Live partners with no roadmap item, and any name in *Roadmap items* that matches no item;
 - the pipeline can filter by roadmap item.
 
-The field also carries orange tags: the contribution form's builder options (*Benchmarking / eval*, *Compute* and so on), which say what a contributor offers rather than which roadmap item they fit. The pull splits those out by colour (or by the form's option names) into a separate list, shown on the pipeline as *Says they offer* with its own filter. They never count as roadmap items, so they don't raise "not on the roadmap" flags or satisfy "no roadmap item". Keep roadmap slugs gray.
+What a contributor says they bring (the contribution form's builder options: *Benchmarking / eval*, *Compute* and so on) belongs in the separate *Offers* field, not here. *Roadmap items* is where we judge they belong. The pipeline shows Offers as *Says they offer*, with its own filter. Any orange tag or form option name still in *Roadmap items* is read as an offer, never as a roadmap item, so it can't raise a "not on the roadmap" flag or satisfy "no roadmap item".
 
 Notion allows 100 options on a field, and the roadmap already has more items than that, so the field only offers the names in use. Type a new name to add it, and if the pipeline flags it as not on the roadmap, correct the spelling.
 

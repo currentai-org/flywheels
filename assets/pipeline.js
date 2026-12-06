@@ -39,7 +39,7 @@
     ["milestones", "Milestone"], ["sources", "Source"], ["mou", "MOU Status"], ["nda", "NDA signed"],
     ["owners", "Relationship Owner"], ["inbound", "Inbound Date"], ["website", "Website"],
     ["offer", "Offer"], ["ask", "Ask"], ["notes", "Status Notes"], ["roadmapItems", "Roadmap items"],
-    ["offers", "Roadmap items (offered, orange)"], ["reach", "Reach"],
+    ["offers", "Offers"], ["reach", "Reach"],
     ["lanes", "Lane"], ["flywheel", "Flywheel"], ["flywheelSteps", "Flywheel step"], ["level", "Level"],
     ["showcases", "Showcase"], ["engCounterpart", "Eng counterpart"], ["nextStep", "Next step"],
     ["nextStepDate", "Next step date"], ["contributionSummary", "Contributions"], ["edited", "Last edited time"],
