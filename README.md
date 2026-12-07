@@ -149,6 +149,8 @@ The Potluck Partner Tracker has a *Roadmap items* field. It holds the names of t
 
 What a contributor says they bring (the contribution form's builder options: *Benchmarking / eval*, *Compute* and so on) belongs in the separate *Offers* field, not here. *Roadmap items* is where we judge they belong. The pipeline shows Offers as *Says they offer*, with its own filter. Any orange tag or form option name still in *Roadmap items* is read as an offer, never as a roadmap item, so it can't raise a "not on the roadmap" flag or satisfy "no roadmap item".
 
+The pull finds *Roadmap items* and *Offers* by their Notion property ids, so renaming either field in Notion doesn't break it.
+
 Notion allows 100 options on a field, and the roadmap already has more items than that, so the field only offers the names in use. Type a new name to add it, and if the pipeline flags it as not on the roadmap, correct the spelling.
 
 ### From aipotluck.org

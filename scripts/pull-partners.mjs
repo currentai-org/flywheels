@@ -119,13 +119,25 @@ const FIELDS = {
   flywheelData: "Flywheel data",
 };
 
+// Notion property ids survive a rename; names don't. For the fields the pages join
+// on, look the property up by id when the name is no longer there.
+const FIELD_IDS = {
+  roadmapItems: "R1VfRw",
+  offers: "WnxFQg",
+};
+function propOf(page, key) {
+  const byName = page.properties[FIELDS[key]];
+  if (byName || !FIELD_IDS[key]) return byName;
+  return Object.values(page.properties).find((p) => p.id === FIELD_IDS[key]);
+}
+
 async function toPartner(page) {
   const row = { id: page.id, url: page.url, edited: page.last_edited_time };
-  for (const [key, prop] of Object.entries(FIELDS)) {
-    const value = await readProp(page.properties[prop]);
+  for (const key of Object.keys(FIELDS)) {
+    const value = await readProp(propOf(page, key));
     if (value !== undefined) row[key] = value;
   }
-  const tags = page.properties[FIELDS.roadmapItems];
+  const tags = propOf(page, "roadmapItems");
   if (tags?.type === "multi_select") {
     row.roadmapItems = tags.multi_select.filter((o) => !isOffered(o)).map((o) => o.name);
     const stray = tags.multi_select.filter(isOffered).map((o) => o.name);
