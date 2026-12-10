@@ -11,6 +11,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { savePartnerSnapshot } from "./history.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 try { process.loadEnvFile(join(root, ".env")); } catch { /* no .env, use the shell's env */ }
@@ -105,7 +106,7 @@ const FIELDS = {
 };
 
 async function toPartner(page) {
-  const row = { id: page.id, url: page.url, edited: page.last_edited_time };
+  const row = { id: page.id, url: page.url, created: page.created_time, edited: page.last_edited_time };
   for (const [key, prop] of Object.entries(FIELDS)) {
     const value = await readProp(page.properties[prop]);
     if (value !== undefined) row[key] = value;
@@ -141,3 +142,7 @@ await writeFile(
     `window.PARTNER_DATA = ${JSON.stringify(payload, null, 2)};\n`,
 );
 console.log(`Wrote ${partners.length} partners to ${OUT.replace(root + "/", "")}`);
+
+// A dated copy for scripts/build-history.mjs, which turns snapshots into stage moves.
+const snap = await savePartnerSnapshot(root, payload);
+console.log(`Saved a snapshot to ${snap.replace(root + "/", "")}`);
