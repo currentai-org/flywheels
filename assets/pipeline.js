@@ -39,6 +39,7 @@
     ["milestones", "Milestone"], ["sources", "Source"], ["mou", "MOU Status"], ["nda", "NDA signed"],
     ["owners", "Relationship Owner"], ["inbound", "Inbound Date"], ["website", "Website"],
     ["offer", "Offer"], ["ask", "Ask"], ["notes", "Status Notes"], ["roadmapItems", "Roadmap items"],
+    ["offers", "Offers"], ["reach", "Reach"],
     ["lanes", "Lane"], ["flywheel", "Flywheel"], ["flywheelSteps", "Flywheel step"], ["level", "Level"],
     ["showcases", "Showcase"], ["engCounterpart", "Eng counterpart"], ["nextStep", "Next step"],
     ["nextStepDate", "Next step date"], ["contributionSummary", "Contributions"], ["edited", "Last edited time"],
@@ -66,8 +67,9 @@
     const owners = p.owners || [];
     const age = p.edited ? Math.floor((now - Date.parse(p.edited)) / DAY) : null;
     const items = M.itemsOf(p);
-    const text = [p.name, p.offer, p.ask, p.notes, ...(p.types || []), ...items].join(" ").toLowerCase();
-    return Object.assign(p, { stage, owners, age, items, text });
+    const offers = p.offers || [];
+    const text = [p.name, p.offer, p.ask, p.notes, ...(p.types || []), ...items, ...offers].join(" ").toLowerCase();
+    return Object.assign(p, { stage, owners, age, items, offers, text });
   });
 
   function flagsOf(p) {
@@ -85,7 +87,7 @@
 
   // Inbound is most of the tracker (form submissions), so it starts collapsed.
   const state = {
-    view: "stages", q: "", owner: "", type: "", milestone: "", flywheel: "", item: "",
+    view: "stages", q: "", owner: "", type: "", milestone: "", flywheel: "", item: "", offers: "",
     attention: false, hidden: new Set(["Inbound"]), sort: { key: "name", dir: 1 },
   };
   let draft = null; // the open partner's enrichment, being edited
@@ -98,6 +100,7 @@
   fillSelect("type", "All types", uniq(partners.flatMap((p) => p.types || [])));
   fillSelect("milestone", "All milestones", uniq(partners.flatMap((p) => p.milestones || [])));
   fillSelect("item", "All roadmap items", uniq(partners.flatMap((p) => p.items)), [[NO_OWNER, "No roadmap item"]]);
+  fillSelect("offers", "Anything", uniq(partners.flatMap((p) => p.offers)));
   $("flywheel").innerHTML = [["", "All flywheels"], [UNPLACED, "No placement yet"], ...M.loops.map((l) => [l.id, l.title])]
     .map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
 
@@ -109,7 +112,7 @@
   });
 
   $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
-  for (const key of ["owner", "type", "milestone", "flywheel", "item"]) {
+  for (const key of ["owner", "type", "milestone", "flywheel", "item", "offers"]) {
     $(key).addEventListener("change", (e) => { state[key] = e.target.value; render(); });
   }
   $("attention").addEventListener("change", (e) => { state.attention = e.target.checked; render(); });
@@ -174,6 +177,7 @@
     if (state.milestone && !(p.milestones || []).includes(state.milestone)) return false;
     if (state.item === NO_OWNER && p.items.length) return false;
     if (state.item && state.item !== NO_OWNER && !p.items.includes(state.item)) return false;
+    if (state.offers && !p.offers.includes(state.offers)) return false;
     if (state.flywheel === UNPLACED && M.placements(p).length) return false;
     if (state.flywheel && state.flywheel !== UNPLACED && !M.loopsOf(p).includes(state.flywheel)) return false;
     if (state.attention && !flagsOf(p).length) return false;
@@ -443,6 +447,8 @@
       ["Contributor type", (p.types || []).join(", ")],
       ["Milestone", (p.milestones || []).join(", ")],
       ["Roadmap items", p.items.length ? "__items__" : ""],
+      ["Says they offer", p.offers.join(", ")],
+      ["Reach", p.reach],
       ["Source", (p.sources || []).join(", ")],
       ["MOU", p.mou],
       ["NDA signed", p.nda ? "Yes" : ""],

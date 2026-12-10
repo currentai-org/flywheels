@@ -54,7 +54,20 @@ async function personName(user) {
 
 const plain = (rich) => (rich || []).map((t) => t.plain_text).join("").trim();
 
-// Only these properties leave Notion. Contact details (POC names and emails, press
+// Two different things, kept apart:
+//   "Offers"         what a contributor says they bring: the contribution form's
+//                    builder options ("Benchmarking / eval", "Compute"…).
+//   "Roadmap items"  roadmap slugs where we judge they belong. The pages join on these.
+// Until every offer has moved to the Offers field, orange tags (or form option
+// names) found in "Roadmap items" are treated as offers too, never as roadmap items.
+const OFFERED_COLOR = "orange";
+const FORM_OPTIONS = new Set([
+  "Foundation model", "Fine-tuning capabilities", "Benchmarking / eval", "Safety tooling",
+  "Compute", "Datasets / multilingual data", "Application layer", "Maintainer work", "Other",
+]);
+const isOffered = (o) => o.color === OFFERED_COLOR || FORM_OPTIONS.has(o.name);
+
+// Only these properties leave Notion. Reach is an audience size, not a contact. Contact details (POC names and emails, press
 // contacts, social handles, the Contacts relation) are left behind on purpose.
 // The last block is the fields the technical-partnerships plan proposes adding;
 // they show up on the page as soon as the tracker has them.
@@ -85,6 +98,8 @@ const FIELDS = {
   owners: "Relationship Owner",
   inbound: "Inbound Date",
   website: "Website",
+  reach: "Reach",
+  offers: "Offers",
   offer: "Offer",
   ask: "Ask",
   notes: "Status Notes",
@@ -104,11 +119,29 @@ const FIELDS = {
   flywheelData: "Flywheel data",
 };
 
+// Notion property ids survive a rename; names don't. For the fields the pages join
+// on, look the property up by id when the name is no longer there.
+const FIELD_IDS = {
+  roadmapItems: "R1VfRw",
+  offers: "WnxFQg",
+};
+function propOf(page, key) {
+  const byName = page.properties[FIELDS[key]];
+  if (byName || !FIELD_IDS[key]) return byName;
+  return Object.values(page.properties).find((p) => p.id === FIELD_IDS[key]);
+}
+
 async function toPartner(page) {
   const row = { id: page.id, url: page.url, edited: page.last_edited_time };
-  for (const [key, prop] of Object.entries(FIELDS)) {
-    const value = await readProp(page.properties[prop]);
+  for (const key of Object.keys(FIELDS)) {
+    const value = await readProp(propOf(page, key));
     if (value !== undefined) row[key] = value;
+  }
+  const tags = propOf(page, "roadmapItems");
+  if (tags?.type === "multi_select") {
+    row.roadmapItems = tags.multi_select.filter((o) => !isOffered(o)).map((o) => o.name);
+    const stray = tags.multi_select.filter(isOffered).map((o) => o.name);
+    row.offers = [...new Set([...(row.offers || []), ...stray])];
   }
   // The full enrichment record, as JSON, so a teammate's edits come back on pull.
   if (typeof row.flywheelData === "string") {
