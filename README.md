@@ -79,7 +79,7 @@ Partner data is private and this repo is public, so the data never goes into git
 4. Run `node scripts/pull-partners.mjs` (Node 22 or later).
 5. Run `node scripts/serve.mjs` and open [localhost:8000/pipeline.html](http://localhost:8000/pipeline.html).
 
-The pull writes `data/partners.local.js`. Flywheel edits save to `data/enrichment.local.js`. Both `data/` and `.env` are gitignored. The pull copies only pipeline fields: names, stages, owners, types, milestones, offer, ask and status notes. Contact details (POC names and emails, press contacts, social handles) stay in Notion.
+The pull writes `data/partners.local.js`. Flywheel edits save to `data/enrichment.local.js`. Both `data/` and `.env` are gitignored. The pull copies only pipeline fields: names, stages, owners, types, milestones, offer, ask, reach and status notes. Contact details (POC names and emails, press contacts, social handles) stay in Notion.
 
 You can also open `pipeline.html` without the server. Edits then stay in that browser until you start the server, and the page says so.
 
@@ -183,6 +183,10 @@ The Potluck Partner Tracker has a *Roadmap items* field. It holds the names of t
 - items looking for a partner, with nobody at Developing or later, are flagged;
 - the pipeline flags Confirmed and Live partners with no roadmap item, and any name in *Roadmap items* that matches no item;
 - the pipeline can filter by roadmap item.
+
+What a contributor says they bring (the contribution form's builder options: *Benchmarking / eval*, *Compute* and so on) belongs in the separate *Offers* field, not here. *Roadmap items* is where we judge they belong. The pipeline shows Offers as *Says they offer*, with its own filter. Any orange tag or form option name still in *Roadmap items* is read as an offer, never as a roadmap item, so it can't raise a "not on the roadmap" flag or satisfy "no roadmap item".
+
+The pull finds *Roadmap items* and *Offers* by their Notion property ids, so renaming either field in Notion doesn't break it.
 
 Notion allows 100 options on a field, and the roadmap already has more items than that, so the field only offers the names in use. Type a new name to add it, and if the pipeline flags it as not on the roadmap, correct the spelling.
 
