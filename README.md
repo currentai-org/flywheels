@@ -6,7 +6,7 @@ An interactive explorer for Current AI's flywheels. The commons flywheel stays f
 
 ## Look at it
 
-Open `index.html` in a browser. There is no build step and nothing to install. `roadmap.html` is the roadmap and `pipeline.html` the partner pipeline.
+Open `index.html` in a browser. There is no build step and nothing to install. `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it.
 
 To serve it locally instead:
 
@@ -46,7 +46,8 @@ If you lengthen a subtitle, widen its box (`w`) or split it over two lines and s
 - `assets/app.js`: draws the SVG, switches loops, fills the side panel and keeps the URL in step.
 - `assets/styles.css`: styles, including dark mode and reduced motion.
 - `roadmap.html`, `assets/roadmap.js`, `assets/roadmap.css`: the roadmap page, which reads `roadmap/roadmap.js`.
-- `scripts/pull-roadmap.mjs`: sheet to `roadmap/`; `scripts/pull-partners.mjs`: Notion to `data/`.
+- `scripts/pull-roadmap.mjs`: sheet to `roadmap/`; `scripts/pull-partners.mjs`: Notion to `data/`. Both save a dated snapshot through `scripts/history.mjs`.
+- `movement.html`, `assets/movement.js`, `assets/movement.css`: the movement page, which reads `data/history.local.js` from `scripts/build-history.mjs`.
 - `assets/processes.js`: the repeatable process behind each step (what the partner does, what we do, when it is done) and the kinds of contribution. Draft wording; edit freely.
 - `assets/partners-model.js`: joins the Notion pull with the flywheel enrichment, for both pages.
 
@@ -109,6 +110,42 @@ On a machine with the pulled data, the explorer shows a **Partner layer** switch
 - the **Partner lens** picks one partner, lights up their steps and shows what that partner could see: confirmed steps and the contributions marked as shareable. Proposed steps, notes and owners stay in a separate staff-only box. This is the groundwork for showing partners their own place in the flywheel.
 
 On the public site the data files are missing, so neither the switch nor any partner detail appears.
+
+## Are the wheels turning?
+
+`movement.html` shows how partners and roadmap items move through the flywheels, week by week:
+
+- **Last four weeks**: new inbound, qualified (left Inbound), moved forward, reached Confirmed, went Live, each against the four weeks before; and median days from arrival to Confirmed.
+- **By flywheel step**: Map (roadmap items added), Discover (new partners, share qualified within 14 days), Invite (reached Confirmed, median days), Build (items started building), Showcase (items gone live, partners gone Live). Funder, Alpha and Compute steps appear once placements reach Notion through `push-enrichment.mjs`; each pull then records them.
+- **Partners at each stage, end of week**: a stacked bar per week.
+- **Moves per week**: the same counts as a table.
+- **Not moving**: partners at Radar, Developing or Confirmed whose stage hasn't changed in 30 days.
+
+The contributor type filter turns the page into the Funder flywheel's view.
+
+### Where the history comes from
+
+Notion records no date for a stage change. So every pull also saves a small dated snapshot (`partners/YYYY-MM-DD.json`, and `roadmap/YYYY-MM-DD.json` from `pull-roadmap.mjs`), and `build-history.mjs` compares consecutive snapshots to find the moves:
+
+```sh
+node scripts/pull-partners.mjs      # also saves today's snapshot
+node scripts/pull-roadmap.mjs       # same, for roadmap item statuses
+node scripts/build-history.mjs      # snapshots -> data/history.local.js
+```
+
+A move is dated by the row's last edit when that falls between two pulls, so pull at least weekly. A second pull on the same day replaces the first. The first snapshot is only a baseline.
+
+For the time before your first snapshot, Notion's version history has the moves. The public API can't read it, but the Notion MCP server's `get-version-changes` tool can, a week at a time. Ask Claude to call it on the tracker for each week you want and save each response as JSON in one folder, then run `node scripts/import-notion-changes.mjs that-folder`. It keeps only partner, time and stage; contact details are dropped. Stages renamed since (Exploring, Negotiating) are mapped in `scripts/history.mjs`.
+
+### Why the data stays local
+
+Organizations are careful about where their partner data lives, and they should be. A list of who they are talking to, at what stage, is commercially and politically sensitive. So this dashboard is a set of files you run on your own machine, and you import your own data into it. There is no server, database or hosted copy to trust.
+
+- The repo holds only code and the public roadmap. Partner data and its history live in `data/`, which is gitignored.
+- Snapshots go to the folder in `FLYWHEELS_HISTORY`, or `data/history` if that isn't set. To share one history across a team without new infrastructure, point it at a folder your organization already trusts (a shared drive, say) and have one person, or a scheduled task, pull daily.
+- Nothing is sent anywhere except the reads from your own Notion workspace and the public roadmap sheet.
+
+Another organization can fork the repo, point the pull at its own tracker, and keep everything on its own machines.
 
 ## Roadmap
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Are the wheels turning? · Current AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <link rel="stylesheet" href="assets/movement.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="roadmap.html">Roadmap</a> · <a href="pipeline.html">Partner pipeline</a> · <span aria-current="page">Movement</span></nav>
+    <h1>Are the wheels turning?</h1>
+    <p class="lede" id="lede">How partners and roadmap items move through the flywheels, week by week.</p>
+  </header>
+
+  <main class="pipe move" id="move">
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="field"><span>Contributor type</span><select id="type"></select></label>
+      <label class="field"><span>Weeks</span>
+        <select id="weeks">
+          <option value="8">Last 8</option>
+          <option value="12" selected>Last 12</option>
+          <option value="26">Last 26</option>
+          <option value="0">All</option>
+        </select>
+      </label>
+    </div>
+    <p class="sync-note" id="coverage" hidden></p>
+
+    <section class="tiles" id="tiles" aria-label="Last four weeks"></section>
+
+    <section class="mv-panel" id="steps-panel" hidden>
+      <h2>By flywheel step</h2>
+      <p class="mv-sub">What each step turned out, over the weeks shown.</p>
+      <div class="steps" id="steps"></div>
+    </section>
+
+    <section class="mv-panel" id="stock-panel" hidden>
+      <h2>Partners at each stage, end of week</h2>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="stock"></div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+
+    <section class="mv-panel" id="flow-panel" hidden>
+      <h2>Moves per week</h2>
+      <div class="table-wrap"><table class="flow" id="flow"></table></div>
+    </section>
+
+    <section class="mv-panel" id="stalled-panel" hidden>
+      <h2>Not moving</h2>
+      <p class="mv-sub">Partners at Radar, Developing or Confirmed whose stage hasn't changed in 30 days.</p>
+      <ul class="plain" id="stalled"></ul>
+    </section>
+
+    <section class="mv-panel" id="recent-panel" hidden>
+      <h2>Recent moves</h2>
+      <ul class="plain" id="recent"></ul>
+    </section>
+
+    <section class="empty" id="empty" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by <code>node scripts/build-history.mjs</code> from dated snapshots that each pull saves. The history names partners, so it stays out of this public repo.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="data/history.local.js" onerror="window.PARTNER_HISTORY = null"></script>
+  <script src="assets/movement.js"></script>
+</body>
+</html>

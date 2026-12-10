@@ -13,8 +13,6 @@
   }
 }
 
-.brand a { text-decoration: none; border-bottom: 1px solid var(--rule); }
-.brand a:hover { color: var(--ink); }
 
 .pipe {
   max-width: 1320px;
