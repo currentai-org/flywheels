@@ -1,0 +1,109 @@
+{
+  "retrieved": "2026-12-11",
+  "how": "Read by hand from ecosyste.ms pages through a page-reading tool, because this session cannot call the API directly. Numbers are as the pages showed them; treat as a demo sample, not a census.",
+  "funds": {
+    "pytorch": {
+      "source": "https://funds.ecosyste.ms/funds/pytorch",
+      "donated": 0, "distributed": 0, "funders": 0, "projects": 1692,
+      "eligibility": "topic or keyword: pytorch",
+      "top_projects": [
+        ["onnxruntime", 248e6, 12800, 1140],
+        ["huggingface_hub", 233e6, 15500, 699],
+        ["transformers", 124e6, 32000, 2620],
+        ["datasets", 66.9e6, 15000, 951],
+        ["burn", 43.5e6, 199, 66],
+        ["thinc", 25.4e6, 8770, 47],
+        ["ray", 23.4e6, 3920, 384],
+        ["sagemaker-python-sdk", 22.8e6, 691, 68],
+        ["einops", 20.7e6, 14500, 888],
+        ["tch-rs", 17.6e6, 1340, 70],
+        ["keras", 17.1e6, 26200, 650],
+        ["wandb", 15.9e6, 9390, 631],
+        ["onnx", 15.9e6, 8730, 515],
+        ["torchmetrics", 11e6, 7450, 340],
+        ["pytorch-image-models", 10.4e6, 7760, 384],
+        ["peft", 8.26e6, 527, 192],
+        ["audio", 5.48e6, 11400, 534],
+        ["diffusers", 5.25e6, 5180, 189],
+        ["tensorboardx", 4.93e6, 2410, 96],
+        ["ultralytics", 4.2e6, 1180, 177],
+        ["open_clip", 3.65e6, 1150, 76],
+        ["array-api-compat", 2.97e6, 1, 10],
+        ["nx", 2.75e6, 169, 56],
+        ["deepmd-kit", 2.64e6, 3, 2],
+        ["kornia", 2.45e6, 5640, 115]
+      ],
+      "columns": ["name", "downloads", "dependent_repos", "dependent_packages"]
+    },
+    "keras": {
+      "source": "https://funds.ecosyste.ms/funds/keras",
+      "donated": 0, "distributed": 0, "funders": 0, "projects": 429
+    },
+    "python": {
+      "source": "https://funds.ecosyste.ms/funds/python",
+      "donated": 40263.67, "distributed": 30962.95, "funders": 36, "projects": 468,
+      "funded_projects": 105, "completed_allocations": 20,
+      "top_funder_amount_on_fund_page": 31875.00,
+      "rounds": [
+        {"round": 19, "month": "2026-10", "amount": 0.00, "status": "skipped, below minimum"},
+        {"round": 20, "month": "2026-11", "amount": 15499.66, "status": "allocated 2026-11-28"},
+        {"round": 21, "month": "2026-12", "amount": 7411.53, "status": "in progress"}
+      ],
+      "funders_page": {
+        "source": "https://funds.ecosyste.ms/funds/python/funders",
+        "note": "This copy looks older than the fund page: its rows sum to $25,263.67, exactly $15,000 less than the fund total, and it lists Sentry at $16,875 (1 donation) where the fund page's top funder is $31,875.",
+        "total": 36, "repeat": 6, "one_time": 30,
+        "rows": [
+          ["Sentry", 16875.00, 1], ["LocalStack", 5252.24, 1], ["Cloudbox", 586.91, 1],
+          ["Questgen.ai", 305.76, 1], ["pallets", 250.00, 5], ["numfocus", 200.00, 4],
+          ["anfora", 175.38, 1], ["Super Reality", 168.11, 1], ["encode", 130.34, 2],
+          ["PCManticore", 104.00, 1], ["Mango", 103.92, 1], ["django", 100.00, 2],
+          ["matplotlib", 100.00, 2], ["samuelcolvin", 100.00, 2], ["oTree", 92.76, 1],
+          ["JonathanHuot", 89.00, 1], ["hynek", 50.00, 1], ["Julian", 50.00, 1],
+          ["asottile", 50.00, 1], ["dvarrazzo", 50.00, 1], ["scikit-learn", 50.00, 1],
+          ["tartley", 50.00, 1], ["thehesiod", 50.00, 1], ["tox-dev", 50.00, 1],
+          ["nedbat", 50.00, 1], ["SiCKRAGE", 38.47, 1], ["Actually Colab", 37.80, 1],
+          ["Richard Littauer", 20.00, 1], ["HyperGAN Foundation", 16.92, 1],
+          ["Dragonfire", 12.31, 1], ["DeepWTO", 12.24, 1], ["PyInquirer", 12.15, 1],
+          ["django-river", 12.00, 1], ["Paul Traylor", 10.00, 1], ["pyrogram", 8.02, 1],
+          ["UrduHack", 0.34, 1]
+        ]
+      },
+      "small_round_example": {
+        "source": "https://funds.ecosyste.ms/funds/python/allocations/june-2026",
+        "total": 500.00, "funders": 20, "projects": 10,
+        "github_sponsors": 8, "open_collective": 2, "invited": 7,
+        "note": "Ten projects at $50 each: requests, urllib3, pytest, pandas, packaging, pydantic, click, typing_extensions, matplotlib, attrs."
+      }
+    }
+  },
+  "packages": {
+    "source_pattern": "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages/<name>",
+    "columns": ["name", "downloads_last_month", "dependent_repos", "dependent_packages", "owner_kind", "total_committers", "dds", "funding_links", "latest_release"],
+    "rows": [
+      ["einops", 27718524, 14487, 871, "user", 29, 0.1997, 0, "2026-01-26"],
+      ["ftfy", 18758639, 5891, 224, "user", 17, 0.1664, 0, "2024-10-26"],
+      ["safetensors", 73895584, 6234, 247, "organization", 47, 0.2915, 0, "2026-06-09"],
+      ["accelerate", 25290228, 15021, 705, "organization", 194, 0.6637, 0, "2026-11-16"],
+      ["peft", 10439998, 527, 192, "organization", 212, 0.7519, 0, "2026-11-19"],
+      ["sentence-transformers", 22585940, 5182, 710, "organization", 173, 0.3633, 0, "2026-11-11"],
+      ["tokenizers", null, null, null, "organization", 112, 0.4598, 0, "2026-10-09"],
+      ["tqdm", 550e6, 143000, 12400, "organization", 120, 0.3072, 5, "2026-09-11"],
+      ["vllm", null, null, null, "organization", 701, 0.8816, 1, "2026-10-05"],
+      ["llama-cpp-python", null, null, null, "user", null, null, 1, "2026-05-11"]
+    ],
+    "notes": {
+      "tqdm": "Downloads and dependents taken from the Keras fund page (550M, 143K repos, 12.4K packages); the package JSON was cut off before those fields.",
+      "dds": "Development distribution score: 1 minus the top committer's share of commits. 0.2 means one person made about 80% of commits.",
+      "unread": "sentencepiece, tiktoken, bitsandbytes, regex: the pages returned errors, likely rate limiting."
+    }
+  },
+  "opencollective": {
+    "huggingface_as_funder": {
+      "source": "https://opencollective.ecosyste.ms/funders/huggingface",
+      "collectives": [["Svelte", 4345.15], ["typescript-eslint", 2938.10], ["Pyodide", 2742.40]],
+      "first": "2021-10-05", "last": "2024-10-02",
+      "note": "Sums of the transactions the page listed; monthly gifts of about $100 to each, ending October 2024 on that page. The list may be incomplete."
+    }
+  }
+}
