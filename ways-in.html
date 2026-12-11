@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ways in · Current AI</title>
+  <meta name="description" content="How each kind of partner reaches the AI commons flywheels, and where they meet it in the product.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/ways-in.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <span aria-current="page">Ways in</span> · <a href="roadmap.html">Roadmap</a> · <a href="pipeline.html">Partner pipeline</a> · <a href="movement.html">Movement</a></nav>
+    <h1 class="wi-title">Ways in</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <main class="wi" id="main">
+    <section class="wi-layers" aria-label="How to read this page">
+      <div class="wi-layer wi-layer--fly"><span class="wi-kicker">Strategy</span><b>The flywheel step it turns</b><span>From the <a href="index.html">flywheels</a>: Map, Invite, Match, Deploy…</span></div>
+      <div class="wi-layer wi-layer--way"><span class="wi-kicker">Process</span><b>The way in</b><span>Who it is for, what happens, what they get back.</span></div>
+      <div class="wi-layer wi-layer--surface"><span class="wi-kicker">Product</span><b>Where they meet it</b><span>The page, badge or button on aipotluck.org, currentai.org or in Alpha.</span></div>
+    </section>
+
+    <div class="wi-toolbar">
+      <div class="tabs" id="loops" role="tablist" aria-label="Filter by flywheel"></div>
+      <div class="tabs" id="setups" role="tablist" aria-label="Filter by who sets it up"></div>
+      <label class="wi-check"><input type="checkbox" id="proposed" checked> Show proposed paths</label>
+    </div>
+    <p class="wi-local" id="local-note" hidden></p>
+
+    <div class="wi-grid">
+      <section aria-label="Ways in">
+        <div class="wi-head" aria-hidden="true">
+          <span>Flywheel step</span><span>Way in</span><span>Where they meet it</span>
+        </div>
+        <ol class="wi-rows" id="rows"></ol>
+        <p class="wi-empty" id="empty" hidden>No ways in match these filters.</p>
+      </section>
+
+      <aside class="panel wi-panel" id="panel" aria-live="polite">
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </div>
+
+    <section class="wi-section" aria-labelledby="coverage-h">
+      <span class="wi-kicker">Coverage</span>
+      <h2 id="coverage-h">Which steps have a way in</h2>
+      <p class="wi-section-lede">Every flywheel step, with the ways in that feed it. A step with none is a step a newcomer can't reach on their own.</p>
+      <div class="wi-coverage" id="coverage"></div>
+    </section>
+
+    <section class="wi-section" id="ladder" aria-labelledby="ladder-h">
+      <span class="wi-kicker">Trust</span>
+      <h2 id="ladder-h"></h2>
+      <p class="wi-section-lede" id="ladder-about"></p>
+      <ol class="wi-ladder" id="ladder-rungs"></ol>
+    </section>
+
+    <section class="wi-section" aria-labelledby="prior-h">
+      <span class="wi-kicker">Prior art</span>
+      <h2 id="prior-h">How open platforms list the people who build on them</h2>
+      <p class="wi-section-lede">For "Deploy it": four directories, and what we take from each.</p>
+      <div class="wi-prior" id="prior"></div>
+    </section>
+
+    <section class="wi-section" aria-labelledby="open-h">
+      <span class="wi-kicker">Still to decide</span>
+      <h2 id="open-h">Open questions</h2>
+      <ul class="plain" id="open"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Paths, wording and demos live in <code>assets/ways-in-data.js</code> and <code>assets/ways-in.js</code>. Demo figures and names in brackets are illustrative. Partner counts appear only on a machine with the pulled tracker data, which stays out of git.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/processes.js"></script>
+  <script src="assets/ways-in-data.js"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="assets/partners-model.js"></script>
+  <script src="assets/ways-in.js"></script>
+</body>
+</html>

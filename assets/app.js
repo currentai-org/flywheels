@@ -316,6 +316,27 @@
     });
     connectionList("Comes from", ins, panel);
     connectionList("Leads to", outs, panel);
+    waysIn(panel, n);
+  }
+
+  // The ways in (ways-in.html) that bring partners to this step.
+  function waysIn(panel, n) {
+    var W = window.WAYS_IN;
+    if (!W) return;
+    var key = n.loop + "/" + n.id;
+    var paths = W.paths.filter(function (p) { return p.enters.indexOf(key) >= 0; });
+    if (!paths.length) return;
+    panel.appendChild(h("h3", null, "Ways in here"));
+    var ul = h("ul", "links ways-here");
+    paths.forEach(function (p) {
+      var li = h("li");
+      var a = h("a", "jump jump--" + toneOf(n.loop), p.name);
+      a.href = "ways-in.html#" + p.id;
+      li.appendChild(a);
+      li.appendChild(h("span", "links-note", p.action + (p.proposed ? " Proposed." : "")));
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
   }
 
   function renderPanel() {
