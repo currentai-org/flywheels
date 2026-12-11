@@ -19,7 +19,7 @@
 .grid-wrap svg { display: block; }
 .grid-inner { position: relative; }
 /* Row labels stay put while the sheet scrolls sideways. */
-.row-labels { position: sticky; left: 0; z-index: 1; float: left; background: var(--surface); }
+.row-labels { position: sticky; left: 0; z-index: 1; float: left; background: var(--surface); box-shadow: 8px 0 8px -6px rgb(0 0 0 / 0.08); }
 .sheet { position: absolute; top: 0; left: 0; }
 .paper, .blank, .fold, .band, .band-label, .col-head { pointer-events: none; }
 
@@ -28,6 +28,8 @@
 .band--outer { fill: var(--coral-fill); }
 .band-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
 .col-head { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.col-head--empty { font-size: 10px; font-weight: 400; fill: var(--ink-3); }
+.carry { stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; pointer-events: none; }
 .row-head { font-size: 12.5px; font-weight: 600; fill: var(--ink-2); }
 .row-hint { font-size: 11px; fill: var(--ink-3); }
 .paper { fill: var(--bg); }
