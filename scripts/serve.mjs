@@ -12,6 +12,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readEnrichment, writeEnrichment, ENRICHMENT_FILE } from "./enrichment-file.mjs";
+import { sync } from "./sync.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT) || 8000;
@@ -56,16 +57,25 @@ function saveRecord(id, record) {
   return job;
 }
 
+// One sync at a time; a second request waits for the one in flight.
+let syncing = null;
+function runSync() {
+  syncing ||= sync().finally(() => { syncing = null; });
+  return syncing;
+}
+
 async function handleApi(req, res, path) {
   if (path === "/api/health") return send(res, 200, "ok");
+  const isSync = path === "/api/sync" && req.method === "POST";
   const m = path.match(/^\/api\/enrichment\/([A-Za-z0-9-]{8,64})$/);
-  if (!m || req.method !== "PUT") return send(res, 404, "Not found");
+  if (!isSync && (!m || req.method !== "PUT")) return send(res, 404, "Not found");
   // Only pages served from this machine may write (guards against other sites
   // and DNS rebinding).
   const host = req.headers.host || "";
   const origin = req.headers.origin;
   if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return send(res, 403, "Forbidden");
   if (origin && origin !== `http://${host}`) return send(res, 403, "Forbidden");
+  if (isSync) return send(res, 200, JSON.stringify(await runSync()), TYPES[".json"]);
   let record;
   try {
     record = JSON.parse(await readBody(req));
@@ -103,7 +113,15 @@ createServer(async (req, res) => {
   }
 }).listen(PORT, "127.0.0.1", () => {
   console.log(`Flywheels on http://localhost:${PORT}`);
+  console.log(`  Today     http://localhost:${PORT}/today.html`);
   console.log(`  Explorer  http://localhost:${PORT}/`);
-  console.log(`  Pipeline  http://localhost:${PORT}/pipeline.html`);
   console.log(`Saving enrichment to ${ENRICHMENT_FILE.replace(root + sep, "")}`);
 });
+
+// Keep the data fresh without anyone running a script: sync on start, then every
+// six hours while the server is up. --no-sync turns this off.
+if (!process.argv.includes("--no-sync")) {
+  const report = (st) => { for (const x of st.steps) console.log(`  sync ${x.ok ? "ok  " : x.skipped ? "skip" : "FAIL"} ${x.name}: ${x.message}`); };
+  runSync().then(report, console.error);
+  setInterval(() => runSync().then(report, console.error), 6 * 60 * 60 * 1000).unref();
+}

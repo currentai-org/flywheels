@@ -68,6 +68,26 @@ The paths, ladder, prior art and questions live in [`assets/ways-in-data.js`](as
 
 Each step's side panel in the explorer lists its ways in under "Ways in here", and `ways-in.html#<path id>` (for example `#pitch`) links straight to one. With the tracker pulled to your machine (see below), each path also shows which partners would suit it, by contributor type, offer and ask. That staff view is local only, like the rest of the partner layer.
 
+## Run the partner pipeline
+
+The partner pages are a working tool. Start it with one command:
+
+```sh
+node scripts/serve.mjs      # then open http://localhost:8000/today.html
+```
+
+The server syncs on start and every six hours: it pulls the tracker and the roadmap, saves a snapshot and rebuilds the history. **Sync now** on the Today page does the same, and `node scripts/sync.mjs` runs it once without the server. `--no-sync` turns the automatic sync off.
+
+Start at **Today**. It lists what needs a person, with the action beside each row:
+
+- **Place**: partners past Inbound with no flywheel step. Accept or decline a suggested step in one click.
+- **Advance**: steps still proposed on partners that have moved past Radar. The rule: Radar means proposed, past Radar means active.
+- **Qualify**: inbound waiting longer than five working days.
+- **Chase**: no owner, gone quiet, or Confirmed/Live with no roadmap item.
+- **Moved**: stage changes in the last seven days.
+
+The other partner pages each answer one question. Pipeline: where is everyone? Grid: who is next to whom? Movement: is it turning? The first time, Today shows a three-step setup instead. [docs/ux-plan.md](docs/ux-plan.md) has the reasoning, and what stays manual on purpose (pushing to Notion, above all).
+
 ## Partner pipeline
 
 `pipeline.html` is a dashboard of the Potluck Partner Tracker in Notion, with three views:
