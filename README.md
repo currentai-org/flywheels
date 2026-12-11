@@ -6,7 +6,7 @@ An interactive explorer for Current AI's flywheels. The commons flywheel stays f
 
 ## Look at it
 
-Open `index.html` in a browser. There is no build step and nothing to install. `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it.
+Open `index.html` in a browser. There is no build step and nothing to install. `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it. `demos/ecosystems/demo.html` tests whether the commons flywheel turns on open data from ecosyste.ms (see its [README](demos/ecosystems/README.md)).
 
 To serve it locally instead:
 
