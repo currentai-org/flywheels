@@ -19,7 +19,7 @@
   const TRIAGE_DAYS = 7; // five working days
   const CAP = 10;
   const open = new Set(); // queues showing every row
-  const state = { owner: "" };
+  const state = { owner: "", reason: "" };
 
   /* ---------- sync strip ---------- */
 
@@ -30,9 +30,14 @@
 
   function renderSync(busy) {
     const problems = (S?.steps || []).filter((s) => !s.ok);
-    const when = S?.at ? `Synced ${ago(S.at)}` : "Never synced";
+    // Lead with how old the partner data is: a sync that skipped the tracker is not fresh.
+    const pulled = M?.pulledAt || null;
+    const pulledOk = (S?.steps || []).some((s) => s.name === "Partners" && s.ok);
+    const stale = pulled && now - Date.parse(pulled) > 2 * DAY;
+    const when = !pulled ? "No partner data yet"
+      : `Partners pulled ${ago(pulled)}` + (S?.at && !pulledOk ? `. Last sync ${ago(S.at)} could not reach the tracker` : "");
     $("sync").innerHTML = `<div class="sync-row">
-        <span class="sync-when${problems.length ? " has-problem" : ""}">${busy ? "Syncing…" : esc(when)}</span>
+        <span class="sync-when${problems.length || stale ? " has-problem" : ""}">${busy ? "Syncing…" : esc(when)}</span>
         ${served ? `<button type="button" class="btn" id="sync-now"${busy ? " disabled" : ""}>Sync now</button>`
           : served === false ? `<span class="muted">Run <code>node scripts/serve.mjs</code> to sync from here.</span>` : ""}
       </div>
@@ -89,7 +94,7 @@
       }
     }
     const rank = (s) => ["Live", "Confirmed", "Developing", "Radar"].indexOf(s);
-    place.sort((a, b) => rank(a.p.status) - rank(b.p.status) || a.p.name.localeCompare(b.p.name));
+    place.sort((a, b) => (b.suggestions.length > 0) - (a.suggestions.length > 0) || rank(a.p.status) - rank(b.p.status) || a.p.name.localeCompare(b.p.name));
     qualify.sort((a, b) => a.waiting - b.waiting); // newest first: the ones still warm
     chase.sort((a, b) => rank(a.p.status) - rank(b.p.status) || b.quiet - a.quiet);
     const moved = (H?.events || []).filter((e) => e.kind === "stage" && Date.parse(e.at) >= now - 7 * DAY).reverse();
@@ -106,13 +111,13 @@
   function render() {
     const q = queues();
     const unpushed = M.partners.filter((p) => p.sync === "local").length;
-    $("lede").textContent = `${M.partners.length} partners in the tracker. ${state.owner ? `For ${state.owner}: ` : ""}${q.place.length + q.advance.length + q.qualify.length + q.chase.length} things need a person${state.owner ? " (inbound has no owner, so it is left out)" : ""}.`;
+    $("lede").textContent = `${M.partners.length} partners in the tracker. ${state.owner ? `For ${state.owner}: ` : ""}${q.place.length + q.advance.length + q.chase.length} things need a person${state.owner ? "" : `. ${q.qualify.length} inbound ${q.qualify.length === 1 ? "is" : "are"} waiting to be qualified`}.`;
     const tiles = [
       ["place", "Place", q.place.length, "past Inbound, no flywheel step"],
       ["advance", "Advance", q.advance.length, "still proposed, though past Radar"],
       ["qualify", "Qualify", q.qualify.length, `inbound waiting over ${TRIAGE_DAYS} days`],
       ["chase", "Chase", q.chase.length, "no owner, quiet, or no roadmap item"],
-      ["moved", "Moved", q.moved.length, H ? "stage changes in 7 days" : "needs a second sync"],
+      ["moved", "Moved", q.moved.length, H?.snapshots > 1 || H?.backfillFrom ? "stage changes in 7 days" : "needs two pulls of the tracker"],
     ];
     $("tiles").hidden = false;
     $("tiles").innerHTML = tiles.map(([id, label, n, sub]) => `<a class="tile" href="#${id}">
@@ -125,7 +130,7 @@
             <button type="button" class="btn btn--yes" data-accept="${esc(p.id)}|${s.step}" aria-label="Accept ${esc(M.stepById[s.step].label)} for ${esc(p.name)}">Accept</button>
             <button type="button" class="btn btn--no" data-decline="${esc(p.id)}|${s.step}" aria-label="Decline ${esc(M.stepById[s.step].label)} for ${esc(p.name)}">✕</button>
           </span>`).join("") : `<a href="pipeline.html#view=flywheels&partner=${encodeURIComponent(p.id)}">No suggestion. Place by hand</a>`}</div>`,
-      q.place.some((x) => x.suggestions.length) ? `<button type="button" class="btn" id="accept-all">Accept the first suggestion for all ${q.place.filter((x) => x.suggestions.length).length}</button>` : "",
+      q.place.filter((x) => x.suggestions.length).length > 1 ? `<button type="button" class="btn" id="accept-all">Accept the first suggestion for all ${q.place.filter((x) => x.suggestions.length).length}</button>` : "",
       "Everyone past Inbound has a flywheel step.");
 
     section("advance", "Advance", "The partner has moved past Radar, but this step is still only proposed. Make it active, or drop it.",
@@ -140,18 +145,24 @@
     section("qualify", "Qualify", "New inbound past the triage window, newest first. Move each to Radar or Deferred in Notion.",
       q.qualify, ({ p, waiting }) => `${who(p, `${waiting} days waiting`)}
         <div class="row-actions">${p.offer ? `<span class="muted clip">${esc(clip(p.offer, 110))}</span>` : ""}${notion(p)}</div>`,
-      "", "No inbound is waiting past the triage window.");
+      "", "No inbound is waiting past the triage window.", 5);
 
+    const reasons = [["", "All"], ["No owner", "No owner"], ["Quiet", "Gone quiet"], ["No roadmap item", "No roadmap item"]]
+      .map(([key, label]) => [key, label, key ? q.chase.filter((x) => x.why.some((w) => w.startsWith(key))).length : q.chase.length])
+      .filter(([key, , n]) => !key || n);
     section("chase", "Chase", "Partners that will stall without a nudge.",
-      q.chase, ({ p, why }) => `${who(p, (p.owners || []).join(", "))}
+      q.chase.filter((x) => !state.reason || x.why.some((w) => w.startsWith(state.reason))), ({ p, why }) => `${who(p, (p.owners || []).join(", "))}
         <div class="row-actions">${why.map((w) => `<span class="pill pill--coral">${esc(w)}</span>`).join("")}${notion(p)}</div>`,
-      "", "Nobody needs chasing.");
+      `<span class="chips">${reasons.map(([key, label, n]) =>
+        `<button type="button" class="chip${state.reason === key ? " is-on" : ""}" data-reason="${key}">${label} ${n}</button>`).join("")}</span>`,
+      "Nobody needs chasing.");
 
     section("moved", "Moved this week", "", q.moved, (e) => `<div class="who"><b>${esc(e.name || "Untitled")}</b>
         <span class="muted">${esc(new Date(e.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span></div>
         <div class="row-actions"><span>${e.from ? `${esc(e.from)} → ` : "Added at "}${esc(e.to || "removed")}</span></div>`,
       `<a href="movement.html">See the trend</a>`,
-      H ? "No stage changes in the last seven days." : "History starts with the second sync. Until then there is only a baseline.");
+      !S?.hasToken && !(H?.snapshots > 1) ? "Stage history needs a Notion token: each pull of the tracker saves a snapshot, and moves show from the second one."
+        : H ? "No stage changes in the last seven days." : "History starts with the second sync. Until then there is only a baseline.");
 
     if (unpushed) {
       $("moved").insertAdjacentHTML("afterend", `<p class="sync-note" id="push-note"><span><b>${unpushed} partner${unpushed === 1 ? " has" : "s have"} flywheel edits not yet in Notion.</b>
@@ -166,6 +177,7 @@
       await M.save(id, { ...p.enrichment, placements: p.enrichment.placements.map((x) => (x.step === step ? { ...x, status } : x)) });
       rerender();
     }));
+    document.querySelectorAll("[data-reason]").forEach((b) => b.addEventListener("click", () => { state.reason = b.dataset.reason; rerender(); }));
     document.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => { open.add(b.dataset.more); rerender(); }));
     $("accept-all")?.addEventListener("click", async () => {
       for (const { p, suggestions } of q.place) if (suggestions.length) await place(p, suggestions[0], true);
@@ -175,9 +187,9 @@
 
   function rerender() { $("push-note")?.remove(); render(); }
 
-  function section(id, title, sub, list, row, extra, emptyText) {
+  function section(id, title, sub, list, row, extra, emptyText, cap = CAP) {
     const el = $(id);
-    const shown = open.has(id) ? list : list.slice(0, CAP);
+    const shown = open.has(id) ? list : list.slice(0, cap);
     el.hidden = false;
     el.innerHTML = `<header class="queue-head"><h2>${title} <span class="count">${list.length}</span></h2>${extra || ""}</header>
       ${sub ? `<p class="queue-sub">${sub}</p>` : ""}

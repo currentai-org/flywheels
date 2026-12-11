@@ -56,3 +56,6 @@
 .checklist span { font-size: 14px; color: var(--ink-2); }
 .owner-field { max-width: 240px; }
 .owner-field[hidden] { display: none; }
+.chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 12.5px; padding: 2px 10px; border-radius: 999px; cursor: pointer; color: var(--ink-2); background: var(--bg); border: 1px solid var(--rule); }
+.chip.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }

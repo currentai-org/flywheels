@@ -197,8 +197,15 @@
     if (ALPHA.test([p.offer, p.ask].filter(Boolean).join(" "))) add("pilot", "Offer or ask mentions a pilot, fork or deployment");
     const buildItem = items.find((i) => i.epic !== "F7");
     if (buildItem) add("showcase", `On roadmap item "${buildItem.name}", which lands in Alpha`);
+    const offers = p.offers || [];
+    if (offers.includes("Compute")) add("pledge", "Offers compute");
     if (types.includes("Builder")) add("invite", "Contributor type is Builder");
+    else if (offers.length) add("invite", `Offers ${offers[0].toLowerCase()}`);
     if (types.includes("Connector")) add("discover", "Contributor type is Connector");
+    // With nothing else to go on, a partner we are talking to is at least a lead to match to a gap.
+    if (!out.length && !have.has("discover") && (p.status === "Radar" || p.status === "Developing")) {
+      add("discover", "No type, offer or roadmap item yet: a lead to match to a gap");
+    }
     return out.slice(0, 3);
   }
 
