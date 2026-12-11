@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Today · Current AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <link rel="stylesheet" href="assets/today.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="pipeline.html">Pipeline</a></nav>
+    <h1>Today</h1>
+    <p class="lede" id="lede">What the partner pipeline needs from a person.</p>
+  </header>
+  <script src="assets/nav.js"></script>
+
+  <main class="pipe today">
+    <section class="sync" id="sync" aria-live="polite"></section>
+    <section class="empty" id="setup" hidden></section>
+    <nav class="tiles" id="tiles" aria-label="Queues" hidden></nav>
+    <section class="queue" id="place" hidden></section>
+    <section class="queue" id="qualify" hidden></section>
+    <section class="queue" id="chase" hidden></section>
+    <section class="queue" id="moved" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p>Partner data stays on this machine. <code>node scripts/serve.mjs</code> keeps it in sync; see <a href="docs/ux-plan.md">how this is meant to be used</a>.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/processes.js"></script>
+  <script src="data/sync.local.js" onerror="window.SYNC_STATUS = null"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
+  <script src="data/history.local.js" onerror="window.PARTNER_HISTORY = null"></script>
+  <script src="assets/partners-model.js"></script>
+  <script src="assets/today.js"></script>
+</body>
+</html>
