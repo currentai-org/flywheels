@@ -204,7 +204,7 @@
     if (types.includes("Connector")) add("discover", "Contributor type is Connector");
     // With nothing else to go on, a partner we are talking to is at least a lead to match to a gap.
     if (!out.length && !have.has("discover") && (p.status === "Radar" || p.status === "Developing")) {
-      add("discover", "No type, offer or roadmap item yet: a lead to match to a gap");
+      out.push({ step: "discover", reason: "No type, offer or roadmap item yet: a lead to match to a gap", weak: true });
     }
     return out.slice(0, 3);
   }

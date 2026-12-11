@@ -94,7 +94,8 @@
       }
     }
     const rank = (s) => ["Live", "Confirmed", "Developing", "Radar"].indexOf(s);
-    place.sort((a, b) => (b.suggestions.length > 0) - (a.suggestions.length > 0) || rank(a.p.status) - rank(b.p.status) || a.p.name.localeCompare(b.p.name));
+    const strength = (x) => (x.suggestions.some((s) => !s.weak) ? 2 : x.suggestions.length ? 1 : 0);
+    place.sort((a, b) => strength(b) - strength(a) || rank(a.p.status) - rank(b.p.status) || a.p.name.localeCompare(b.p.name));
     qualify.sort((a, b) => a.waiting - b.waiting); // newest first: the ones still warm
     chase.sort((a, b) => rank(a.p.status) - rank(b.p.status) || b.quiet - a.quiet);
     const moved = (H?.events || []).filter((e) => e.kind === "stage" && Date.parse(e.at) >= now - 7 * DAY).reverse();
@@ -125,12 +126,12 @@
 
     section("place", "Place", "Suggested from contributor type, offers and roadmap items. Accept what's right; decline what isn't, and it won't be suggested again.",
       q.place, ({ p, suggestions }) => `${who(p)}
-        <div class="row-actions">${suggestions.length ? suggestions.map((s) => `<span class="suggest" title="${esc(s.reason)}">
-            <span class="suggest-step">${esc(M.stepById[s.step].label)}</span>
+        <div class="row-actions">${suggestions.length ? suggestions.map((s) => `<span class="suggest${s.weak ? " suggest--weak" : ""}" title="${esc(s.reason)}">
+            <span class="suggest-step">${s.weak ? "A guess: " : ""}${esc(M.stepById[s.step].label)}</span>
             <button type="button" class="btn btn--yes" data-accept="${esc(p.id)}|${s.step}" aria-label="Accept ${esc(M.stepById[s.step].label)} for ${esc(p.name)}">Accept</button>
             <button type="button" class="btn btn--no" data-decline="${esc(p.id)}|${s.step}" aria-label="Decline ${esc(M.stepById[s.step].label)} for ${esc(p.name)}">✕</button>
           </span>`).join("") : `<a href="pipeline.html#view=flywheels&partner=${encodeURIComponent(p.id)}">No suggestion. Place by hand</a>`}</div>`,
-      q.place.filter((x) => x.suggestions.length).length > 1 ? `<button type="button" class="btn" id="accept-all">Accept the first suggestion for all ${q.place.filter((x) => x.suggestions.length).length}</button>` : "",
+      q.place.filter((x) => x.suggestions[0] && !x.suggestions[0].weak).length > 1 ? `<button type="button" class="btn" id="accept-all">Accept the first suggestion for all ${q.place.filter((x) => x.suggestions[0] && !x.suggestions[0].weak).length}</button>` : "",
       "Everyone past Inbound has a flywheel step.");
 
     section("advance", "Advance", "The partner has moved past Radar, but this step is still only proposed. Make it active, or drop it.",
@@ -180,7 +181,7 @@
     document.querySelectorAll("[data-reason]").forEach((b) => b.addEventListener("click", () => { state.reason = b.dataset.reason; rerender(); }));
     document.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => { open.add(b.dataset.more); rerender(); }));
     $("accept-all")?.addEventListener("click", async () => {
-      for (const { p, suggestions } of q.place) if (suggestions.length) await place(p, suggestions[0], true);
+      for (const { p, suggestions } of q.place) if (suggestions[0] && !suggestions[0].weak) await place(p, suggestions[0], true);
       rerender();
     });
   }
