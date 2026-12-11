@@ -1,6 +1,7 @@
 // Today: the partner pipeline as a queue. The sync does the routine work; this page
 // lists what is left for a person, with the action beside each row.
 //   Place    partners past Inbound with no flywheel step, with suggested steps
+//   Advance  placements still proposed on partners that have moved past Radar
 //   Qualify  inbound waiting longer than the triage window
 //   Chase    no owner, gone quiet, or far along with no roadmap item
 //   Moved    stage changes in the last seven days
@@ -18,6 +19,7 @@
   const TRIAGE_DAYS = 7; // five working days
   const CAP = 10;
   const open = new Set(); // queues showing every row
+  const state = { owner: "" };
 
   /* ---------- sync strip ---------- */
 
@@ -67,11 +69,14 @@
   const haveItems = M.partners.some((p) => Array.isArray(p.roadmapItems));
 
   function queues() {
-    const place = [], qualify = [], chase = [];
+    const place = [], advance = [], qualify = [], chase = [];
     for (const p of M.partners) {
       const owners = p.owners || [];
+      if (state.owner && !owners.includes(state.owner)) continue;
       if (PAST_INBOUND.has(p.status)) {
         if (!M.placements(p).length) place.push({ p, suggestions: M.suggest(p) });
+        // The rule between the two ladders: Radar is proposed; past Radar, a step is active.
+        if (p.status !== "Radar") for (const x of M.placements(p)) if (x.status === "proposed") advance.push({ p, x });
         const why = [];
         if (!owners.length) why.push("No owner");
         const quiet = days(p.edited);
@@ -88,15 +93,23 @@
     qualify.sort((a, b) => a.waiting - b.waiting); // newest first: the ones still warm
     chase.sort((a, b) => rank(a.p.status) - rank(b.p.status) || b.quiet - a.quiet);
     const moved = (H?.events || []).filter((e) => e.kind === "stage" && Date.parse(e.at) >= now - 7 * DAY).reverse();
-    return { place, qualify, chase, moved };
+    return { place, advance, qualify, chase, moved };
+  }
+
+  const ownerNames = [...new Set(M.partners.flatMap((p) => p.owners || []))].sort();
+  if (ownerNames.length) {
+    $("owner-field").hidden = false;
+    $("owner").innerHTML = `<option value="">Everyone</option>` + ownerNames.map((o) => `<option>${esc(o)}</option>`).join("");
+    $("owner").addEventListener("change", (e) => { state.owner = e.target.value; rerender(); });
   }
 
   function render() {
     const q = queues();
     const unpushed = M.partners.filter((p) => p.sync === "local").length;
-    $("lede").textContent = `${M.partners.length} partners in the tracker. ${q.place.length + q.qualify.length + q.chase.length} things need a person.`;
+    $("lede").textContent = `${M.partners.length} partners in the tracker. ${state.owner ? `For ${state.owner}: ` : ""}${q.place.length + q.advance.length + q.qualify.length + q.chase.length} things need a person${state.owner ? " (inbound has no owner, so it is left out)" : ""}.`;
     const tiles = [
       ["place", "Place", q.place.length, "past Inbound, no flywheel step"],
+      ["advance", "Advance", q.advance.length, "still proposed, though past Radar"],
       ["qualify", "Qualify", q.qualify.length, `inbound waiting over ${TRIAGE_DAYS} days`],
       ["chase", "Chase", q.chase.length, "no owner, quiet, or no roadmap item"],
       ["moved", "Moved", q.moved.length, H ? "stage changes in 7 days" : "needs a second sync"],
@@ -114,6 +127,15 @@
           </span>`).join("") : `<a href="pipeline.html#view=flywheels&partner=${encodeURIComponent(p.id)}">No suggestion. Place by hand</a>`}</div>`,
       q.place.some((x) => x.suggestions.length) ? `<button type="button" class="btn" id="accept-all">Accept the first suggestion for all ${q.place.filter((x) => x.suggestions.length).length}</button>` : "",
       "Everyone past Inbound has a flywheel step.");
+
+    section("advance", "Advance", "The partner has moved past Radar, but this step is still only proposed. Make it active, or drop it.",
+      q.advance, ({ p, x }) => `${who(p)}
+        <div class="row-actions"><span class="suggest" title="${esc(x.note || "")}">
+          <span class="suggest-step">${esc(M.stepById[x.step].label)}</span>
+          <button type="button" class="btn btn--yes" data-status="${esc(p.id)}|${x.step}|active">Make active</button>
+          <button type="button" class="btn btn--no" data-status="${esc(p.id)}|${x.step}|declined" aria-label="Drop ${esc(M.stepById[x.step].label)} for ${esc(p.name)}">✕</button>
+        </span></div>`,
+      "", "Every step matches its partner's stage.");
 
     section("qualify", "Qualify", "New inbound past the triage window, newest first. Move each to Radar or Deferred in Notion.",
       q.qualify, ({ p, waiting }) => `${who(p, `${waiting} days waiting`)}
@@ -138,6 +160,12 @@
 
     document.querySelectorAll("[data-accept]").forEach((b) => b.addEventListener("click", () => decide(b.dataset.accept, true)));
     document.querySelectorAll("[data-decline]").forEach((b) => b.addEventListener("click", () => decide(b.dataset.decline, false)));
+    document.querySelectorAll("[data-status]").forEach((b) => b.addEventListener("click", async () => {
+      const [id, step, status] = b.dataset.status.split("|");
+      const p = M.byId[id];
+      await M.save(id, { ...p.enrichment, placements: p.enrichment.placements.map((x) => (x.step === step ? { ...x, status } : x)) });
+      rerender();
+    }));
     document.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => { open.add(b.dataset.more); rerender(); }));
     $("accept-all")?.addEventListener("click", async () => {
       for (const { p, suggestions } of q.place) if (suggestions.length) await place(p, suggestions[0], true);

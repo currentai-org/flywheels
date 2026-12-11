@@ -13,7 +13,8 @@
  *
  * The enrichment for a partner is one record, keyed by the Notion page id:
  *   {
- *     placements:    [{ step, status, note }],          step is a node id from data.js
+ *     placements:    [{ step, status, note, since }],   step is a node id from data.js;
+ *                    since is when it took its current status (set on save)
  *     contributions: [{ id, kind, summary, amount, item, status, date, shareable }],
  *                    item is a roadmap item name, when the contribution builds one
  *     nextStep, nextStepDate,
@@ -232,6 +233,12 @@
   async function save(id, record) {
     const rec = normalize({ ...record, updatedAt: new Date().toISOString() });
     const p = byId[id];
+    // Date each placement's current status, so flow can be measured later.
+    const was = new Map((p?.enrichment.placements || []).map((x) => [x.step, x]));
+    rec.placements = rec.placements.map((x) => {
+      const old = was.get(x.step);
+      return old && old.status === x.status && old.since ? { ...x, since: old.since } : { ...x, since: rec.updatedAt };
+    });
     try {
       await putFile(id, rec);
       ENR.partners[id] = rec;

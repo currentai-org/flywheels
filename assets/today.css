@@ -54,3 +54,5 @@
 .checklist li { margin-bottom: 10px; }
 .checklist li.is-done { color: var(--ink-3); }
 .checklist span { font-size: 14px; color: var(--ink-2); }
+.owner-field { max-width: 240px; }
+.owner-field[hidden] { display: none; }
