@@ -126,6 +126,12 @@ On a machine with the pulled data, the explorer shows a **Partner layer** switch
 
 On the public site the data files are missing, so neither the switch nor any partner detail appears.
 
+## The potluck grid
+
+`potluck.html` lays every placement out on one sheet. Columns are the steps of the flywheels in the order work moves: the commons steps, with each outer loop's steps right after the commons step it leaves from. Rows are layers of the stack, set in `assets/potluck-layers.js`; a partner sits in the layer of its first roadmap item, or "Around the table" if it has none.
+
+Each placement is a stretch of line drawn across its step in the partner's own hand, and every stretch meets its neighbours at the folds between columns, like an exquisite corpse. Solid is active, dashed is proposed, a dot is done. Click a line for the partner and its conversations with its neighbours either side; click a knot on a fold for the conversation across it. It reads the same local files as the pipeline, so it shows nothing on the public site.
+
 ## Are the wheels turning?
 
 `movement.html` shows how partners and roadmap items move through the flywheels, week by week:
