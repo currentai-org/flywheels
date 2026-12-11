@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demos · Current AI</title>
+  <meta name="description" content="Every demo in the flywheels repo: mock-ups of where partners meet us, and experiments on real data.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/ways-in.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="ways-in.html">Ways in</a> · <span aria-current="page">Demos</span> · <a href="roadmap.html">Roadmap</a> · <a href="pipeline.html">Partner pipeline</a> · <a href="movement.html">Movement</a></nav>
+    <h1 class="wi-title">Demos</h1>
+    <p class="lede">Every demo in this repo in one place. The mock-ups show where a partner meets us in the product. The experiments test a flywheel on real data.</p>
+  </header>
+
+  <main class="wi">
+    <section class="wi-section" style="margin-top: 20px" aria-labelledby="mock-h">
+      <span class="wi-kicker">Product mock-ups</span>
+      <h2 id="mock-h">Where partners meet us</h2>
+      <p class="wi-section-lede">One for each way in. Each opens on the Ways in page, beside the process and the flywheel steps it turns.</p>
+      <div class="wi-prior" id="mockups"></div>
+    </section>
+
+    <section class="wi-section" aria-labelledby="exp-h">
+      <span class="wi-kicker">Experiments</span>
+      <h2 id="exp-h">Flywheels on real data</h2>
+      <div class="wi-prior">
+        <div class="wi-prior-card">
+          <a class="external" href="demos/ecosystems/demo.html">Does the commons flywheel turn on ecosyste.ms data? →</a>
+          <p>Runs each commons step on open data about software packages, and shows where the wheel turns and where it stalls.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>The mock-ups live in <code>assets/ways-in.js</code>; the list comes from <code>assets/ways-in-data.js</code>.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/ways-in-data.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById("mockups");
+      window.WAYS_IN.paths.forEach(function (p) {
+        var card = document.createElement("div");
+        card.className = "wi-prior-card";
+        var a = document.createElement("a");
+        a.className = "external";
+        a.href = "ways-in.html#" + encodeURIComponent(p.id);
+        a.textContent = p.name + " →";
+        card.appendChild(a);
+        var site = document.createElement("span");
+        site.className = "wi-site";
+        site.style.display = "block";
+        site.textContent = p.surface.site + (p.proposed ? " · proposed" : "");
+        card.appendChild(site);
+        var what = document.createElement("p");
+        what.textContent = p.surface.what;
+        card.appendChild(what);
+        wrap.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>

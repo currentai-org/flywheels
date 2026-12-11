@@ -6,7 +6,7 @@ An interactive explorer for Current AI's flywheels. The commons flywheel stays f
 
 ## Look at it
 
-Open `index.html` in a browser. There is no build step and nothing to install. `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it. `demos/ecosystems/demo.html` tests whether the commons flywheel turns on open data from ecosyste.ms (see its [README](demos/ecosystems/README.md)).
+Open `index.html` in a browser. There is no build step and nothing to install. `ways-in.html` shows how each kind of partner gets in, `demos.html` lists every demo, `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it. `demos/ecosystems/demo.html` tests whether the commons flywheel turns on open data from ecosyste.ms (see its [README](demos/ecosystems/README.md)).
 
 To serve it locally instead:
 
@@ -52,6 +52,21 @@ If you lengthen a subtitle, widen its box (`w`) or split it over two lines and s
 - `assets/partners-model.js`: joins the Notion pull with the flywheel enrichment, for both pages.
 
 Plain HTML, CSS and JavaScript, no dependencies.
+
+## Ways in
+
+[`ways-in.html`](ways-in.html) is the layer between the flywheels and the product. Each row is one way in for one kind of partner: the flywheel step it turns, the process (who it is for, what happens, what they get back, whether they serve themselves or it comes through us), and where they meet it on aipotluck.org, currentai.org or in Alpha. Pick a row to see a clickable mock-up of that page, badge or button.
+
+Below the rows:
+
+- **Coverage:** every flywheel step with the ways in that feed it, so a step nobody can reach stands out.
+- **Trust ladder:** how a newcomer earns more responsibility, from guest to host.
+- **Prior art:** how other open platforms list the people who build on them.
+- **Open questions** still to decide.
+
+The paths, ladder, prior art and questions live in [`assets/ways-in-data.js`](assets/ways-in-data.js); the mock-ups live in [`assets/ways-in.js`](assets/ways-in.js). Paths marked `proposed` are ideas, not yet how we work, and show with a dashed border. Names and figures in brackets in the mock-ups are placeholders.
+
+Each step's side panel in the explorer lists its ways in under "Ways in here", and `ways-in.html#<path id>` (for example `#pitch`) links straight to one. With the tracker pulled to your machine (see below), each path also shows which partners would suit it, by contributor type, offer and ask. That staff view is local only, like the rest of the partner layer.
 
 ## Partner pipeline
 
