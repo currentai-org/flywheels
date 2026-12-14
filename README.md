@@ -172,8 +172,6 @@ Every page wears the AI Potluck design system (`assets/potluck-theme.css`), take
 
 `weave.html` (the old `potluck.html` redirects here) draws every placement as one cloth on one screen. The warp, running down, is the steps of the flywheels in the order work moves, each flywheel in its own tone. The weft, running across, is the layers of the stack (`assets/potluck-layers.js`). A partner's portrait sits on the crossing of its step and its layer; a crossing with nobody on it is bare cloth, so the gaps show at a glance, with counts along both edges. Along each layer a thread joins one occupied step to the next, and the knot on it opens the conversation between the neighbours either side. Click a face for the partner, what they pick up and what they hand on. Hover one to light every crossing they sit on.
 
-Each placement is a stretch of line drawn across its step in the partner's own hand, and every stretch meets its neighbours at the folds between columns, like an exquisite corpse. Solid is active, dashed is proposed, a dot is done. Click a line for the partner and its conversations with its neighbours either side; click a knot on a fold for the conversation across it. It reads the same local files as the pipeline, so it shows nothing on the public site.
-
 ## Are the wheels turning?
 
 `movement.html` shows how partners and roadmap items move through the flywheels, week by week:
