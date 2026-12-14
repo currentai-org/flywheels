@@ -46,7 +46,7 @@ If you lengthen a subtitle, widen its box (`w`) or split it over two lines and s
 - `assets/app.js`: draws the SVG, switches loops, fills the side panel and keeps the URL in step.
 - `assets/styles.css`: styles, including dark mode and reduced motion.
 - `roadmap.html`, `assets/roadmap.js`, `assets/roadmap.css`: the roadmap page, which reads `roadmap/roadmap.js`.
-- `scripts/pull-roadmap.mjs`: sheet to `roadmap/`; `scripts/pull-partners.mjs`: Notion to `data/`. Both save a dated snapshot through `scripts/history.mjs`.
+- `scripts/pull-roadmap.mjs`: sheet to `roadmap/`; `scripts/import-partners.mjs`: Notion connector rows to `data/` (or `scripts/pull-partners.mjs`, the same through the API with a token). Each saves a dated snapshot through `scripts/history.mjs`. `scripts/partner-fields.mjs` lists the tracker fields that are kept.
 - `movement.html`, `assets/movement.js`, `assets/movement.css`: the movement page, which reads `data/history.local.js` from `scripts/build-history.mjs`.
 - `assets/processes.js`: the repeatable process behind each step (what the partner does, what we do, when it is done) and the kinds of contribution. Draft wording; edit freely.
 - `assets/partners-model.js`: joins the Notion pull with the flywheel enrichment, for both pages.
@@ -76,7 +76,9 @@ The partner pages are a working tool. Start it with one command:
 node scripts/serve.mjs      # then open http://localhost:8000/today.html
 ```
 
-The server syncs on start and every six hours: it pulls the tracker and the roadmap, saves a snapshot and rebuilds the history. **Sync now** on the Today page does the same, and `node scripts/sync.mjs` runs it once without the server. `--no-sync` turns the automatic sync off.
+Partner data comes in by hand, through the Notion connector: ask Claude to read the tracker, save the response, and import it (see [Set up](#set-up)). There is no Notion token to manage, which keeps the tool easy to copy and run locally. Import about weekly: each import saves a snapshot, and the history is built from them.
+
+The server syncs the rest on start and every six hours: it pulls the public roadmap, saves its snapshot and rebuilds the history. **Sync now** on the Today page does the same, and `node scripts/sync.mjs` runs it once without the server. `--no-sync` turns the automatic sync off.
 
 Start at **Today**. It lists what needs a person, with the action beside each row:
 
@@ -106,28 +108,38 @@ Click any partner for its Notion fields and, beside them, its place in the flywh
 
 ### Set up
 
-Partner data is private and this repo is public, so the data never goes into git. Each person pulls it to their own machine:
+Partner data is private and this repo is public, so the data never goes into git. Each person imports it to their own machine, through Claude's Notion connector. No token, no integration to set up:
 
-1. Create an internal integration at [notion.so/profile/integrations](https://www.notion.so/profile/integrations) and copy its token. Read access is enough to look; to share your flywheel edits with the team it also needs **Update content**.
-2. On the tracker in Notion, open **⋯ → Connections** and add the integration.
-3. Put `NOTION_TOKEN=…` in a `.env` file at the repo root.
-4. Run `node scripts/pull-partners.mjs` (Node 22 or later).
-5. Run `node scripts/serve.mjs` and open [localhost:8000/pipeline.html](http://localhost:8000/pipeline.html).
+1. Ask Claude (with the Notion connector) to run this query on the tracker's data source and save the raw JSON response as `data/import/tracker.json`:
 
-The pull writes `data/partners.local.js`. Flywheel edits save to `data/enrichment.local.js`. Both `data/` and `.env` are gitignored. The pull copies only pipeline fields: names, stages, owners, types, milestones, offer, ask, reach and status notes. Contact details (POC names and emails, press contacts, social handles) stay in Notion.
+   ```sql
+   SELECT id, url, createdTime, "Last edited time", "Partner", "Partner Status",
+     "Contributor Type", "Milestone", "Source", "MOU Status", "NDA signed",
+     "Relationship Owner", "date:Inbound Date:start", "Website", "Reach", "Offers",
+     "Offer", "Ask", "Status Notes", "Roadmap items"
+   FROM "collection://<tracker data source id>"
+   ```
+
+   The connector gives owners as user ids. The first time, also ask for the connector's user list (`get-users`) and save it as `data/import/users.json`.
+2. Run `node scripts/import-partners.mjs data/import/tracker.json --users data/import/users.json` (Node 22 or later). Names are remembered after that, so later imports need only the tracker file.
+3. Run `node scripts/serve.mjs` and open [localhost:8000/today.html](http://localhost:8000/today.html).
+
+The import writes `data/partners.local.js` and a dated snapshot. Flywheel edits save to `data/enrichment.local.js`. `data/` is gitignored. Only pipeline fields are kept (`scripts/partner-fields.mjs`): names, stages, owners, types, milestones, offer, ask, reach and status notes. Contact details (POC names and emails, press contacts, social handles) are dropped even if the response holds them, so it's still best to leave them out of the query.
+
+If you'd rather keep a token, `scripts/pull-partners.mjs` does the same through the Notion API: make an internal integration at [notion.so/profile/integrations](https://www.notion.so/profile/integrations), add it to the tracker under **⋯ → Connections**, and put `NOTION_TOKEN=…` in `.env` (also gitignored). With a token set, the server's sync pulls the tracker too.
 
 You can also open `pipeline.html` without the server. Edits then stay in that browser until you start the server, and the page says so.
 
 ### Share edits through Notion
 
-Flywheel edits start on your machine. To put them in the tracker, where teammates pick them up on their next pull:
+Flywheel edits start on your machine. To put them in the tracker, where teammates pick them up on their next import:
 
 ```sh
 node scripts/push-enrichment.mjs            # shows what would change; writes nothing
 node scripts/push-enrichment.mjs --write    # writes it to Notion
 ```
 
-Each partner row gets `Flywheel`, `Flywheel step`, `Next step`, `Next step date`, `Contributions` (one line each, for reading in Notion) and `Flywheel data` (the full record as JSON, which the pull reads back). If the tracker lacks those columns, the script says so; add them in Notion, or run once with `--write --create-properties`. It only pushes partners edited since the last push, and skips any whose Notion copy is newer, so pull first. Whichever copy was edited last wins.
+Each partner row gets `Flywheel`, `Flywheel step`, `Next step`, `Next step date`, `Contributions` (one line each, for reading in Notion) and `Flywheel data` (the full record as JSON, which the import reads back). If the tracker lacks those columns, the script says so; add them in Notion, or run once with `--write --create-properties`. It only pushes partners edited since the last push, and skips any whose Notion copy is newer, so import first. Pushing goes through the Notion API, so this one step needs a token with **Update content**; or ask Claude to make the same edits through the connector. Whichever copy was edited last wins.
 
 ### How the pipeline, flywheels and roadmap connect
 
@@ -157,7 +169,7 @@ Each placement is a stretch of line drawn across its step in the partner's own h
 `movement.html` shows how partners and roadmap items move through the flywheels, week by week:
 
 - **Last four weeks**: new inbound, qualified (left Inbound), moved forward, reached Confirmed, went Live, each against the four weeks before; and median days from arrival to Confirmed.
-- **By flywheel step**: Map (roadmap items added), Discover (new partners, share qualified within 14 days), Invite (reached Confirmed, median days), Build (items started building), Showcase (items gone live, partners gone Live). Funder, Alpha and Compute steps appear once placements reach Notion through `push-enrichment.mjs`; each pull then records them.
+- **By flywheel step**: Map (roadmap items added), Discover (new partners, share qualified within 14 days), Invite (reached Confirmed, median days), Build (items started building), Showcase (items gone live, partners gone Live). Funder, Alpha and Compute steps appear once placements reach Notion through `push-enrichment.mjs`; each import then records them.
 - **Partners at each stage, end of week**: a stacked bar per week.
 - **Moves per week**: the same counts as a table.
 - **Not moving**: partners at Radar, Developing or Confirmed whose stage hasn't changed in 30 days.
@@ -166,15 +178,15 @@ The contributor type filter turns the page into the Funder flywheel's view.
 
 ### Where the history comes from
 
-Notion records no date for a stage change. So every pull also saves a small dated snapshot (`partners/YYYY-MM-DD.json`, and `roadmap/YYYY-MM-DD.json` from `pull-roadmap.mjs`), and `build-history.mjs` compares consecutive snapshots to find the moves:
+Notion records no date for a stage change. So every import also saves a small dated snapshot (`partners/YYYY-MM-DD.json`, and `roadmap/YYYY-MM-DD.json` from `pull-roadmap.mjs`), and `build-history.mjs` compares consecutive snapshots to find the moves:
 
 ```sh
-node scripts/pull-partners.mjs      # also saves today's snapshot
-node scripts/pull-roadmap.mjs       # same, for roadmap item statuses
-node scripts/build-history.mjs      # snapshots -> data/history.local.js
+node scripts/import-partners.mjs data/import/tracker.json   # also saves today's snapshot
+node scripts/pull-roadmap.mjs                               # same, for roadmap item statuses
+node scripts/build-history.mjs                              # snapshots -> data/history.local.js
 ```
 
-A move is dated by the row's last edit when that falls between two pulls, so pull at least weekly. A second pull on the same day replaces the first. The first snapshot is only a baseline.
+A move is dated by the row's last edit when that falls between two imports, so import at least weekly. A second import on the same day replaces the first. The first snapshot is only a baseline.
 
 For the time before your first snapshot, Notion's version history has the moves. The public API can't read it, but the Notion MCP server's `get-version-changes` tool can, a week at a time. Ask Claude to call it on the tracker for each week you want and save each response as JSON in one folder, then run `node scripts/import-notion-changes.mjs that-folder`. It keeps only partner, time and stage; contact details are dropped. Stages renamed since (Exploring, Negotiating) are mapped in `scripts/history.mjs`.
 
@@ -183,10 +195,10 @@ For the time before your first snapshot, Notion's version history has the moves.
 Organizations are careful about where their partner data lives, and they should be. A list of who they are talking to, at what stage, is commercially and politically sensitive. So this dashboard is a set of files you run on your own machine, and you import your own data into it. There is no server, database or hosted copy to trust.
 
 - The repo holds only code and the public roadmap. Partner data and its history live in `data/`, which is gitignored.
-- Snapshots go to the folder in `FLYWHEELS_HISTORY`, or `data/history` if that isn't set. To share one history across a team without new infrastructure, point it at a folder your organization already trusts (a shared drive, say) and have one person, or a scheduled task, pull daily.
-- Nothing is sent anywhere except the reads from your own Notion workspace and the public roadmap sheet.
+- Snapshots go to the folder in `FLYWHEELS_HISTORY`, or `data/history` if that isn't set. To share one history across a team without new infrastructure, point it at a folder your organization already trusts (a shared drive, say) and have one person import weekly.
+- Nothing is sent anywhere except the public roadmap sheet read. Partner data arrives by hand, through the Notion connector you already use, so there is no token to store or leak.
 
-Another organization can fork the repo, point the pull at its own tracker, and keep everything on its own machines.
+Another organization can fork the repo, import from its own tracker, and keep everything on its own machines.
 
 ## Roadmap
 
@@ -227,7 +239,7 @@ The Potluck Partner Tracker has a *Roadmap items* field. It holds the names of t
 
 What a contributor says they bring (the contribution form's builder options: *Benchmarking / eval*, *Compute* and so on) belongs in the separate *Offers* field, not here. *Roadmap items* is where we judge they belong. The pipeline shows Offers as *Says they offer*, with its own filter. Any orange tag or form option name still in *Roadmap items* is read as an offer, never as a roadmap item, so it can't raise a "not on the roadmap" flag or satisfy "no roadmap item".
 
-The pull finds *Roadmap items* and *Offers* by their Notion property ids, so renaming either field in Notion doesn't break it.
+The API pull finds *Roadmap items* and *Offers* by their Notion property ids, so renaming either field doesn't break it. The connector query names columns, so after a rename, update the query and the name in `scripts/partner-fields.mjs`.
 
 Notion allows 100 options on a field, and the roadmap already has more items than that, so the field only offers the names in use. Type a new name to add it, and if the pipeline flags it as not on the roadmap, correct the spelling.
 

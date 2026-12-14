@@ -32,10 +32,13 @@
     const problems = (S?.steps || []).filter((s) => !s.ok);
     // Lead with how old the partner data is: a sync that skipped the tracker is not fresh.
     const pulled = M?.pulledAt || null;
-    const pulledOk = (S?.steps || []).some((s) => s.name === "Partners" && s.ok);
+    // Without a token the tracker comes in by hand through the Notion connector, so a sync that leaves it be is normal.
+    const pullFailed = (S?.steps || []).some((s) => s.name === "Partners" && !s.ok);
+    const verb = M?.via === "api" ? "pulled" : "imported";
     const stale = pulled && now - Date.parse(pulled) > 2 * DAY;
     const when = !pulled ? "No partner data yet"
-      : `Partners pulled ${ago(pulled)}` + (S?.at && !pulledOk ? `. Last sync ${ago(S.at)} could not reach the tracker` : "");
+      : `Partners ${verb} ${ago(pulled)}` + (S?.at && pullFailed ? `. Last sync ${ago(S.at)} could not reach the tracker` : "")
+        + (stale && M?.via !== "api" ? ". Ask Claude to read the tracker through the Notion connector, then run scripts/import-partners.mjs" : "");
     $("sync").innerHTML = `<div class="sync-row">
         <span class="sync-when${problems.length || stale ? " has-problem" : ""}">${busy ? "Syncing…" : esc(when)}</span>
         ${served ? `<button type="button" class="btn" id="sync-now"${busy ? " disabled" : ""}>Sync now</button>`
@@ -56,12 +59,11 @@
   function renderSetup() {
     const steps = [
       [served === true, "Start the server", "<code>node scripts/serve.mjs</code>, then open <code>localhost:8000/today.html</code>. It syncs on start and every six hours."],
-      [Boolean(S?.hasToken), "Give it read access to your tracker", "Create a Notion integration, connect it to the tracker, and put <code>NOTION_TOKEN=…</code> in <code>.env</code>. The README has the steps."],
-      [Boolean(M?.available), "Pull your partners", "Press <b>Sync now</b>, or restart the server."],
+      [Boolean(M?.available), "Import your partners", "Ask Claude to read the tracker through the Notion connector and save the response under <code>data/import/</code>, then run <code>node scripts/import-partners.mjs data/import</code>. No token needed. The README has the query."],
     ];
     $("setup").hidden = false;
     $("setup").innerHTML = `<h2>Set up, once</h2>
-      <p>Partner data never leaves this machine. Three steps and the queues below fill themselves.</p>
+      <p>Partner data never leaves this machine. Two steps and the queues below fill themselves.</p>
       <ol class="checklist">${steps.map(([done, title, how]) =>
         `<li class="${done ? "is-done" : ""}"><b>${title}</b>${done ? " · done" : `<br><span>${how}</span>`}</li>`).join("")}</ol>`;
   }
@@ -162,8 +164,8 @@
         <span class="muted">${esc(new Date(e.at).toLocaleDateString(undefined, { month: "short", day: "numeric" }))}</span></div>
         <div class="row-actions"><span>${e.from ? `${esc(e.from)} → ` : "Added at "}${esc(e.to || "removed")}</span></div>`,
       `<a href="movement.html">See the trend</a>`,
-      !S?.hasToken && !(H?.snapshots > 1) ? "Stage history needs a Notion token: each pull of the tracker saves a snapshot, and moves show from the second one."
-        : H ? "No stage changes in the last seven days." : "History starts with the second sync. Until then there is only a baseline.");
+      !(H?.snapshots > 1) ? "Each import of the tracker saves a snapshot, and moves show from the second one. Import again after a week of changes."
+        : "No stage changes in the last seven days.");
 
     if (unpushed) {
       $("moved").insertAdjacentHTML("afterend", `<p class="sync-note" id="push-note"><span><b>${unpushed} partner${unpushed === 1 ? " has" : "s have"} flywheel edits not yet in Notion.</b>
