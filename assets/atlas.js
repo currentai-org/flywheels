@@ -4,7 +4,7 @@
 //    and from the tracker's notes, plus their contributor types, what they say they
 //    offer, the layer of the stack their roadmap items sit in, and the flywheels they
 //    are placed on.
-// 2. A small t-SNE (exact, a few hundred iterations — fine for a few hundred partners)
+// 2. A small t-SNE (exact, a few hundred iterations: fine for a few hundred partners)
 //    lays those vectors out in 2D so that partners who say similar things land together.
 // 3. The cloud is settled onto a grid: cut into rows by height, each row ordered by width.
 // 4. k-means over the cloud finds the neighbourhoods; each is named by the words that set
@@ -450,7 +450,7 @@
 
   $("bar").hidden = false; $("body").hidden = false;
   const placed = partners.filter((p) => loopsOf(p).length).length;
-  $("lede").innerHTML = `${n} partners at the table, in ${regions.length} neighbourhoods. ${placed} have something on their plate — a place on a flywheel. Partners who say similar things sit side by side; hover one to see who they would talk to.`;
+  $("lede").innerHTML = `${n} partners at the table, in ${regions.length} neighbourhoods. ${placed} have something on their plate: a place on a flywheel. Partners who say similar things sit side by side; hover one to see who they would talk to.`;
   cells[0].tabIndex = 0;
   paint(); place(); filter(); side();
   requestAnimationFrame(() => grid.classList.add("is-in"));

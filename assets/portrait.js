@@ -1,5 +1,7 @@
 // Portraits: a small generated figure for each partner, drawn from what the tracker says
-// about them — never a photo, never a logo. Every part means something:
+// about them. Never a photo, never a logo, and never a likeness: faces come in the
+// pattern-sheet colours, not skin tones, so a figure makes no claim about what a real
+// person or organization looks like. Every part means something:
 //
 //   ground   who they are: the contributor type's tone (Builder sky, Connector coral,
 //            Funder pink; two types split the ground). No type: plain paper.
@@ -9,8 +11,8 @@
 //            the flywheel they are placed on (commons coral, funders pink, Alpha sky,
 //            compute lime), one piece per placement. An empty plate: not placed yet.
 //   halo     Live partners wear one.
-//   the rest (skin, hair, build) is seeded from the name, so a partner keeps the same face
-//            everywhere it appears, and no two neighbours look alike by accident.
+//   the rest (face colour, hair, build) is seeded from the name, so a partner keeps the
+//            same face everywhere it appears, and no two neighbours look alike by accident.
 //
 // Portrait.svg(partner, { size, colourBy }) returns an <svg> string; Portrait.legend() the key.
 (function () {
@@ -20,8 +22,10 @@
   const LOOP_TONE = { commons: "coral", funder: "pink", alpha: "sky", compute: "lime" };
   const STAGE_TONE = { Inbound: "paper", Radar: "sky", Developing: "pink", Confirmed: "coral", Live: "coral", Deferred: "paper" };
   const STAGE_LEVEL = { Inbound: 0, Radar: 1, Developing: 2, Confirmed: 2, Live: 3, Deferred: 0 };
-  const SKIN = ["#f3d2b8", "#e2b08b", "#c68b62", "#9a6544", "#6e4630", "#f0c7a4", "#b97c55"];
-  const HAIR = ["#1d1a18", "#3a2a20", "#6b4a2e", "#a8743f", "#d9c08a", "#8d8f93", "#c4552d", "#142e3e"];
+  // Faces and hair use the AI Potluck palette on purpose. Skin tones or dress drawn at random
+  // beside a real name would read as a description of that person, and be wrong.
+  const FACE = ["#ffffff", "#c7e907", "#ffa3ff", "#b7cacc", "#fbc7bf", "#f7f6f6", "#e3f48a"];
+  const HAIR = ["#142e3e", "#435865", "#ff6452", "#c04841", "#272726", "#8d8f93", "#0b252f", "#5f727c"];
 
   function seed(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(s) { let x = seed(s) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 10000) / 10000; }; }
@@ -51,9 +55,9 @@
     const level = STAGE_LEVEL[p.status] ?? 0;
     const faded = p.status === "Deferred";
     const loops = loopsOf(p);
-    const skin = SKIN[Math.floor(r() * SKIN.length)];
+    const skin = FACE[Math.floor(r() * FACE.length)];
     const hair = HAIR[Math.floor(r() * HAIR.length)];
-    const hairStyle = Math.floor(r() * 6);
+    const hairStyle = Math.floor(r() * 5);
     const headR = 13 + r() * 3;
     const headY = 40 + r() * 4;
     const shoulder = 25 + r() * 7;
@@ -82,16 +86,14 @@
     const bTop = headY + headR + 4;
     parts.push(`<path class="${shirtInk ? "pt-ink" : "pt-shirt"}" d="M${50 - shoulder} 100 L${50 - shoulder} ${bTop + 14} Q${50 - shoulder} ${bTop} ${50 - shoulder + 12} ${bTop} L${50 + shoulder - 12} ${bTop} Q${50 + shoulder} ${bTop} ${50 + shoulder} ${bTop + 14} L${50 + shoulder} 100 Z"/>`);
     // Neck and head.
-    parts.push(`<rect x="45.5" y="${headY + headR - 3}" width="9" height="9" fill="${skin}"/>`);
-    // Hair behind (long styles).
-    if (hairStyle === 2) parts.push(`<rect x="${50 - headR - 2}" y="${headY - 4}" width="${headR * 2 + 4}" height="${headR + 14}" rx="3" fill="${hair}"/>`);
-    parts.push(`<polygon points="${oct(50, headY, headR, 0.36)}" fill="${skin}"/>`);
+    parts.push(`<rect x="45.5" y="${headY + headR - 3}" width="9" height="9" fill="${skin}" class="pt-head"/>`);
+    parts.push(`<polygon points="${oct(50, headY, headR, 0.36)}" fill="${skin}" class="pt-head"/>`);
     // Hair on top.
-    if (hairStyle === 0 || hairStyle === 2) parts.push(`<path d="M${50 - headR} ${headY - 2} Q${50 - headR} ${headY - headR - 3} 50 ${headY - headR - 3} Q${50 + headR} ${headY - headR - 3} ${50 + headR} ${headY - 2} L${50 + headR - 3} ${headY - 6} Q50 ${headY - headR + 2} ${50 - headR + 3} ${headY - 6} Z" fill="${hair}"/>`);
+    if (hairStyle === 0) parts.push(`<path d="M${50 - headR} ${headY - 2} Q${50 - headR} ${headY - headR - 3} 50 ${headY - headR - 3} Q${50 + headR} ${headY - headR - 3} ${50 + headR} ${headY - 2} L${50 + headR - 3} ${headY - 6} Q50 ${headY - headR + 2} ${50 - headR + 3} ${headY - 6} Z" fill="${hair}"/>`);
     else if (hairStyle === 1) parts.push(`<polygon points="${oct(50, headY - headR - 3, 6.5, 0.45)}" fill="${hair}"/><path d="M${50 - headR} ${headY - 3} Q50 ${headY - headR - 6} ${50 + headR} ${headY - 3} L${50 + headR} ${headY - 7} Q50 ${headY - headR - 1} ${50 - headR} ${headY - 7} Z" fill="${hair}"/>`);
-    else if (hairStyle === 3) parts.push(`<rect x="${50 - headR - 1}" y="${headY - headR - 2}" width="${headR * 2 + 2}" height="${headR * 0.75}" rx="2" class="pt-cap pt-${tones[0] === "paper" ? "coral" : tones[0]}"/><rect x="${50 - headR - 1}" y="${headY - headR * 0.35}" width="${headR + 8}" height="2.4" class="pt-ink"/>`);
-    else if (hairStyle === 4) parts.push(`<path d="M${50 - headR} ${headY} Q${50 - headR - 1} ${headY - headR - 4} ${50 + 2} ${headY - headR - 2} Q${50 + headR + 2} ${headY - headR} ${50 + headR} ${headY - 1} L${50 + 3} ${headY - headR + 4} Z" fill="${hair}"/>`);
-    // hairStyle 5: none.
+    else if (hairStyle === 2) parts.push(`<rect x="${50 - headR - 1}" y="${headY - headR - 2}" width="${headR * 2 + 2}" height="${headR * 0.75}" rx="2" class="pt-cap pt-${tones[0] === "paper" ? "coral" : tones[0]}"/><rect x="${50 - headR - 1}" y="${headY - headR * 0.35}" width="${headR + 8}" height="2.4" class="pt-ink"/>`);
+    else if (hairStyle === 3) parts.push(`<path d="M${50 - headR} ${headY} Q${50 - headR - 1} ${headY - headR - 4} ${50 + 2} ${headY - headR - 2} Q${50 + headR + 2} ${headY - headR} ${50 + headR} ${headY - 1} L${50 + 3} ${headY - headR + 4} Z" fill="${hair}"/>`);
+    // hairStyle 4: none.
     // Face: two eyes, a quiet mouth.
     const eyeY = headY + 1, eyeDx = 4.5 + r() * 1.5;
     parts.push(`<rect x="${50 - eyeDx - 1.1}" y="${eyeY - 1.1}" width="2.2" height="2.2" class="pt-face"/><rect x="${50 + eyeDx - 1.1}" y="${eyeY - 1.1}" width="2.2" height="2.2" class="pt-face"/>`);
