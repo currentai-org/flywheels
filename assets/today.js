@@ -120,7 +120,7 @@
       ["advance", "Advance", q.advance.length, "still proposed, though past Radar"],
       ["qualify", "Qualify", q.qualify.length, `inbound waiting over ${TRIAGE_DAYS} days`],
       ["chase", "Chase", q.chase.length, "no owner, quiet, or no roadmap item"],
-      ["moved", "Moved", q.moved.length, H?.snapshots > 1 || H?.backfillFrom ? "stage changes in 7 days" : "needs two pulls of the tracker"],
+      ["moved", "Moved", q.moved.length, H?.snapshots > 1 || H?.backfillFrom ? "stage changes in 7 days" : "needs two imports of the tracker"],
     ];
     $("tiles").hidden = false;
     $("tiles").innerHTML = tiles.map(([id, label, n, sub]) => `<a class="tile" href="#${id}">
