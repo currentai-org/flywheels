@@ -1,26 +1,21 @@
 // Portraits: a small generated figure for each partner, drawn from what the tracker says
-// about them. Never a photo, never a logo, and never a likeness: figures are white and ink,
-// so one makes no claim about what a real person or organization looks like.
+// about them. Never a photo, never a logo, and never a likeness: faces and hair come in the
+// pattern-sheet colours, not skin tones, so a figure makes no claim about what a real
+// person or organization looks like. Every part means something:
 //
-// One rule runs through the whole drawing: colour means role, strength means stage, shape
-// means who. Nothing is coloured at random. In order of what the eye should find first:
+//   ground    who they are: the contributor type's tone (Builder sky, Connector coral,
+//             Funder pink; two types split the ground). No type: plain paper. The ground is
+//             never covered, so the role reads at every stage.
+//   presence  how far along: the person appears as the partner does. Inbound is a dashed
+//             ghost on a pale ground, Radar is half there, Developing and Confirmed are fully
+//             drawn in colour, and Live adds a hard frame and a lime halo. Deferred is faded.
+//   dish      what they bring to the potluck: the plate they hold carries one piece per
+//             flywheel placement, in that flywheel's colour (commons coral, funders pink,
+//             Alpha sky, compute lime). An empty plate: not placed yet.
+//   the rest  (face colour, hair, hat, build) is seeded from the name, so a partner keeps
+//             the same face everywhere it appears, and neighbours do not look alike.
 //
-//   colour    who they are: the ground is the contributor type's tone (Builder sky,
-//             Connector coral, Funder pink; two types split the ground). No type: paper.
-//             Every stage keeps its colour.
-//   strength  how far along: the picture gets more solid as the partner does. Inbound is a
-//             dashed outline on a pale ground, Radar a drawn figure, Developing gets the full
-//             ground, Confirmed a solid ink body, and Live adds a hard frame and a lime halo.
-//             Deferred is faded.
-//   table     what they bring: four fixed places on the table in front of them, one per
-//             flywheel (commons a ring, funders a diamond, Alpha a triangle, compute a
-//             square). A mark means they are placed on that flywheel. A bare table: not yet.
-//   letters   the partner's initials, on the body, wherever the portrait is big enough.
-//   the rest  (head shape, hair, build) is seeded from the name and drawn in ink only, so a
-//             partner keeps the same silhouette everywhere it appears.
-//
-// Portrait.svg(partner, { size, colourBy, label, letters }) returns an <svg> string;
-// Portrait.legend() returns the key.
+// Portrait.svg(partner, { size, colourBy, label }) returns an <svg> string; Portrait.legend() the key.
 (function () {
   "use strict";
 
@@ -28,9 +23,10 @@
   const LOOP_TONE = { commons: "coral", funder: "pink", alpha: "sky", compute: "lime" };
   const STAGE_TONE = { Inbound: "paper", Radar: "sky", Developing: "pink", Confirmed: "coral", Live: "coral", Deferred: "paper" };
   const STAGE_LEVEL = { Inbound: 0, Radar: 1, Developing: 2, Confirmed: 3, Live: 4, Deferred: 1 };
-  const LOOPS = ["commons", "funder", "alpha", "compute"];
-  const SLOT_X = [15.5, 38.5, 61.5, 84.5];
-  const SKIP = new Set(["the", "of", "for", "and", "de", "la", "le", "du", "des", "a", "an", "in", "on", "at", "to"]);
+  // Faces and hair use the AI Potluck palette on purpose. Skin tones drawn at random beside
+  // a real name would read as a description of that person, and be wrong.
+  const FACE = ["#ffffff", "#c7e907", "#ffa3ff", "#b7cacc", "#fbc7bf", "#f7f6f6", "#e3f48a"];
+  const HAIR = ["#142e3e", "#435865", "#ff6452", "#c04841", "#272726", "#8d8f93", "#0b252f", "#5f727c"];
 
   function seed(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(s) { let x = seed(s) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 10000) / 10000; }; }
@@ -41,14 +37,6 @@
       .map(([x, y]) => `${f(x)},${f(y)}`).join(" ");
   };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-  // "Mozilla Foundation" is MF, "Wikimedia" is Wi, "GIZ (Deutsche…)" is GI.
-  function initials(name) {
-    const words = String(name || "").replace(/\([^)]*\)/g, " ").split(/[^\p{L}\p{N}]+/u).filter((w) => w && !SKIP.has(w.toLowerCase()));
-    if (!words.length) return "";
-    if (words.length === 1) { const w = words[0]; return w[0].toUpperCase() + (w[1] || ""); }
-    return (words[0][0] + words[1][0]).toUpperCase();
-  }
 
   function loopsOf(p) {
     const M = window.PartnerModel;
@@ -63,14 +51,6 @@
     return t.length ? t.slice(0, 2) : ["paper"];
   }
 
-  // The mark each flywheel leaves on the table.
-  function mark(loop, x, y) {
-    if (loop === "commons") return `<circle class="pt-ring" cx="${x}" cy="${y}" r="4.6"/>`;
-    if (loop === "funder") return `<path class="pt-ink" d="M${x} ${y - 6.6} L${x + 6.6} ${y} L${x} ${y + 6.6} L${x - 6.6} ${y} Z"/>`;
-    if (loop === "alpha") return `<path class="pt-ink" d="M${x} ${y - 6} L${x + 6.6} ${y + 5.4} L${x - 6.6} ${y + 5.4} Z"/>`;
-    return `<rect class="pt-ink" x="${x - 5.4}" y="${y - 5.4}" width="10.8" height="10.8"/>`;
-  }
-
   function svg(p, opts) {
     opts = opts || {};
     const size = opts.size || 96;
@@ -78,13 +58,17 @@
     const tones = grounds(p, opts.colourBy || "type");
     const level = STAGE_LEVEL[p.status] ?? 0;
     const faded = p.status === "Deferred";
-    const placed = new Set(loopsOf(p));
+    const ghost = level === 0;
+    const loops = loopsOf(p);
+    const skin = FACE[Math.floor(r() * FACE.length)];
+    const hair = HAIR[Math.floor(r() * HAIR.length)];
     const hairStyle = Math.floor(r() * 5);
-    const headR = 10.5 + r() * 2;
-    const cut = 0.26 + r() * 0.22;
-    const shoulder = 29 + r() * 6;
-    const headY = 22;
+    const headR = 13 + r() * 3;
+    const headY = 38 + r() * 4;
+    const shoulder = 25 + r() * 7;
+    const shirtInk = r() < 0.55;
     const parts = [`<rect width="100" height="100" class="pt-base"/>`];
+    const fig = [];
 
     // Ground: the role. One tone, or two split on the diagonal.
     if (tones[1] && tones[1] !== tones[0]) {
@@ -92,37 +76,41 @@
     } else parts.push(`<rect width="100" height="100" class="pt-g pt-${tones[0]}"/>`);
 
     // Live wears a halo.
-    if (level === 4) parts.push(`<polygon class="pt-halo" points="${oct(50, headY, headR + 7, 0.4)}"/>`);
+    if (level === 4) parts.push(`<polygon class="pt-halo" points="${oct(50, headY, headR + 8, 0.42)}"/>`);
 
-    // Body, then head. Solid ink once the partner is confirmed.
-    const bTop = headY + headR + 3;
-    const body = level >= 3 ? "pt-solid" : "pt-line";
-    parts.push(`<path class="pt-fig ${body}" d="M${f(50 - shoulder)} 82 L${f(50 - shoulder)} ${f(bTop + 13)} Q${f(50 - shoulder)} ${f(bTop)} ${f(50 - shoulder + 13)} ${f(bTop)} L${f(50 + shoulder - 13)} ${f(bTop)} Q${f(50 + shoulder)} ${f(bTop)} ${f(50 + shoulder)} ${f(bTop + 13)} L${f(50 + shoulder)} 82 Z"/>`);
-    parts.push(`<polygon class="pt-fig pt-line" points="${oct(50, headY, headR, cut)}"/>`);
+    const bTop = headY + headR + 4;
+    const bodyD = `M${f(50 - shoulder)} 100 L${f(50 - shoulder)} ${f(bTop + 14)} Q${f(50 - shoulder)} ${f(bTop)} ${f(50 - shoulder + 12)} ${f(bTop)} L${f(50 + shoulder - 12)} ${f(bTop)} Q${f(50 + shoulder)} ${f(bTop)} ${f(50 + shoulder)} ${f(bTop + 14)} L${f(50 + shoulder)} 100 Z`;
+    const eyeY = headY + 1, eyeDx = 4.5 + r() * 1.5;
+    const eyes = `<rect x="${f(50 - eyeDx - 1.1)}" y="${f(eyeY - 1.1)}" width="2.2" height="2.2" class="pt-face"/><rect x="${f(50 + eyeDx - 1.1)}" y="${f(eyeY - 1.1)}" width="2.2" height="2.2" class="pt-face"/>`;
+    const mouth = r() < 0.6 ? `<rect x="47.5" y="${f(eyeY + 5.5)}" width="5" height="1.4" class="pt-face"/>` : "";
 
-    // Hair and hats, in ink: part of the silhouette, never a colour.
-    const hy = headY, hr = headR;
-    if (hairStyle === 0) parts.push(`<path class="pt-hair" d="M${f(50 - hr)} ${hy - 3} L${f(50 - hr)} ${f(hy - hr + hr * cut)} L${f(50 - hr + hr * cut)} ${f(hy - hr)} L${f(50 + hr - hr * cut)} ${f(hy - hr)} L${f(50 + hr)} ${f(hy - hr + hr * cut)} L${f(50 + hr)} ${hy - 3} L${f(50 + hr - 4)} ${hy - 7} L${f(50 - hr + 4)} ${hy - 7} Z"/>`);
-    else if (hairStyle === 1) parts.push(`<polygon class="pt-hair" points="${oct(50, hy - hr - 2.5, 5, 0.4)}"/>`);
-    else if (hairStyle === 2) parts.push(`<rect class="pt-hair" x="${f(50 - hr - 1)}" y="${f(hy - hr - 2)}" width="${f(hr * 2 + 2)}" height="${f(hr * 0.62)}"/><rect class="pt-hair" x="${f(50 - hr - 1)}" y="${f(hy - hr * 0.5)}" width="${f(hr + 9)}" height="2.6"/>`);
-    else if (hairStyle === 3) parts.push(`<path class="pt-hair" d="M${f(50 - hr)} ${hy} L${f(50 - hr)} ${f(hy - hr + hr * cut)} L${f(50 - hr + hr * cut)} ${f(hy - hr)} L${f(50 + hr - hr * cut)} ${f(hy - hr)} L${f(50 + hr)} ${f(hy - hr + hr * cut)} L${f(50 + 2)} ${f(hy - hr + 5)} Z"/>`);
-    // hairStyle 4: none.
+    if (ghost) {
+      // Inbound: not here yet. An outline of the person they will be.
+      fig.push(`<path class="pt-ghost" d="${bodyD}"/><polygon class="pt-ghost" points="${oct(50, headY, headR, 0.36)}"/>${eyes}`);
+    } else {
+      fig.push(`<path class="${shirtInk ? "pt-ink" : "pt-shirt"}" d="${bodyD}"/>`);
+      fig.push(`<rect x="45.5" y="${f(headY + headR - 3)}" width="9" height="9" fill="${skin}" class="pt-head"/>`);
+      fig.push(`<polygon points="${oct(50, headY, headR, 0.36)}" fill="${skin}" class="pt-head"/>`);
+      const hy = headY, hr = headR;
+      if (hairStyle === 0) fig.push(`<path d="M${f(50 - hr)} ${f(hy - 2)} Q${f(50 - hr)} ${f(hy - hr - 3)} 50 ${f(hy - hr - 3)} Q${f(50 + hr)} ${f(hy - hr - 3)} ${f(50 + hr)} ${f(hy - 2)} L${f(50 + hr - 3)} ${f(hy - 6)} Q50 ${f(hy - hr + 2)} ${f(50 - hr + 3)} ${f(hy - 6)} Z" fill="${hair}"/>`);
+      else if (hairStyle === 1) fig.push(`<polygon points="${oct(50, hy - hr - 3, 6.5, 0.45)}" fill="${hair}"/><path d="M${f(50 - hr)} ${f(hy - 3)} Q50 ${f(hy - hr - 6)} ${f(50 + hr)} ${f(hy - 3)} L${f(50 + hr)} ${f(hy - 7)} Q50 ${f(hy - hr - 1)} ${f(50 - hr)} ${f(hy - 7)} Z" fill="${hair}"/>`);
+      else if (hairStyle === 2) fig.push(`<rect x="${f(50 - hr - 1)}" y="${f(hy - hr - 2)}" width="${f(hr * 2 + 2)}" height="${f(hr * 0.75)}" rx="2" class="pt-cap pt-${tones[0] === "sky" ? "coral" : tones[0] === "coral" ? "lime" : "sky"}"/><rect x="${f(50 - hr - 1)}" y="${f(hy - hr * 0.35)}" width="${f(hr + 8)}" height="2.4" class="pt-ink"/>`);
+      else if (hairStyle === 3) fig.push(`<path d="M${f(50 - hr)} ${f(hy)} Q${f(50 - hr - 1)} ${f(hy - hr - 4)} 52 ${f(hy - hr - 2)} Q${f(50 + hr + 2)} ${f(hy - hr)} ${f(50 + hr)} ${f(hy - 1)} L53 ${f(hy - hr + 4)} Z" fill="${hair}"/>`);
+      fig.push(eyes + mouth);
+    }
 
-    // Face: two eyes, sometimes a quiet mouth.
-    const eyeY = hy + 1.5, eyeDx = 4 + r() * 1.2;
-    parts.push(`<rect class="pt-eye" x="${f(50 - eyeDx - 1.3)}" y="${eyeY - 1.3}" width="2.6" height="2.6"/><rect class="pt-eye" x="${f(50 + eyeDx - 1.3)}" y="${eyeY - 1.3}" width="2.6" height="2.6"/>`);
-    if (r() < 0.6) parts.push(`<rect class="pt-eye" x="47.4" y="${eyeY + 4.8}" width="5.2" height="1.5"/>`);
-
-    // Initials on the body.
-    const letters = opts.letters ?? size >= 44;
-    const mono = letters ? initials(p.name) : "";
-    if (mono) parts.push(`<text class="pt-mono${level >= 3 ? " pt-mono--solid" : ""}" x="50" y="${f(bTop + 27)}" text-anchor="middle">${esc(mono)}</text>`);
-
-    // The table: one fixed place per flywheel.
-    parts.push(`<rect class="pt-table" x="0" y="78" width="100" height="22"/><rect class="pt-ink" x="0" y="77" width="100" height="2"/>`);
-    LOOPS.forEach((l, i) => {
-      if (placed.has(l)) parts.push(mark(l, SLOT_X[i], 89.5));
-    });
+    // The dish they bring, held at the chest. A ghost only holds one once it is placed.
+    if (!ghost || loops.length) {
+      const dishY = Math.min(88, bTop + 20);
+      if (!ghost) fig.push(`<rect x="32" y="${f(dishY - 1)}" width="8" height="6" rx="2" fill="${skin}" class="pt-head"/><rect x="60" y="${f(dishY - 1)}" width="8" height="6" rx="2" fill="${skin}" class="pt-head"/>`);
+      fig.push(`<path class="pt-plate" d="M30 ${f(dishY)} L70 ${f(dishY)} L65 ${f(dishY + 7)} L35 ${f(dishY + 7)} Z"/>`);
+      const pieces = loops.slice(0, 5);
+      pieces.forEach((l, i) => {
+        const x = 50 + (i - (pieces.length - 1) / 2) * 8.5;
+        fig.push(`<polygon class="pt-food pt-${LOOP_TONE[l]}" points="${oct(x, dishY - 4.6, 4.8, 0.45)}"/>`);
+      });
+    }
+    parts.push(`<g class="pt-figure">${fig.join("")}</g>`);
 
     // Live is framed.
     if (level === 4) parts.push(`<rect class="pt-frame" x="2.5" y="2.5" width="95" height="95"/>`);
@@ -137,22 +125,20 @@
     const steps = { commons: "build", funder: "match", alpha: "pilot", compute: "pledge" };
     const mk = (id, status, types, loops) => {
       const fake = { id, name: "", status, types, enrichment: { placements: M ? loops.map((l) => ({ step: steps[l], status: "active" })) : [] } };
-      return svg(fake, { size: 56, label: false, letters: false });
+      return svg(fake, { size: 56, label: false });
     };
     return [
-      ["Builder", mk("k1", "Developing", ["Builder"], []), "Colour is the role: sky"],
+      ["Builder", mk("k1", "Developing", ["Builder"], []), "The ground is the role: sky"],
       ["Connector", mk("k2", "Developing", ["Connector"], []), "Coral"],
       ["Funder", mk("k3", "Developing", ["Funder"], []), "Pink"],
       ["Two roles", mk("k4", "Developing", ["Funder", "Builder"], []), "The ground splits"],
-      ["Inbound", mk("k5", "Inbound", ["Builder"], []), "Strength is the stage: a dashed outline"],
-      ["Radar", mk("k5", "Radar", ["Builder"], []), "Drawn in"],
-      ["Developing", mk("k5", "Developing", ["Builder"], []), "Full colour"],
-      ["Confirmed", mk("k5", "Confirmed", ["Builder"], []), "A solid body"],
-      ["Live", mk("k5", "Live", ["Builder"], ["commons"]), "A frame and a halo"],
-      ["On the table", mk("k6", "Developing", ["Connector"], ["commons", "funder", "alpha", "compute"]), "One place per flywheel: commons, funders, Alpha, compute"],
-      ["Bare table", mk("k6", "Developing", ["Connector"], []), "Not placed on a flywheel yet"],
+      ["Inbound", mk("k5", "Inbound", ["Builder"], []), "The person appears with the stage: a ghost"],
+      ["Radar", mk("k5", "Radar", ["Builder"], []), "Half there"],
+      ["Developing", mk("k5", "Developing", ["Builder"], []), "Fully drawn"],
+      ["Live", mk("k5", "Live", ["Builder"], ["commons", "alpha"]), "A frame and a halo, the role still showing"],
+      ["On the plate", mk("k6", "Developing", ["Connector"], ["commons", "funder", "compute"]), "One piece per flywheel placement, in its colour"],
     ];
   }
 
-  window.Portrait = { svg, legend, initials, TYPE_TONE, LOOP_TONE };
+  window.Portrait = { svg, legend, TYPE_TONE, LOOP_TONE };
 })();
