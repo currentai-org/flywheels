@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// One command for the whole refresh: pull the tracker, pull the roadmap, rebuild the
-// history. Each step runs even if an earlier one failed, and the result is written
+// One command for the whole refresh: pull the roadmap, rebuild the history, and pull
+// the tracker too if a NOTION_TOKEN is set. Without one (the default), partners come
+// from the last connector import (scripts/import-partners.mjs) and this leaves them be. Each step runs even if an earlier one failed, and the result is written
 // to data/sync.local.js so the pages can say when they were last synced and why a
 // step didn't run.
 //
@@ -38,7 +39,7 @@ export async function sync() {
   const startedAt = new Date().toISOString();
   const steps = [];
   if (process.env.NOTION_TOKEN) steps.push({ name: "Partners", ...(await run("pull-partners.mjs")) });
-  else steps.push({ name: "Partners", ok: false, skipped: true, message: "No NOTION_TOKEN in .env, so the tracker was not pulled." });
+  else steps.push({ name: "Partners", ok: true, skipped: true, message: "Partners come from the last Notion connector import (scripts/import-partners.mjs)." });
   steps.push({ name: "Roadmap", ...(await run("pull-roadmap.mjs")) });
   steps.push({ name: "History", ...(await run("build-history.mjs")) });
   const status = { at: new Date().toISOString(), startedAt, ok: steps.every((s) => s.ok), hasToken: Boolean(process.env.NOTION_TOKEN), steps };

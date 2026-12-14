@@ -11,7 +11,7 @@
 
 The tool does the routine work. A person makes the calls only a person can make.
 
-1. **One command.** `node scripts/serve.mjs` syncs on start and every six hours: pull the tracker, pull the roadmap, save a snapshot, rebuild the history. A **Sync now** button does the same from the page. `node scripts/sync.mjs` runs it once without the server.
+1. **One command, one import.** `node scripts/serve.mjs` syncs on start and every six hours: pull the roadmap, save a snapshot, rebuild the history. A **Sync now** button does the same from the page. The tracker comes in by hand: Claude reads it through the Notion connector and `scripts/import-partners.mjs` imports the response. No token, so anyone can copy the repo and run it locally. Today shows how old the import is and turns amber after two days.
 2. **One place to start: Today.** `today.html` is a queue, not a dashboard. Five lists, each with the action beside the row:
    - **Place**: partners past Inbound with no flywheel step. The tool suggests steps from type, offers and roadmap items; accept or decline in one click.
    - **Advance**: one rule ties Notion's stages to flywheel steps. Radar means a step is proposed; past Radar it should be active. Where a step lags its partner's stage, make it active or drop it.
@@ -28,6 +28,7 @@ The tool does the routine work. A person makes the calls only a person can make.
 - Accepting a placement. Suggestions are cheap and often wrong.
 - Pushing to Notion (`push-enrichment.mjs --write`). The tracker is shared.
 - Qualifying inbound. The tool lists; a person decides.
+- Importing the tracker. A token would let the server pull on its own, but it is one more secret to set up and guard, and it makes the tool harder to hand to another organization. `pull-partners.mjs` is there for anyone who wants it.
 
 ## Later
 

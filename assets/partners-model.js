@@ -284,6 +284,7 @@
   window.PartnerModel = {
     available: partners.length > 0,
     pulledAt: RAW?.pulledAt || null,
+    via: RAW?.via || null, // "connector" (scripts/import-partners.mjs) or "api" (scripts/pull-partners.mjs)
     source: RAW?.source || "tracker",
     loops, loopById, steps, stepById,
     kinds, placementStatus, contributionStatus,
