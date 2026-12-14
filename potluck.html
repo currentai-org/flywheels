@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The potluck grid · Current AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <link rel="stylesheet" href="assets/potluck.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="ways-in.html">Ways in</a> · <a href="demos.html">Demos</a> · <a href="roadmap.html">Roadmap</a> · <a href="pipeline.html">Partner pipeline</a> · <span aria-current="page">Potluck grid</span> · <a href="movement.html">Movement</a></nav>
+    <h1>The potluck grid</h1>
+    <p class="lede" id="lede">Every partner's part of the line, step by step and layer by layer.</p>
+  </header>
+
+  <main class="pipe potluck">
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="check"><input type="checkbox" id="proposed" checked> Include proposed</label>
+    </div>
+    <div class="potluck-body">
+      <section class="grid-wrap" id="grid" aria-label="The potluck grid"></section>
+      <aside class="side" id="side" aria-live="polite"></aside>
+    </div>
+    <section class="empty" id="empty" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p>Reads <code>data/partners.local.js</code> and <code>data/enrichment.local.js</code> on your machine. Rows come from <code>assets/potluck-layers.js</code>.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/processes.js"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
+  <script src="assets/partners-model.js"></script>
+  <script src="assets/potluck-layers.js"></script>
+  <script src="assets/potluck.js"></script>
+</body>
+</html>
