@@ -24,8 +24,8 @@
 .paper, .blank, .fold, .band, .band-label, .col-head { pointer-events: none; }
 
 /* Heads and paper */
-.band--commons { fill: var(--teal-fill); }
-.band--outer { fill: var(--coral-fill); }
+.band--commons { fill: var(--coral-fill); }
+.band--outer { fill: var(--teal-fill); }
 .band-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
 .col-head { font-size: 13px; font-weight: 600; fill: var(--ink); }
 .col-head--empty { font-size: 10px; font-weight: 400; fill: var(--ink-3); }
@@ -40,13 +40,13 @@
 .strand { cursor: pointer; outline: none; }
 .strand .hit { fill: none; stroke: transparent; stroke-width: 14; }
 .strand .ink { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.strand--commons .ink { stroke: var(--teal-line); }
-.strand--outer .ink { stroke: var(--coral-line); }
+.strand--commons .ink { stroke: var(--coral-line); }
+.strand--outer .ink { stroke: var(--teal-line); }
 .strand--proposed .ink { stroke-dasharray: 4 4; stroke-width: 1.4; opacity: 0.85; }
 .strand--done .ink { stroke-width: 2.6; }
 .strand .dot { stroke: none; }
-.strand--commons .dot { fill: var(--teal-stroke); }
-.strand--outer .dot { fill: var(--coral-stroke); }
+.strand--commons .dot { fill: var(--coral-line); }
+.strand--outer .dot { fill: var(--teal-line); }
 .strand .name {
   font-size: 11px; fill: var(--ink-2); pointer-events: none;
   paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round;

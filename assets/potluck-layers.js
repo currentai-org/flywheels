@@ -1,5 +1,5 @@
 /*
- * The rows of the potluck grid: layers of the open stack, from the ground up.
+ * The rows of the weave (weave.html): layers of the open stack, from the ground up.
  * Each roadmap item belongs to one layer. A partner sits in the layer of its first
  * roadmap item; partners with no item sit at the bottom, "Around the table".
  * Edit freely: items not listed here land in "Elsewhere in the stack".

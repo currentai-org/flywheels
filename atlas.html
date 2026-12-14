@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The atlas · Current AI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <link rel="stylesheet" href="assets/potluck-theme.css">
+</head>
+<body>
+  <header class="masthead">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="ways-in.html">Ways in</a> · <a href="demos.html">Demos</a> · <a href="roadmap.html">Roadmap</a> · <a href="today.html">Today</a> · <a href="pipeline.html">Pipeline</a> · <a href="atlas.html">Atlas</a> · <a href="weave.html">Weave</a> · <a href="movement.html">Movement</a></nav>
+    <h1>Everyone at the potluck, placed by what they bring</h1>
+    <p class="lede" id="lede">Each partner is a person at the table. Partners who say similar things sit side by side, so the neighbourhoods are the conversations waiting to happen.</p>
+  </header>
+  <script src="assets/nav.js"></script>
+
+  <main class="pipe atlas">
+    <div class="atlas-bar" id="bar" hidden>
+      <div class="atlas-controls">
+        <div class="tabs" role="tablist" aria-label="Arrange by" id="arrange"></div>
+        <label class="field"><span>Colour by</span><select id="colour">
+          <option value="type">Contributor type</option><option value="stage">Stage</option><option value="flywheel">Flywheel</option></select></label>
+        <label class="field field--grow"><span>Find in the atlas</span><input type="search" id="q" placeholder="A partner, or a word they use: data, evals, compute…" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="names"> Names</label>
+      </div>
+      <details class="atlas-key"><summary>How to read a portrait</summary><div class="key-list" id="key"></div></details>
+    </div>
+    <div class="atlas-body" id="body" hidden>
+      <section class="atlas-stage" aria-label="The atlas">
+        <div class="atlas-grid" id="grid" role="grid" aria-label="Partners, arranged by similarity"></div>
+      </section>
+      <aside class="side atlas-side" id="side" aria-live="polite"></aside>
+    </div>
+    <section class="empty" id="empty" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p>Reads <code>data/partners.local.js</code> and <code>data/enrichment.local.js</code> on your machine; nothing leaves it. The layout is worked out in your browser from what each partner offers, asks and is noted for (a small t-SNE over word weights), then settled onto a grid. Portraits are drawn from the tracker's fields, never from photos.</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/processes.js"></script>
+  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
+  <script src="roadmap/roadmap.js"></script>
+  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
+  <script src="assets/partners-model.js"></script>
+  <script src="assets/potluck-layers.js"></script>
+  <script src="assets/portrait.js"></script>
+  <script src="assets/atlas.js"></script>
+</body>
+</html>

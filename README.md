@@ -158,9 +158,19 @@ On a machine with the pulled data, the explorer shows a **Partner layer** switch
 
 On the public site the data files are missing, so neither the switch nor any partner detail appears.
 
-## The potluck grid
+## The atlas
 
-`potluck.html` lays every placement out on one sheet. Columns are the steps of the flywheels in the order work moves: the commons steps, with each outer loop's steps right after the commons step it leaves from. Rows are layers of the stack, set in `assets/potluck-layers.js`; a partner sits in the layer of its first roadmap item, or "Around the table" if it has none.
+`atlas.html` puts every partner on one grid as a generated portrait, placed by what they bring. Each partner becomes a vector — word weights from what they offer and ask and from the tracker's notes, plus contributor type, offers, the stack layer of their roadmap items and their flywheel placements — and a small t-SNE in the browser lays the vectors out so that partners who say similar things sit side by side. The cloud is settled onto the grid, split into neighbourhoods (named by the words that set them apart, and counted: a busy neighbourhood with nobody live is a gap), and outlined. Hover a portrait to see the partners nearest to it: the conversations waiting to happen. Arrange the same people by stage, type or flywheel to watch them regroup.
+
+Portraits are drawn by `assets/portrait.js` from the tracker's fields, never from photos: the ground is the contributor type, the pattern is the stage (Inbound plain, Radar a few dots, Developing the dot sheet, Live the tile sheet and a halo), and the dish each person holds carries one piece per flywheel placement, in that flywheel's colour. Today and the pipeline show the same faces.
+
+## The look
+
+Every page wears the AI Potluck design system (`assets/potluck-theme.css`), taken from `currentai-org/aipotluck.org`: the Alpha theme's colour ladder and the three pattern tones (`packages/alpha-ds/src/tokens/`, `web/src/lib/alpha-landing/looks/bold/bold.css`), Plus Jakarta Sans with DM Mono labels and Noto Serif headlines, sharp corners and hard ink rules. The masthead's live octagon field (`assets/potluck-field.js`) is a plain-canvas port of the Potluck site's new-chat and closing-section backdrops. Every page has a light / dark / auto switch and a ⌘K finder for pages and partners. Fonts load from Google Fonts; offline, the pages fall back to system fonts.
+
+## The weave (once "the potluck grid")
+
+`weave.html` (the old `potluck.html` redirects here) lays every placement out on one sheet. Columns are the steps of the flywheels in the order work moves: the commons steps, with each outer loop's steps right after the commons step it leaves from. Rows are layers of the stack, set in `assets/potluck-layers.js`; a partner sits in the layer of its first roadmap item, or "Around the table" if it has none.
 
 Each placement is a stretch of line drawn across its step in the partner's own hand, and every stretch meets its neighbours at the folds between columns, like an exquisite corpse. Solid is active, dashed is proposed, a dot is done. Click a line for the partner and its conversations with its neighbours either side; click a knot on a fold for the conversation across it. It reads the same local files as the pipeline, so it shows nothing on the public site.
 

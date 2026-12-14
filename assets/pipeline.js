@@ -297,7 +297,7 @@
     const flags = flagsOf(p);
     const placed = opts.placement ? [] : M.placements(p);
     return `<li><button type="button" class="card${flags.length ? " is-flagged" : ""}" data-id="${esc(p.id)}">
-      <span class="card-name">${esc(p.name || "Untitled")}</span>
+      <span class="card-name">${window.Portrait ? `<span class="card-face" aria-hidden="true">${window.Portrait.svg(p, { size: 30, label: false })}</span>` : ""}${esc(p.name || "Untitled")}</span>
       <span class="card-meta">${esc(p.stage)} · ${esc(p.owners.join(", ") || "No owner")}${p.age !== null ? ` · edited ${ago(p.age)}` : ""}</span>
       ${opts.placement ? placementLine(opts.placement) : ""}
       ${!opts.placement && blurb ? `<span class="card-blurb">${esc(clip(blurb, 140))}</span>` : ""}
