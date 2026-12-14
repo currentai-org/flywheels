@@ -73,6 +73,13 @@ a { color: inherit; }
 .brand a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
 .brand a:hover { color: var(--ink); }
 .brand [aria-current="page"] { color: var(--ink-2); }
+/* The two-group nav drawn by nav.js. */
+.nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; letter-spacing: 0.04em; }
+.nav-org { letter-spacing: 0.08em; }
+.nav-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.nav-label { font-size: 10.5px; color: var(--ink-3); opacity: 0.8; padding-right: 2px; }
+.nav-label::after { content: ":"; }
+.nav [aria-current="page"] { color: var(--ink); font-weight: 600; }
 .masthead h1 {
   margin: 0 0 8px;
   font-size: 30px;
