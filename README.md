@@ -6,7 +6,7 @@ An interactive explorer for Current AI's flywheels. The commons flywheel stays f
 
 ## Look at it
 
-Open `index.html` in a browser. There is no build step and nothing to install. `ways-in.html` shows how each kind of partner gets in, `demos.html` lists every demo, `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it. `demos/ecosystems/demo.html` tests whether the commons flywheel turns on open data from ecosyste.ms (see its [README](demos/ecosystems/README.md)).
+Open `index.html` in a browser. There is no build step and nothing to install. It tells the model as one scroll: the flywheel diagram stays pinned and turns as the text moves past it, then come the ways in and where the work stands (`assets/story.js`). `flywheels.html` is the same diagram as an explorer, with each step's detail in a side panel. `ways-in.html` shows how each kind of partner gets in, `demos.html` lists every demo, `roadmap.html` is the roadmap, `pipeline.html` the partner pipeline and `movement.html` how fast things move through it. `demos/ecosystems/demo.html` tests whether the commons flywheel turns on open data from ecosyste.ms (see its [README](demos/ecosystems/README.md)).
 
 To serve it locally instead:
 
@@ -40,7 +40,7 @@ If you lengthen a subtitle, widen its box (`w`) or split it over two lines and s
 
 ## How it is built
 
-- `index.html`: the page.
+- `index.html`: the story page. `flywheels.html`: the explorer.
 - `assets/data.js`: content and layout.
 - `assets/geometry.js`: circle and arc maths. Each outer loop is an arc of a circle through the two commons steps it joins, so every loop reads as a clean circle.
 - `assets/app.js`: draws the SVG, switches loops, fills the side panel and keeps the URL in step.

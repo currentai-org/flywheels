@@ -7,9 +7,11 @@
 (function () {
   "use strict";
   const GROUPS = [
-    { label: "The model", pages: [["index.html", "Flywheels"], ["ways-in.html", "Ways in"], ["demos.html", "Demos"], ["roadmap.html", "Roadmap"]] },
+    { label: "The model", pages: [["index.html", "Flywheels"], ["roadmap.html", "Roadmap"]] },
     { label: "Partners", pages: [["today.html", "Today"], ["pipeline.html", "Pipeline"], ["atlas.html", "Atlas"], ["weave.html", "Weave"], ["movement.html", "Movement"]] },
   ];
+  // Pages the story links out to. They stay out of the nav, but the finder knows them.
+  const DEEPER = [["flywheels.html", "Flywheel explorer"], ["ways-in.html", "Ways in"], ["demos.html", "Demos"]];
   const MODE_KEY = "flywheels.mode";
   const MODES = ["system", "light", "dark"];
   const root = document.documentElement;
@@ -19,12 +21,14 @@
   const nav = document.querySelector("nav.brand");
   if (!nav) return;
   const here = location.pathname.split("/").pop() || "index.html";
+  const deep = DEEPER.find(([href]) => href === here);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   nav.classList.add("nav");
   nav.innerHTML = `<span class="nav-org">Current AI</span>` + GROUPS.map((g) =>
     `<span class="nav-group"><span class="nav-label">${esc(g.label)}</span>${g.pages.map(([href, name]) =>
-      href === here ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${href}">${esc(name)}</a>`).join("")}</span>`).join("") +
+      href === here ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${href}">${esc(name)}</a>`).join("")}${
+      deep && g.label === "The model" ? `<span aria-current="page">${esc(deep[1])}</span>` : ""}</span>`).join("") +
     `<span class="nav-tools">
       <button type="button" class="nav-tool" id="find-open" aria-label="Find a page or partner">Find <kbd>${mac ? "⌘" : "Ctrl "}K</kbd></button>
       <button type="button" class="nav-tool" id="mode" aria-label="Colour mode"></button>
@@ -82,7 +86,7 @@
       <p class="finder-hint">↑ ↓ to move · Enter to open · Esc to close${window.PartnerModel && window.PartnerModel.available ? "" : " · partners show on the Partners pages"}</p></div>`;
     document.body.appendChild(el);
     const input = el.querySelector("input"), list = el.querySelector("ul");
-    const pages = GROUPS.flatMap((g) => g.pages.map(([href, name]) => ({ kind: g.label, name, href })));
+    const pages = [...GROUPS.flatMap((g) => g.pages.map(([href, name]) => ({ kind: g.label, name, href }))), ...DEEPER.map(([href, name]) => ({ kind: "The model", name, href }))];
     const M = window.PartnerModel;
     const partners = M && M.available ? M.partners.map((p) => ({ kind: p.status || "Partner", name: p.name, href: `atlas.html#p=${encodeURIComponent(p.id)}`, p })) : [];
     let shown = [], sel = 0, lastFocus = null;

@@ -46,7 +46,7 @@
     var s = steps[key];
     if (!s) return h("span", "wi-chip", key);
     var a = h("a", "wi-chip wi-chip--" + tone(s.loop));
-    a.href = "index.html#" + (s.loop === "commons" ? "commons" : s.loop) + "/" + s.node.id;
+    a.href = "flywheels.html#" + (s.loop === "commons" ? "commons" : s.loop) + "/" + s.node.id;
     a.appendChild(h("span", "wi-chip-loop", loopById[s.loop].tab));
     a.appendChild(h("span", null, s.node.title));
     return a;
