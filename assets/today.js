@@ -200,8 +200,9 @@
       ${list.length > shown.length ? `<button type="button" class="linklike" data-more="${id}">Show all ${list.length}</button>` : ""}`;
   }
 
-  const who = (p, extra) => `<div class="who"><a href="pipeline.html#partner=${encodeURIComponent(p.id)}"><b>${esc(p.name || "Untitled")}</b></a>
-    <span class="muted">${esc([p.status, extra].filter(Boolean).join(" · "))}</span></div>`;
+  const face = (p) => (window.Portrait ? `<a class="who-face" href="atlas.html#p=${encodeURIComponent(p.id)}" tabindex="-1" aria-hidden="true">${window.Portrait.svg(p, { size: 36, label: false })}</a>` : "");
+  const who = (p, extra) => `<div class="who">${face(p)}<div class="who-text"><a href="pipeline.html#partner=${encodeURIComponent(p.id)}"><b>${esc(p.name || "Untitled")}</b></a>
+    <span class="muted">${esc([p.status, extra].filter(Boolean).join(" · "))}</span></div></div>`;
   const notion = (p) => (/^https:\/\//.test(p.url || "") ? `<a class="out" href="${esc(p.url)}" target="_blank" rel="noopener">Open in Notion</a>` : "");
 
   // Accepting adds the step; a Radar partner's step starts as proposed. Declining

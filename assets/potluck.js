@@ -1,4 +1,4 @@
-// The potluck grid. Columns walk the flywheels in order (the commons steps, with each
+// The weave (weave.html, once "the potluck grid"). Columns walk the flywheels in order (the commons steps, with each
 // outer loop's steps after the commons step it leaves from); rows are layers of the
 // stack (assets/potluck-layers.js). Each placement is a strand drawn across its cell,
 // in its own hand, from the fold on the left to the fold on the right. Every strand

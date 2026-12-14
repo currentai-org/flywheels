@@ -1,0 +1,119 @@
+/* The atlas (atlas.html). Builds on styles.css, pipeline.css and potluck-theme.css. */
+
+.atlas { max-width: 1320px; margin: 0 auto; padding: 18px 32px 8px; }
+.atlas-bar { display: grid; gap: 10px; margin-bottom: 16px; }
+.atlas-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
+.atlas-controls .field { display: grid; gap: 4px; }
+.atlas-controls .field--grow { flex: 1 1 260px; }
+.atlas-controls input[type="search"], .atlas-controls select {
+  font: inherit; font-size: 14px; padding: 8px 10px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule-2);
+}
+.atlas-controls .check { display: inline-flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding-bottom: 9px; }
+
+.atlas-key summary {
+  cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); width: max-content;
+}
+.key-list { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 0 4px; }
+.key-list figure { margin: 0; display: flex; align-items: center; gap: 10px; }
+.key-list .portrait { border: 1px solid var(--rule); }
+.key-list figcaption { display: grid; font-size: 12px; color: var(--ink-2); line-height: 1.35; max-width: 16ch; }
+.key-list figcaption b { color: var(--ink); font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+.atlas-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.atlas-stage {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; overflow: hidden;
+  background-image: radial-gradient(circle at 1px 1px, var(--rule) 1px, transparent 1.4px); background-size: 18px 18px;
+}
+.atlas-grid { position: relative; margin: 0 auto; }
+
+.atlas-cell {
+  position: absolute; top: 0; left: 0; width: var(--cell); height: var(--cell); padding: 5px; margin: 0;
+  border: 0; background: none; cursor: pointer; color: inherit;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+.atlas-cell .portrait {
+  width: 100%; height: auto; border: 1px solid var(--rule-2); border-radius: 2px; background: var(--surface);
+  opacity: 0; transform: translateY(-22px) scale(0.6);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
+}
+.is-in .atlas-cell .portrait { animation: atlas-drop 0.55s var(--d, 0s) cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes atlas-drop { from { opacity: 0; transform: translateY(-22px) scale(0.6); } to { opacity: 1; transform: none; } }
+.atlas-cell:hover .portrait, .atlas-cell:focus-visible .portrait {
+  transform: translateY(-3px) scale(1.06); border-color: var(--rule-strong); box-shadow: 3px 3px 0 var(--pl-accent);
+}
+.atlas-cell:focus-visible { outline: none; }
+.atlas-cell.is-selected .portrait { border-color: var(--rule-strong); box-shadow: 4px 4px 0 var(--ink); transform: translateY(-3px) scale(1.06); }
+.atlas-cell { z-index: 1; }
+.atlas-cell:hover, .atlas-cell:focus-visible, .atlas-cell.is-selected { z-index: 3; }
+
+.atlas-name {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); max-width: calc(var(--cell) + 30px);
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.03em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 2px 4px; background: var(--ink); color: var(--bg); border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.atlas-cell:hover .atlas-name, .atlas-cell:focus-visible .atlas-name, .atlas-cell.is-selected .atlas-name { opacity: 1; }
+.show-names .atlas-name { opacity: 0.92; background: color-mix(in oklab, var(--surface) 88%, transparent); color: var(--ink); max-width: calc(var(--cell) - 4px); font-size: 8.5px; }
+.show-names .atlas-cell:hover .atlas-name { background: var(--ink); color: var(--bg); max-width: 200px; }
+
+/* Focus: the hovered or selected partner and its neighbours stay lit, the room dims. */
+.has-focus .atlas-cell:not(.is-near) { opacity: 0.32; }
+.is-filtering .atlas-cell.is-dim { opacity: 0.12; }
+.has-focus .atlas-cell.is-near .portrait { opacity: 1; }
+
+.atlas-lines { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.atlas-lines path {
+  fill: none; stroke: var(--pl-accent); stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: atlas-line 0.45s calc(var(--k) * 0.05s) ease-out forwards;
+}
+@keyframes atlas-line { to { stroke-dashoffset: 0; } }
+
+.atlas-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.atlas-region {
+  position: absolute; transform: translate(-50%, -70%); white-space: nowrap;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--ink); color: var(--bg); padding: 3px 7px; border-radius: 2px;
+  transition: left 0.7s, top 0.7s, opacity 0.2s;
+}
+.atlas-region b, .atlas-head b { font-weight: 400; opacity: 0.7; margin-left: 8px; }
+.has-focus .atlas-region { opacity: 0.25; }
+.atlas-head {
+  position: absolute; left: 0; transform: translateY(2px); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 2px;
+}
+
+/* Side panel */
+.atlas-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 18px 20px; font-size: 14px; }
+.atlas-side h2 { font-size: 26px; line-height: 1.15; margin: 2px 0 10px; }
+.atlas-side h3 { margin: 18px 0 6px; }
+.side-eyebrow { margin: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.side-face { margin: -4px 0 12px; }
+.side-face .portrait { border: 1px solid var(--rule-strong); box-shadow: 5px 5px 0 var(--pl-accent); }
+.side-near, .side-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.near {
+  display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: var(--radius); padding: 4px;
+}
+.near:hover { border-color: var(--rule-2); background: var(--bg); }
+.near .portrait { flex: none; border: 1px solid var(--rule-2); }
+.near > span { display: grid; line-height: 1.3; }
+.near b { font-weight: 600; font-size: 13.5px; }
+.near .muted { font-size: 12px; }
+.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.big { font-family: var(--serif); font-weight: 400; font-size: 28px; }
+.side-links { display: flex; gap: 14px; margin-top: 18px !important; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.pill--proposed { background: var(--bg-inset); color: var(--ink-2); }
+.pill--active { background: var(--teal-fill); color: var(--ink); }
+.pill--done { background: var(--ink); color: var(--bg); }
+
+@media (max-width: 1000px) {
+  .atlas-body { grid-template-columns: 1fr; }
+  .atlas-side { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .atlas { padding: 12px 14px; }
+  .atlas-stage { padding: 24px 4px 8px; }
+}
+.atlas-borders { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.atlas-borders path { fill: none; stroke: var(--rule-strong); stroke-width: 2; stroke-linecap: square; transition: opacity 0.3s; }
+.has-focus .atlas-borders path { opacity: 0.3; }
+.atlas-region { transform: translate(-50%, -50%); }
