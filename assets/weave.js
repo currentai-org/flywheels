@@ -206,7 +206,7 @@
           const sel = state.selected?.type === "strand" && state.selected.id === id;
           s += `<g class="wv-face wv-face--${st.x.status}${sel ? " is-selected" : ""}" data-strand="${esc(id)}" data-p="${esc(st.p.id)}" data-name="${esc(st.p.name)}" tabindex="0" role="button" aria-label="${esc(st.p.name)}, ${esc(c.step.title)}, ${esc(st.x.status)}">
             <rect class="wv-face-back" x="${x - 1.5}" y="${y - 1.5}" width="${size + 3}" height="${size + 3}"></rect>
-            ${P.svg(st.p, { size, label: false, letters: true }).replace("<svg ", `<svg x="${x}" y="${y}" `)}
+            ${P.svg(st.p, { size, label: false }).replace("<svg ", `<svg x="${x}" y="${y}" `)}
             ${st.x.status === "done" ? `<polygon class="wv-done" points="${oct(x + size - 1, y + 1, 5)}"></polygon>` : ""}
           </g>`;
         });
@@ -261,7 +261,7 @@
 
   /* ---------- the panel: a partner, a crossing, or a conversation ---------- */
 
-  const face = (p, size) => `<span class="wv-who-face">${P.svg(p, { size: size || 40, label: false, letters: true })}</span>`;
+  const face = (p, size) => `<span class="wv-who-face">${P.svg(p, { size: size || 40, label: false })}</span>`;
   function line(st) {
     return `<div class="voice">${face(st.p)}<p><b>${esc(st.p.name)}</b> <span class="muted">${esc(M.stepById[st.x.step].label)} · ${esc(st.x.status)}</span><br>
       ${esc(VOICE[st.x.step] || "")}${st.x.note ? `: <q>${esc(st.x.note)}</q>` : "."}</p></div>`;

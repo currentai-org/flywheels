@@ -242,21 +242,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--pl-accent); }
 .pt-pink { fill: var(--pl-pink); }
 .pt-lime { fill: var(--pl-lime); }
 .pt-paper { fill: #dcdbd9; }
-/* Strength is the stage. Inbound and Radar sit on a pale ground; the role's hue stays. */
+/* The person appears with the stage. Inbound and Radar sit on a pale ground; the hue stays. */
 .portrait--l0 .pt-g { fill-opacity: 0.3; }
-.portrait--l1 .pt-g { fill-opacity: 0.45; }
-.pt-fig { stroke: var(--pl-ink); stroke-width: 2; stroke-linejoin: round; }
-.pt-line { fill: #ffffff; }
-.pt-solid { fill: var(--pl-ink); }
-.portrait--l0 .pt-fig { fill: #ffffff; fill-opacity: 0.55; stroke-width: 1.6; stroke-dasharray: 3.2 2.6; }
-.pt-hair, .pt-ink, .pt-eye { fill: var(--pl-ink); }
-.portrait--l0 .pt-hair { fill-opacity: 0.45; }
-.portrait--l0 .pt-eye { fill-opacity: 0.6; }
-.pt-mono { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: 0.02em; fill: var(--pl-ink); }
-.pt-mono--solid { fill: #ffffff; }
-.portrait--l0 .pt-mono { fill-opacity: 0.6; }
-.pt-table { fill: #ffffff; }
-.pt-ring { fill: none; stroke: var(--pl-ink); stroke-width: 3.2; }
+.portrait--l1 .pt-g { fill-opacity: 0.5; }
+.portrait--l1 .pt-figure { opacity: 0.55; }
+.pt-ghost { fill: #ffffff; fill-opacity: 0.5; stroke: var(--pl-ink); stroke-width: 1.6; stroke-dasharray: 3.2 2.6; stroke-linejoin: round; }
+.portrait--l0 .pt-face { fill-opacity: 0.55; }
+.pt-ink { fill: var(--pl-ink); }
+.pt-shirt { fill: #ffffff; stroke: var(--pl-ink); stroke-width: 1.2; }
+.pt-cap { stroke: var(--pl-ink); stroke-width: 1; }
+.pt-face { fill: #142e3e; }
+.pt-head { stroke: #142e3e; stroke-width: 1; }
+.pt-plate { fill: #ffffff; stroke: var(--pl-ink); stroke-width: 1.4; stroke-linejoin: round; }
+.pt-food { stroke: var(--pl-ink); stroke-width: 1; }
 .pt-halo { fill: var(--pl-lime); stroke: var(--pl-ink); stroke-width: 1.6; }
 .pt-frame { fill: none; stroke: var(--pl-ink); stroke-width: 5; }
 .portrait--faded { filter: grayscale(1); opacity: 0.5; }
