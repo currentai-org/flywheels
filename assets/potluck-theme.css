@@ -93,8 +93,9 @@
   --octagon-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpolygon points='3.9,2.7 6.1,2.7 7.3,3.9 7.3,6.1 6.1,7.3 3.9,7.3 2.7,6.1 2.7,3.9'/%3E%3C/svg%3E");
   --octagon-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpolygon points='2.9,0 7.1,0 10,2.9 10,7.1 7.1,10 2.9,10 0,7.1 0,2.9'/%3E%3C/svg%3E");
 }
-html[data-mode="light"] { color-scheme: light; }
-html[data-mode="dark"] { color-scheme: dark; }
+/* Same weight as the block above, so the nav's switch wins over the system setting. */
+:root:root[data-mode="light"] { color-scheme: light; }
+:root:root[data-mode="dark"] { color-scheme: dark; }
 
 body {
   font-family: var(--font);
@@ -233,25 +234,32 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--pl-accent); }
 
 /* ---------- portraits (portrait.js) ---------- */
 
+/* A portrait is its own small light card in both modes: tone, white and one ink. */
 .portrait { display: block; }
+.pt-base { fill: light-dark(#ffffff, #eef0f0); }
 .pt-sky { fill: var(--pl-sky); }
 .pt-coral { fill: var(--pl-coral); }
 .pt-pink { fill: var(--pl-pink); }
 .pt-lime { fill: var(--pl-lime); }
-.pt-paper { fill: light-dark(#e6e5e3, #3a3a3a); }
-.portrait--l0 .pt-g:not(.pt-paper) { fill-opacity: 0.5; }
-.pt-motif { fill: var(--pl-ink); fill-opacity: 0.55; }
-.pt-motif--tile { fill-opacity: 0.85; }
-.pt-halo { fill: #ffffff; stroke: var(--pl-ink); stroke-width: 1.2; }
-.pt-ink { fill: var(--pl-ink); }
-.pt-shirt { fill: #ffffff; stroke: var(--pl-ink); stroke-width: 1.2; }
-.pt-cap { stroke: var(--pl-ink); stroke-width: 1; }
-/* Faces are palette colours in both modes, so their features stay in dark blue. */
-.pt-face { fill: #142e3e; }
-.pt-head { stroke: #142e3e; stroke-width: 1; }
-.pt-plate { fill: #ffffff; stroke: var(--pl-ink); stroke-width: 1.4; stroke-linejoin: round; }
-.pt-food { stroke: var(--pl-ink); stroke-width: 1; }
-.portrait--faded { filter: grayscale(0.85); opacity: 0.55; }
+.pt-paper { fill: #dcdbd9; }
+/* Strength is the stage. Inbound and Radar sit on a pale ground; the role's hue stays. */
+.portrait--l0 .pt-g { fill-opacity: 0.3; }
+.portrait--l1 .pt-g { fill-opacity: 0.45; }
+.pt-fig { stroke: var(--pl-ink); stroke-width: 2; stroke-linejoin: round; }
+.pt-line { fill: #ffffff; }
+.pt-solid { fill: var(--pl-ink); }
+.portrait--l0 .pt-fig { fill: #ffffff; fill-opacity: 0.55; stroke-width: 1.6; stroke-dasharray: 3.2 2.6; }
+.pt-hair, .pt-ink, .pt-eye { fill: var(--pl-ink); }
+.portrait--l0 .pt-hair { fill-opacity: 0.45; }
+.portrait--l0 .pt-eye { fill-opacity: 0.6; }
+.pt-mono { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: 0.02em; fill: var(--pl-ink); }
+.pt-mono--solid { fill: #ffffff; }
+.portrait--l0 .pt-mono { fill-opacity: 0.6; }
+.pt-table { fill: #ffffff; }
+.pt-ring { fill: none; stroke: var(--pl-ink); stroke-width: 3.2; }
+.pt-halo { fill: var(--pl-lime); stroke: var(--pl-ink); stroke-width: 1.6; }
+.pt-frame { fill: none; stroke: var(--pl-ink); stroke-width: 5; }
+.portrait--faded { filter: grayscale(1); opacity: 0.5; }
 
 /* ---------- faces in lists (Today rows, pipeline cards) ---------- */
 
@@ -274,5 +282,3 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--pl-accent); }
 .tiles .tile:nth-child(5n+4)::before { background: var(--pl-caution); }
 .tiles .tile:nth-child(5n+5)::before { background: var(--pl-positive); }
 .sync-problem { border-radius: var(--radius); }
-html[data-mode="dark"] .portrait--l0 .pt-g:not(.pt-paper) { fill-opacity: 0.72; }
-@media (prefers-color-scheme: dark) { html:not([data-mode="light"]) .portrait--l0 .pt-g:not(.pt-paper) { fill-opacity: 0.72; } }
