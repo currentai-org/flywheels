@@ -29,7 +29,10 @@ function run(script) {
     child.on("close", (code) => {
       const lines = out.trim().split("\n").filter(Boolean);
       // On failure the useful line is the first error, not the stack under it.
-      const message = code === 0 ? lines.at(-1) || "Done" : lines.find((l) => /^\s*(\w*Error:|Notion \d+|Set NOTION_TOKEN)/.test(l))?.trim() || lines[0] || `Exited ${code}`;
+      const offline = /fetch failed|ETIMEDOUT|ENOTFOUND|ECONNRESET|EAI_AGAIN|ConnectTimeoutError/.test(out);
+      const message = code === 0 ? lines.at(-1) || "Done"
+        : offline ? "Could not reach the network. Nothing was changed; try Sync now again."
+        : lines.find((l) => /\b\w*Error\b[^:]*:|Notion \d+|Set NOTION_TOKEN/.test(l) && !/^\s*(at |node:)/.test(l))?.trim() || lines[0] || `Exited ${code}`;
       resolve({ ok: code === 0, message: message.slice(0, 300) });
     });
   });
