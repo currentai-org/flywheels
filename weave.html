@@ -7,25 +7,24 @@
   <title>The weave · Current AI</title>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/pipeline.css">
-  <link rel="stylesheet" href="assets/potluck.css">
+  <link rel="stylesheet" href="assets/weave.css">
   <link rel="stylesheet" href="assets/potluck-theme.css">
 </head>
 <body>
   <header class="masthead">
     <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="ways-in.html">Ways in</a> · <a href="demos.html">Demos</a> · <a href="roadmap.html">Roadmap</a> · <a href="today.html">Today</a> · <a href="pipeline.html">Pipeline</a> · <a href="atlas.html">Atlas</a> · <a href="weave.html">Weave</a> · <a href="movement.html">Movement</a></nav>
     <h1>The weave</h1>
-    <p class="lede" id="lede">Every partner's part of the line, step by step and layer by layer.</p>
+    <p class="lede" id="lede">Every partner on one cloth: flywheel steps down, stack layers across.</p>
   </header>
   <script src="assets/nav.js"></script>
 
-  <main class="pipe potluck">
+  <main class="weave">
     <div class="toolbar" id="toolbar" hidden>
       <label class="check"><input type="checkbox" id="proposed" checked> Include proposed</label>
+      <p class="wv-read">Down: the steps of the flywheels, in the order work moves. Across: the layers of the stack. A face sits where a partner is placed; bare cloth is a gap. A thread carries each layer's line from one step to the next. Click a face for the partner, or a <span class="wv-key"></span> knot for the conversation between neighbours.</p>
     </div>
-    <div class="potluck-body">
-      <section class="grid-wrap" id="grid" aria-label="The weave"></section>
-      <aside class="side" id="side" aria-live="polite"></aside>
-    </div>
+    <section class="grid-wrap" id="grid" aria-label="The weave"></section>
+    <aside class="wv-side" id="side" aria-live="polite" hidden></aside>
     <section class="empty" id="empty" hidden></section>
   </main>
 
@@ -42,6 +41,7 @@
   <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
   <script src="assets/partners-model.js"></script>
   <script src="assets/potluck-layers.js"></script>
-  <script src="assets/potluck.js"></script>
+  <script src="assets/portrait.js"></script>
+  <script src="assets/weave.js"></script>
 </body>
 </html>

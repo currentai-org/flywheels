@@ -162,7 +162,7 @@ On the public site the data files are missing, so neither the switch nor any par
 
 `atlas.html` puts every partner on one grid as a generated portrait, placed by what they bring. Each partner becomes a vector: word weights from what they offer and ask and from the tracker's notes, plus contributor type, offers, the stack layer of their roadmap items and their flywheel placements. A small t-SNE in the browser lays the vectors out so that partners who say similar things sit side by side. The cloud is settled onto the grid, split into neighbourhoods (named by the words that set them apart, and counted: a busy neighbourhood with nobody live is a gap), and outlined. Hover a portrait to see the partners nearest to it: the conversations waiting to happen. Arrange the same people by stage, type or flywheel to watch them regroup.
 
-Portraits are drawn by `assets/portrait.js` from the tracker's fields, never from photos, and faces come in the pattern colours rather than skin tones, so a figure is no one's likeness: the ground is the contributor type, the pattern is the stage (Inbound plain, Radar a few dots, Developing the dot sheet, Live the tile sheet and a halo), and the dish each person holds carries one piece per flywheel placement, in that flywheel's colour. Today and the pipeline show the same faces.
+Portraits are drawn by `assets/portrait.js` from the tracker's fields, never from photos, and figures are white and ink, so one is no one's likeness. One rule runs through the drawing: colour means role, strength means stage, shape means who. The ground is the contributor type's tone (Builder sky, Connector coral, Funder pink) at every stage. The picture gets more solid as the partner moves: Inbound is a dashed outline on a pale ground, Radar is drawn in, Developing gets full colour, Confirmed a solid body, Live a frame and a lime halo. The table in front of each figure has one fixed place per flywheel (commons a ring, funders a diamond, Alpha a triangle, compute a square), marked where the partner is placed. Initials sit on the body where the portrait is big enough. Nothing is coloured at random. Today, the pipeline and the weave show the same faces.
 
 ## The look
 
@@ -170,9 +170,7 @@ Every page wears the AI Potluck design system (`assets/potluck-theme.css`), take
 
 ## The weave (once "the potluck grid")
 
-`weave.html` (the old `potluck.html` redirects here) lays every placement out on one sheet. Columns are the steps of the flywheels in the order work moves: the commons steps, with each outer loop's steps right after the commons step it leaves from. Rows are layers of the stack, set in `assets/potluck-layers.js`; a partner sits in the layer of its first roadmap item, or "Around the table" if it has none.
-
-Each placement is a stretch of line drawn across its step in the partner's own hand, and every stretch meets its neighbours at the folds between columns, like an exquisite corpse. Solid is active, dashed is proposed, a dot is done. Click a line for the partner and its conversations with its neighbours either side; click a knot on a fold for the conversation across it. It reads the same local files as the pipeline, so it shows nothing on the public site.
+`weave.html` (the old `potluck.html` redirects here) draws every placement as one cloth on one screen. The warp, running down, is the steps of the flywheels in the order work moves, each flywheel in its own tone. The weft, running across, is the layers of the stack (`assets/potluck-layers.js`). A partner's portrait sits on the crossing of its step and its layer; a crossing with nobody on it is bare cloth, so the gaps show at a glance, with counts along both edges. Along each layer a thread joins one occupied step to the next, and the knot on it opens the conversation between the neighbours either side. Click a face for the partner, what they pick up and what they hand on. Hover one to light every crossing they sit on.
 
 ## Are the wheels turning?
 
