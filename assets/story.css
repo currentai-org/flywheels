@@ -1,0 +1,92 @@
+/* The story (index.html). Builds on styles.css and potluck-theme.css. */
+
+.story-hero h1 { max-width: 16ch; }
+.story-toc { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+.story-toc a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; text-decoration: none; color: var(--ink);
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--surface); border: 1px solid var(--rule-2); border-radius: var(--radius);
+}
+.story-toc a span { display: grid; place-items: center; width: 20px; height: 20px; background: var(--ink); color: var(--bg); font-size: 10px; }
+.story-toc a:hover, .story-toc a.is-current { border-color: var(--rule-strong); box-shadow: 3px 3px 0 var(--pl-accent); }
+.toc--coral span { background: var(--pl-coral); color: #142e3e; }
+.toc--pink span { background: var(--pl-pink); color: #142e3e; }
+.toc--sky span { background: var(--pl-sky); color: #142e3e; }
+.toc--lime span { background: var(--pl-lime); color: #142e3e; }
+
+/* The pinned diagram and the passages that move past it. */
+.story {
+  max-width: 1320px; margin: 0 auto; padding: 8px 32px 0;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start;
+}
+.story-stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+.story-stage .stage { width: 100%; }
+.story-stage .canvas { margin-top: 10px; }
+.story-stage #diagram { max-height: calc(100vh - 150px); }
+.story-stage .staff, .story-page #panel-body { display: none; }
+.story-beats { padding: 30vh 0 34vh; }
+.beat {
+  min-height: 46vh; padding: 6px 0 6px 22px; margin-bottom: 8vh; border-left: 3px solid var(--rule);
+  opacity: 0.3; transition: opacity 0.35s, border-color 0.35s; max-width: 46ch;
+}
+.beat.is-active { opacity: 1; }
+.beat--head { min-height: 62vh; }
+.beat--coral.is-active { border-left-color: var(--pl-coral); }
+.beat--pink.is-active { border-left-color: var(--pl-pink); }
+.beat--sky.is-active { border-left-color: var(--pl-sky); }
+.beat--lime.is-active { border-left-color: var(--pl-lime); }
+.beat--ink.is-active { border-left-color: var(--ink); }
+.beat-kicker, .chapter-no { margin: 0 0 8px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.beat h2 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; font-size: 30px; line-height: 1.12; }
+.beat--head h2 { font-size: clamp(34px, 3.6vw, 46px); }
+.beat-sub { margin: 0 0 14px; font-size: 17px; color: var(--ink-2); }
+.beat p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+.beat-list { margin: 4px 0 12px; padding-left: 18px; color: var(--ink-2); }
+.beat-list li { margin-bottom: 4px; }
+.beat-link { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none; box-shadow: inset 0 -2px 0 var(--pl-accent); padding-bottom: 2px; }
+.beat-link:hover { box-shadow: inset 0 -12px 0 color-mix(in oklab, var(--pl-accent) 45%, transparent); }
+
+/* Chapters after the wheels. */
+.chapter { max-width: 1320px; margin: 0 auto; padding: 72px 32px 24px; border-top: 1px solid var(--rule); }
+.chapter h2 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; }
+.chapter-lede { margin: 0 0 28px; max-width: 68ch; font-size: 17px; color: var(--ink-2); }
+
+.ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.way { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px; background: var(--surface); border: 1px solid var(--rule-2); border-radius: var(--radius); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.way:hover { transform: translate(-2px, -2px); border-color: var(--rule-strong); box-shadow: 5px 5px 0 var(--pl-accent); }
+.way--proposed { border-style: dashed; }
+.way p { margin: 0; }
+.way-no { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: 30px; line-height: 1; }
+.way-no span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.way h3 { margin: 2px 0 0; font-size: 19px; font-weight: 700; }
+.way-action { font-size: 15.5px; }
+.way-who, .way-back { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.way-back b { display: block; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.way-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto !important; padding-top: 6px; }
+.way-step { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; color: #142e3e; text-decoration: none; border: 1px solid #142e3e; }
+.way-step--coral { background: var(--pl-coral); }
+.way-step--pink { background: var(--pl-pink); }
+.way-step--sky { background: var(--pl-sky); }
+.way-step--lime { background: var(--pl-lime); }
+.way .beat-link { align-self: flex-start; margin-top: 6px; }
+
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 40px; }
+.proof-card { display: flex; flex-direction: column; gap: 6px; padding: 22px; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--rule-2); border-radius: var(--radius); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.proof-card:hover { transform: translate(-2px, -2px); border-color: var(--rule-strong); box-shadow: 5px 5px 0 var(--pl-accent); }
+.proof-big { font-family: var(--serif); font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+.proof-label { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.proof-text { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; margin: 6px 0 10px; }
+.proof-card .beat-link { align-self: flex-start; margin-top: auto; }
+
+/* Narrow screens: the diagram pins to the top, the passages run under it. */
+@media (max-width: 900px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 16px; }
+  .story-stage { height: auto; z-index: 5; background: var(--bg); padding: 6px 0 8px; border-bottom: 1px solid var(--rule); display: block; }
+  .story-stage .canvas { overflow: hidden; padding: 4px; }
+  .story-stage #diagram { width: 100%; max-width: none; max-height: 42vh; }
+  .story-stage .legend { display: none; }
+  .story-beats { padding: 8vh 0 20vh; }
+  .beat { min-height: 40vh; }
+  .chapter { padding: 48px 16px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .beat { transition: none; } }

@@ -4,51 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The AI commons flywheels · Current AI</title>
-  <meta name="description" content="Explore how funders, Alpha and compute donors feed the AI commons flywheel.">
+  <meta name="description" content="How every dollar, grant and line of code builds the AI commons, told in one scroll.">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/story.css">
   <link rel="stylesheet" href="assets/potluck-theme.css">
 </head>
-<body>
-  <header class="masthead">
-    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="ways-in.html">Ways in</a> · <a href="demos.html">Demos</a> · <a href="roadmap.html">Roadmap</a> · <a href="today.html">Today</a> · <a href="pipeline.html">Pipeline</a> · <a href="atlas.html">Atlas</a> · <a href="weave.html">Weave</a> · <a href="movement.html">Movement</a></nav>
-    <h1>The AI commons flywheels</h1>
-    <p class="lede">How every dollar, grant and line of code builds the AI commons. Pick a loop to see where it joins the commons flywheel, then click any step to go deeper.</p>
+<body class="story-page">
+  <header class="masthead story-hero">
+    <nav class="brand" aria-label="Pages">Current AI · <a href="index.html">Flywheels</a> · <a href="roadmap.html">Roadmap</a> · <a href="today.html">Today</a> · <a href="pipeline.html">Pipeline</a> · <a href="atlas.html">Atlas</a> · <a href="weave.html">Weave</a> · <a href="movement.html">Movement</a></nav>
+    <h1>How the AI commons grows</h1>
+    <p class="lede">Every dollar, every grant and every line of code should build the commons. This page walks the four flywheels that make that happen, the ways anyone can get in, and where the work stands. Scroll to turn the wheels.</p>
+    <ol class="story-toc" id="toc" aria-label="Chapters"></ol>
   </header>
   <script src="assets/nav.js"></script>
 
-  <main class="layout">
-    <section class="stage" aria-label="Flywheel diagram">
-      <div class="controls">
-        <div class="tabs" id="tabs" role="tablist" aria-label="Choose a flywheel"></div>
-        <div class="staff" id="staff" hidden></div>
+  <main>
+    <section class="story" id="wheels" aria-label="The flywheels">
+      <div class="story-stage">
+        <div class="stage">
+          <div class="controls">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Choose a flywheel"></div>
+            <div class="staff" id="staff" hidden></div>
+          </div>
+          <div class="canvas">
+            <svg id="diagram" role="group" aria-label="Flywheel diagram. Steps are buttons; select one to read about it."></svg>
+          </div>
+          <ul class="legend" id="legend" aria-label="Legend"></ul>
+        </div>
       </div>
-      <div class="canvas">
-        <svg id="diagram" role="group" aria-label="Flywheel diagram. Steps are buttons; select one for details."></svg>
-      </div>
-      <p class="canvas-hint">Swipe the diagram sideways to see all of it.</p>
-      <ul class="legend" id="legend" aria-label="Legend"></ul>
+      <div class="story-beats" id="beats"></div>
+      <div class="panel-body" id="panel-body" hidden></div>
     </section>
 
-    <aside class="panel" aria-label="Details">
-      <div class="panel-body" id="panel-body" aria-live="polite"></div>
-    </aside>
+    <section class="chapter" id="ways-in" aria-labelledby="ways-h">
+      <p class="chapter-no">Chapter 5</p>
+      <h2 id="ways-h">Ways in</h2>
+      <p class="chapter-lede" id="ways-lede"></p>
+      <div class="ways" id="ways"></div>
+    </section>
+
+    <section class="chapter" id="proof" aria-labelledby="proof-h">
+      <p class="chapter-no">Chapter 6</p>
+      <h2 id="proof-h">Where it stands</h2>
+      <p class="chapter-lede">The flywheels are only worth drawing if they turn. Three places to check.</p>
+      <div class="proof" id="proof-cards"></div>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>Draft for discussion. <a href="roadmap.html">Roadmap</a> · <a href="pipeline.html">Partner pipeline</a> · <a href="https://github.com/currentai-org/flywheels">Source on GitHub</a>.</p>
+    <p>Draft for discussion. The same diagram, with every step's detail in a side panel, is in the <a href="flywheels.html">flywheel explorer</a>. <a href="https://github.com/currentai-org/flywheels">Source on GitHub</a>.</p>
   </footer>
 
-  <noscript><p class="noscript">This explorer needs JavaScript to draw the diagrams.</p></noscript>
+  <noscript><p class="noscript">This page needs JavaScript to draw the diagrams.</p></noscript>
   <script src="assets/data.js"></script>
   <script src="assets/geometry.js"></script>
-  <!-- Partner layer: only on machines with the private data files (see README). -->
   <script src="assets/processes.js"></script>
   <script src="assets/ways-in-data.js"></script>
-  <script src="data/partners.local.js" onerror="window.PARTNER_DATA = null"></script>
-  <script src="data/enrichment.local.js" onerror="window.PARTNER_ENRICHMENT = null"></script>
   <script src="roadmap/roadmap.js"></script>
-  <script src="data/roadmap.local.js" onerror="window.ROADMAP_LOCAL = null"></script>
+  <script>window.PARTNER_DATA = null; window.PARTNER_ENRICHMENT = null; window.ROADMAP_LOCAL = null;</script>
   <script src="assets/partners-model.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/story.js"></script>
 </body>
 </html>
